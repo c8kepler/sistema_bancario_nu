@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historial</title>
+</head>
+<body>
+  <header>
+    <h1>Historial de movimientos</h1>
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="cuentas.html">Cuentas</a></li>
+        <li><a href="operaciones.html">Operaciones</a></li>
+        <li><a href="historial.html">Historial</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-label="Filtros">
+      <div>
+        <label for="filtro-cuenta">Cuenta</label>
+        <select id="filtro-cuenta">
+          <option value="all">Todas</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="filtro-tipo">Tipo</label>
+        <select id="filtro-tipo">
+          <option value="all">Todos</option>
+          <option value="deposit">Depósito</option>
+          <option value="withdrawal">Retiro</option>
+          <option value="transfer_out">Transferencia enviada</option>
+          <option value="transfer_in">Transferencia recibida</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="filtro-desde">Desde</label>
+        <input type="date" id="filtro-desde" />
+      </div>
+
+      <div>
+        <label for="filtro-hasta">Hasta</label>
+        <input type="date" id="filtro-hasta" />
+      </div>
+
+      <button type="button" id="btn-limpiar-filtros">Limpiar filtros</button>
+    </section>
+
+    <section aria-label="Movimientos">
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Cuenta</th>
+            <th>Tipo</th>
+            <th>Descripción</th>
+            <th>Monto</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-movimientos"></tbody>
+      </table>
+    </section>
+
+    <nav aria-label="Paginación">
+      <button type="button" id="btn-anterior">Anterior</button>
+      <span id="info-pagina">Página 1 de 1</span>
+      <button type="button" id="btn-siguiente">Siguiente</button>
+    </nav>
+  </main>
+
+  <script type="module" src="../js/historial.js"></script>
+</body>
+</html>
