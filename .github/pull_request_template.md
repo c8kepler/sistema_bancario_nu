@@ -1,7 +1,7 @@
-## BANK-__ : título de la tarea
+## BANK-1 : Registro
 
 ### Cambios realizados
-- Describe brevemente qué hiciste.
+- Se creo el Registro de usuario con nombre, documento, fecha de nacimiento, correo, teléfono y contraseña con su respectivo html,js y css
 
 ### Verificación
 - [ ] La rama fue creada desde `develop`.
