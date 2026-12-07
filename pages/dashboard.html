@@ -46,10 +46,44 @@
                 </div>
             </header>
 
+            <!-- Contenido del dashboard -->
+            <main class="p-6">
+
+                <!-- Saldo total -->
+                <section class="bg-purple-700 text-white rounded-2xl p-8 mb-8">
+
+                    <p class="text-purple-100 text-sm mb-2">
+                        Saldo total disponible
+                    </p>
+
+                    <!-- TODO: Reemplazar el saldo provisional por el saldo real de las cuentas de usuario -->
+                    <h2 id="saldoTotal" class="text-4xl font-bold mb-6">
+                        $ 0
+                    </h2>
+
+                    <div class="flex flex-wrap gap-3">
+
+                        <!-- TODO: Conectar con el módulo de operaciones -->
+                        <button type="button" class="bg-white text-purple-700 px-5 py-3 rounded-lg font-semibold">
+                            Transferir dinero
+                        </button>
+
+                        <!-- TODO: Conectar con el modulo de operaciones -->
+                        <button type="button" class="bg-purple-600 border border-purple-400 text-white px-5 py-3 rounded-lg font-semibold">
+                            Depositar dinero
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </main>
+
         </div>
 
     </div>
 
     <script src="../js/dashboard.js"></script>
 </body>
+
 </html>
