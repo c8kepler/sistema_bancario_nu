@@ -1,6 +1,5 @@
-/* Nombre temporal del usuario */
-/* TODO: Reemplazar el nombre temporal por el nombre del usuario autenticado. */
-const nombre = "Pepito";
+/* Nombre del usuario autenticado */
+const nombre = window.sesionActual?.nombre || "Usuario";
 let saldoTotal = 0;
 
 const saludo = document.getElementById("nombreUsuario");
