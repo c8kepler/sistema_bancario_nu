@@ -2,49 +2,189 @@
     box-sizing: border-box;
 }
 
+:root {
+    font-family: "Instrument Sans", sans-serif;
+    color: #1a1423;
+    background: #f7f5fa;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
+    background: #f7f5fa;
+}
+
+.registro-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    padding: 16px;
+}
+
+.registro-header {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #1a1423;
+    font-family: "Red Hat Display", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.marca-icono {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #820ad1;
+    color: #fff;
+    font-size: 22px;
+}
+
+.registro-main {
     display: grid;
     place-items: center;
-    font-family: Arial, sans-serif;
-    background: #f4f4f4;
-}
-
-main {
     width: 100%;
-    max-width: 420px;
-    padding: 24px;
+    padding: 20px 0;
 }
 
-form {
-    display: grid;
-    gap: 12px;
-    padding: 32px;
+.registro-card {
+    width: min(420px, 100%);
+    padding: 26px 28px 24px;
+    border: 1px solid #e4dceb;
     border-radius: 12px;
-    background: white;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    background: #fff;
 }
 
-h1 {
-    margin: 0 0 8px;
-    text-align: center;
+.registro-titulo {
+    margin-bottom: 20px;
 }
 
-input {
+.registro-titulo h1 {
+    margin: 0 0 7px;
+    font-family: "Red Hat Display", sans-serif;
+    font-size: 28px;
+    line-height: 34px;
+}
+
+.registro-titulo p {
+    margin: 0;
+    color: #5a5266;
+    font-size: 13px;
+    line-height: 20px;
+}
+
+#registro-form {
+    display: grid;
+    gap: 13px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.campo {
+    min-width: 0;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 7px;
+    color: #1a1423;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.campo input {
     width: 100%;
-    padding: 10px;
-    border: 1px solid #bbb;
-    border-radius: 6px;
+    height: 44px;
+    border: 1px solid #e4dceb;
+    border-radius: 8px;
+    padding: 0 13px;
+    background: #fff;
+    color: #1a1423;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
 }
 
-button {
-    margin-top: 8px;
-    padding: 12px;
+.campo input::placeholder {
+    color: #9e95ab;
+}
+
+.campo input:focus {
+    border-color: #820ad1;
+    box-shadow: 0 0 0 3px rgba(130, 10, 209, 0.12);
+}
+
+#registro-form button {
+    height: 44px;
+    margin-top: 5px;
     border: 0;
-    border-radius: 6px;
+    border-radius: 8px;
     background: #820ad1;
-    color: white;
-    font-weight: bold;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
     cursor: pointer;
+}
+
+#registro-form button:hover {
+    background: #6e08b3;
+}
+
+.mensaje {
+    margin: 0;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.oculto {
+    display: none;
+}
+
+.registro-footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #e4dceb;
+    text-align: center;
+    color: #5a5266;
+    font-size: 13px;
+}
+
+.registro-footer a {
+    color: #820ad1;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.registro-footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+    .registro-page {
+        padding: 12px;
+    }
+
+    .registro-card {
+        padding: 22px 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
 }
