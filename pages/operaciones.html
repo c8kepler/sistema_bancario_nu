@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operaciones</title>
+</head>
+<body>
+  <header>
+    <h1>Operaciones</h1>
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="cuentas.html">Cuentas</a></li>
+        <li><a href="operaciones.html">Operaciones</a></li>
+        <li><a href="historial.html">Historial</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-labelledby="titulo-operacion">
+      <h2 id="titulo-operacion">Realizar operación</h2>
+
+      <form id="form-operacion">
+        <div>
+          <label for="tipo-operacion">Tipo de operación</label>
+          <select id="tipo-operacion" name="type">
+            <option value="deposit">Depósito a cuenta propia</option>
+            <option value="withdrawal">Retiro de cuenta propia</option>
+            <option value="transfer-own">Transferencia entre cuentas propias</option>
+            <option value="transfer-third">Transferencia a terceros</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="cuenta-origen">Cuenta</label>
+          <select id="cuenta-origen" name="accountId">
+            <option value="">Selecciona una cuenta</option>
+          </select>
+        </div>
+
+        <div id="campo-cuenta-propia" hidden>
+          <label for="cuenta-destino-propia">Cuenta destino propia</label>
+          <select id="cuenta-destino-propia" name="ownTargetAccount">
+            <option value="">Selecciona otra cuenta tuya</option>
+          </select>
+        </div>
+
+        <div id="campo-cuenta-tercero" hidden>
+          <label for="numero-cuenta-tercero">Número de cuenta destino (tercero)</label>
+          <input type="text" id="numero-cuenta-tercero" name="targetAccount" />
+        </div>
+
+        <div>
+          <label for="monto-operacion">Monto</label>
+          <input type="number" id="monto-operacion" name="amount" step="any" />
+        </div>
+
+        <div>
+          <label for="descripcion-operacion">Descripción</label>
+          <input type="text" id="descripcion-operacion" name="description" />
+        </div>
+
+        <button type="submit">Continuar</button>
+      </form>
+
+      <p id="mensaje-estado" role="alert"></p>
+    </section>
+
+    <section id="comprobante-section" aria-live="polite" hidden>
+      <h2>Comprobante</h2>
+      <div id="comprobante-detalle"></div>
+    </section>
+  </main>
+
+  <script type="module" src="../js/operaciones.js"></script>
+</body>
+</html>
