@@ -47,25 +47,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     async function buscarCuenta(email) {
-        try {
-            const respuesta = await fetch(
-                `http://localhost:3000/cuentas?email=${encodeURIComponent(email)}`
-            );
+        const respuesta = await fetch(
+            `http://localhost:3000/cuentas?email=${encodeURIComponent(email)}`
+        );
 
-            if (respuesta.ok) {
-                const cuentas = await respuesta.json();
-                if (cuentas.length > 0) return cuentas[0];
-            }
-        } catch {
-            // También permite iniciar sesión con cuentas creadas antes en localStorage.
+        if (!respuesta.ok) {
+            throw new Error("No fue posible consultar las cuentas.");
         }
 
-        try {
-            const cuentas = JSON.parse(localStorage.getItem("cuentas") || "[]");
-            return cuentas.find((cuenta) => cuenta.email === email) || null;
-        } catch {
-            return null;
-        }
+        const cuentas = await respuesta.json();
+        return cuentas[0] || null;
     }
 
     window.cerrarSesion = function cerrarSesion() {
