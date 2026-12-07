@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Nu (Académico)</title>
+
+
+    <link rel="stylesheet" href="../src/output.css">
+</head>
+
+<body>
+
+    <!-- TODO: Proteger esta página con el guard de autenticación -->
+
+    <div class="min-h-screen bg-gray-50 flex">
+
+        <!-- Menú lateral -->
+        <aside class="hidden lg:flex flex-col w-64 min-h-screen bg-white border-r border-gray-200 p-6">
+
+            <!-- Nombre del banco -->
+            <div class="mb-10">
+                <h1 class="text-2xl font-bold text-purple-700">
+                    Nu (Académico)
+                </h1>
+            </div>
+        </aside>
+
+        <div class="flex-1">
+
+            <!-- Saludo y perfil -->
+            <header class="flex items-center justify-between bg-white p-6 border-b border-gray-200">
+
+                <!-- Información del usuario -->
+                <div>
+
+                    <p class="text-gray-500 text-sm">
+                        Bienvenido de nuevo
+                    </p>
+
+                    <!-- TODO: Reemplazar el nombre provisional por el nombre del usuario autenticado -->
+                    <h2 id="nombreUsuario" class="text-2xl font-bold text-gray-900">
+                        Hola, Usuario
+                    </h2>
+
+                </div>
+            </header>
+
+            <!-- Contenido del dashboard -->
+            <main class="p-6">
+
+                <!-- Saldo total -->
+                <section class="bg-purple-700 text-white rounded-2xl p-8 mb-8">
+
+                    <p class="text-purple-100 text-sm mb-2">
+                        Saldo total disponible
+                    </p>
+
+                    <!-- TODO: Reemplazar el saldo provisional por el saldo real de las cuentas de usuario -->
+                    <h2 id="saldoTotal" class="text-4xl font-bold mb-6">
+                        $ 0
+                    </h2>
+
+                    <div class="flex flex-wrap gap-3">
+
+                        <!-- TODO: Conectar con el módulo de operaciones -->
+                        <button type="button" class="bg-white text-purple-700 px-5 py-3 rounded-lg font-semibold">
+                            Transferir dinero
+                        </button>
+
+                        <!-- TODO: Conectar con el modulo de operaciones -->
+                        <button type="button" class="bg-purple-600 border border-purple-400 text-white px-5 py-3 rounded-lg font-semibold">
+                            Depositar dinero
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="../js/dashboard.js"></script>
+</body>
+
+</html>
