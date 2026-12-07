@@ -1,0 +1,30 @@
+.login-card {
+    min-height: 620px;
+}
+
+.login-brand {
+    background:
+        radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.18), transparent 30%),
+        linear-gradient(145deg, #a21caf 0%, #820ad1 48%, #4c1d95 100%);
+}
+
+.login-input {
+    min-height: 48px;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.login-input:focus {
+    border-color: #820ad1;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(130, 10, 209, 0.16);
+}
+
+@media (max-width: 767px) {
+    .login-card {
+        min-height: auto;
+    }
+
+    .login-brand {
+        min-height: 280px;
+    }
+}

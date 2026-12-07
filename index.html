@@ -4,11 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nu</title>
+    <link rel="stylesheet" href="src/output.css">
 </head>
 <body>
-    <main>
-        <h1>Bienvenido</h1>
-        <a href="pages/registro.html">Crear una cuenta</a>
+    <main class="flex min-h-screen items-center justify-center bg-gray-100 p-6">
+        <div class="rounded-xl bg-white p-8 text-center shadow-lg">
+            <h1 class="mb-6 text-3xl font-bold">Bienvenido a Nu</h1>
+            <div class="flex flex-col gap-3 sm:flex-row">
+                <a class="rounded-md bg-purple-700 px-5 py-3 font-semibold text-white hover:bg-purple-800" href="pages/inicio-sesion.html">Iniciar sesión</a>
+                <a class="rounded-md border border-purple-700 px-5 py-3 font-semibold text-purple-700 hover:bg-purple-50" href="pages/registro.html">Crear una cuenta</a>
+            </div>
+        </div>
     </main>
 </body>
 </html>
