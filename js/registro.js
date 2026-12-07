@@ -100,55 +100,39 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const correo = email.value.trim().toLowerCase();
+        let cuentas = [];
 
         try {
-            const [respuestaCorreo, respuestaDocumento] = await Promise.all([
-                fetch(`http://localhost:3000/cuentas?email=${encodeURIComponent(correo)}`),
-                fetch(`http://localhost:3000/cuentas?documento=${encodeURIComponent(numeroDocumento)}`)
-            ]);
-
-            if (!respuestaCorreo.ok || !respuestaDocumento.ok) {
-                throw new Error("No fue posible consultar las cuentas.");
-            }
-
-            const cuentasPorCorreo = await respuestaCorreo.json();
-            const cuentasPorDocumento = await respuestaDocumento.json();
-
-            if (cuentasPorCorreo.length > 0) {
-                mostrarMensaje("Ya existe una cuenta registrada con este correo.");
-                email.focus();
-                return;
-            }
-
-            if (cuentasPorDocumento.length > 0) {
-                mostrarMensaje("Ya existe una cuenta registrada con este documento.");
-                documento.focus();
-                return;
-            }
-
-            const passwordHash = await crearHash(password.value);
-            const respuestaRegistro = await fetch("http://localhost:3000/cuentas", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    nombre: nombreCompleto,
-                    documento: numeroDocumento,
-                    fechaNacimiento: fechaNacimiento.value,
-                    email: correo,
-                    telefono: telefono.value.trim(),
-                    passwordHash
-                })
-            });
-
-            if (!respuestaRegistro.ok) {
-                throw new Error("No fue posible guardar la cuenta.");
-            }
-
-            form.reset();
-            confirmarPassword.setCustomValidity("");
-            mostrarMensaje("¡Cuenta creada correctamente!", "exito");
-        } catch (error) {
-            mostrarMensaje("No se pudo conectar con JSON Server. Ejecuta el servidor en el puerto 3000.");
+            cuentas = JSON.parse(localStorage.getItem("cuentas") || "[]");
+        } catch {
+            cuentas = [];
         }
+
+        if (cuentas.some((cuenta) => cuenta.email === correo)) {
+            mostrarMensaje("Ya existe una cuenta registrada con este correo.");
+            email.focus();
+            return;
+        }
+
+        if (cuentas.some((cuenta) => cuenta.documento === numeroDocumento)) {
+            mostrarMensaje("Ya existe una cuenta registrada con este documento.");
+            documento.focus();
+            return;
+        }
+
+        const passwordHash = await crearHash(password.value);
+        cuentas.push({
+            nombre: nombreCompleto,
+            documento: numeroDocumento,
+            fechaNacimiento: fechaNacimiento.value,
+            email: correo,
+            telefono: telefono.value.trim(),
+            passwordHash
+        });
+
+        localStorage.setItem("cuentas", JSON.stringify(cuentas));
+        form.reset();
+        confirmarPassword.setCustomValidity("");
+        mostrarMensaje("¡Cuenta creada correctamente!", "exito");
     });
 });
