@@ -7,6 +7,7 @@
 
 
     <link rel="stylesheet" href="../src/output.css">
+    <script src="../js/auth-guard.js"></script>
 </head>
 
 <body>
@@ -73,6 +74,31 @@
                             Depositar dinero
                         </button>
 
+                    </div>
+
+                </section>
+
+
+                <!-- Resumen de cuentas -->
+                <section class="mb-8">
+
+                    <div class="flex items-center justify-between mb-5">
+
+                        <h2 class="text-xl font-bold text-gray-900">
+                            Mis cuentas
+                        </h2>
+
+                        <a href="cuentas.html" class="text-purple-700 font-semibold text-sm hover:underline">
+                            Ver todas
+                        </a>
+
+                    </div>
+
+
+                    <!-- Tarjetas -->
+                    <div id="tarjetasCuentas" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                        <!-- Dentro de este contenedor aparecen las tarjetas de ceuntas que se crean mediante dashboard.js -->
                     </div>
 
                 </section>

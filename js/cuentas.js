@@ -1,331 +1,196 @@
 const STORAGE_KEY = "cuentas";
+const API_CUENTAS_URL = "http://localhost:3000/cuentas";
 
-let usuarios = [];
-let titularActivoIndex = 0;
-let cuentaSeleccionadaNum = null;
+document.addEventListener("DOMContentLoaded", () => {
+  const formRegistroEl = document.querySelector("#registro-form");
+  const nombreEl = document.querySelector("#nombre");
+  const documentoEl = document.querySelector("#documento");
+  const fechaNacimientoEl = document.querySelector("#fecha-nacimiento");
+  const emailEl = document.querySelector("#email");
+  const telefonoEl = document.querySelector("#telefono");
+  const passwordEl = document.querySelector("#password");
+  const confirmarPasswordEl = document.querySelector("#confirmar-password");
+  const mensajeEl = document.querySelector("#mensaje");
 
-const selectTitular = document.getElementById("selectTitular");
-const formAbrirCuenta = document.getElementById("formAbrirCuenta");
-const listaCuentasEl = document.getElementById("listaCuentas");
-const detalleCuentaEl = document.getElementById("detalleCuenta");
-const mensajeEl = document.getElementById("mensaje");
-
-function mostrarAviso(texto, esError = false) {
-  mensajeEl.textContent = texto;
-  mensajeEl.className = `p-3 rounded text-sm block ${
-    esError
-      ? "bg-red-900/70 text-red-200 border border-red-700"
-      : "bg-emerald-900/70 text-emerald-200 border border-emerald-700"
-  }`;
-}
-
-function normalizarUsuarios(rawData) {
-  return rawData.map((user, idx) => ({
-    ...user,
-    cuentasBancarias: Array.isArray(user.cuentasBancarias)
-      ? user.cuentasBancarias
-      : [
-          {
-            numeroCuenta: `NU-${1000 + idx}`,
-            tipo: "Ahorros",
-            saldo: 0,
-            estado: "Activa",
-            movimientos: [
-              {
-                id: crypto.randomUUID
-                  ? crypto.randomUUID()
-                  : String(Date.now() + idx),
-                tipo: "Apertura",
-                monto: 0,
-                fecha: new Date().toLocaleString(),
-                descripcion: "Cuenta inicial asignada",
-              },
-            ],
-          },
-        ],
-  }));
-}
-
-function cargarDatos() {
-  const raw = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-  usuarios = normalizarUsuarios(raw);
-  guardarDatos();
-
-  selectTitular.innerHTML = "";
-  if (usuarios.length === 0) {
-    selectTitular.innerHTML = `<option value="">Sin usuarios registrados</option>`;
-    listaCuentasEl.innerHTML = `<p class="text-gray-400 text-sm">Primero registra un usuario en registro.html.</p>`;
-    detalleCuentaEl.innerHTML = `<p class="text-gray-400 text-sm">No hay cuenta seleccionada.</p>`;
-    return;
+  function mostrarAviso(texto, esError = false) {
+    mensajeEl.textContent = texto;
+    mensajeEl.className = `rounded-md px-3 py-2 text-sm ${
+      esError ? "bg-red-100 text-red-700" : "bg-emerald-100 text-emerald-700"
+    }`;
   }
 
-  usuarios.forEach((u, i) => {
-    const opt = document.createElement("option");
-    opt.value = i;
-    opt.textContent = `${u.nombreCompleto || "Usuario"} (${u.numeroDocumento || u.email || i})`;
-    selectTitular.appendChild(opt);
-  });
-
-  if (titularActivoIndex >= usuarios.length) titularActivoIndex = 0;
-  selectTitular.value = titularActivoIndex;
-  const cuentasActuales = usuarios[titularActivoIndex].cuentasBancarias;
-  cuentaSeleccionadaNum = cuentasActuales[0]?.numeroCuenta || null;
-
-  renderizarCuentas();
-  renderizarDetalle();
-}
-
-function guardarDatos() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(usuarios));
-}
-
-function formatoMoneda(valor) {
-  return Number(valor).toLocaleString("es-CO", {
-    style: "currency",
-    currency: "COP",
-  });
-}
-
-// BANK-18 & BANK-21
-function renderizarCuentas() {
-  const usuario = usuarios[titularActivoIndex];
-  if (!usuario) return;
-
-  if (!usuario.cuentasBancarias.length) {
-    listaCuentasEl.innerHTML = `<p class="text-gray-400 text-sm">Este usuario aún no tiene cuentas.</p>`;
-    return;
+  async function crearHash(texto) {
+    const bytes = new TextEncoder().encode(texto);
+    const digest = await crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(digest), (b) =>
+      b.toString(16).padStart(2, "0"),
+    ).join("");
   }
 
-  listaCuentasEl.innerHTML = usuario.cuentasBancarias
-    .map((cta) => {
-      const esActiva = cta.estado === "Activa";
-      const badgeClass = esActiva
-        ? "bg-emerald-900 text-emerald-300 border-emerald-700"
-        : "bg-red-900 text-red-300 border-red-700";
+  function calcularEdad(fechaStr) {
+    const [anio, mes, dia] = fechaStr.split("-").map(Number);
+    const nacimiento = new Date(anio, mes - 1, dia);
+    const hoy = new Date();
 
-      return `
-        <div class="border border-gray-800 bg-gray-800/60 rounded-lg p-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="font-bold text-white">${cta.numeroCuenta}</span>
-              <span class="text-xs px-2 py-0.5 rounded bg-gray-700 text-gray-200">${cta.tipo}</span>
-              <span class="text-xs px-2 py-0.5 rounded border ${badgeClass}">${cta.estado}</span>
-            </div>
-            <p class="text-lg font-semibold text-nu-purple mt-1">${formatoMoneda(cta.saldo)}</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button onclick="seleccionarCuenta('${cta.numeroCuenta}')"
-              class="bg-gray-700 hover:bg-gray-600 text-xs font-medium px-3 py-2 rounded">
-              Ver detalle
-            </button>
-            <button onclick="confirmarCambioEstado('${cta.numeroCuenta}')"
-              class="${esActiva ? "bg-amber-600 hover:bg-amber-500" : "bg-emerald-600 hover:bg-emerald-500"} text-xs font-medium px-3 py-2 rounded">
-              ${esActiva ? "Bloquear" : "Desbloquear"}
-            </button>
-          </div>
-        </div>
-      `;
-    })
-    .join("");
-}
+    let edad = hoy.getFullYear() - nacimiento.getFullYear();
+    const cumplePendiente =
+      hoy.getMonth() < nacimiento.getMonth() ||
+      (hoy.getMonth() === nacimiento.getMonth() &&
+        hoy.getDate() < nacimiento.getDate());
 
-// BANK-19: Apertura de cuenta
-formAbrirCuenta.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const usuario = usuarios[titularActivoIndex];
-  if (!usuario) {
-    mostrarAviso("Selecciona o crea un usuario primero.", true);
-    return;
+    if (cumplePendiente) {
+      edad--;
+    }
+
+    return edad;
   }
 
-  const tipo = document.getElementById("tipoCuenta").value;
-  const saldoInicial = parseFloat(
-    document.getElementById("saldoInicial").value,
+  function validarCoincidencia() {
+    if (
+      confirmarPasswordEl.value &&
+      passwordEl.value !== confirmarPasswordEl.value
+    ) {
+      confirmarPasswordEl.setCustomValidity("Las contraseñas no coinciden.");
+    } else {
+      confirmarPasswordEl.setCustomValidity("");
+    }
+  }
+
+  const hoy = new Date();
+  const hoyISO = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}`;
+  fechaNacimientoEl.max = hoyISO;
+
+  nombreEl.addEventListener("input", () => nombreEl.setCustomValidity(""));
+  documentoEl.addEventListener("input", () =>
+    documentoEl.setCustomValidity(""),
   );
+  passwordEl.addEventListener("input", validarCoincidencia);
+  confirmarPasswordEl.addEventListener("input", validarCoincidencia);
 
-  if (isNaN(saldoInicial) || saldoInicial < 0) {
-    mostrarAviso("Ingresa un saldo inicial válido (0 o mayor).", true);
-    return;
-  }
+  formRegistroEl.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    validarCoincidencia();
 
-  const numeroCuenta = `NU-${Math.floor(100000 + Math.random() * 900000)}`;
-  const nuevaCuenta = {
-    numeroCuenta,
-    tipo,
-    saldo: saldoInicial,
-    estado: "Activa",
-    movimientos: [
-      {
-        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
-        tipo: "Apertura",
-        monto: saldoInicial,
-        fecha: new Date().toLocaleString(),
-        descripcion: `Apertura de cuenta ${tipo}`,
-      },
-    ],
-  };
+    if (!formRegistroEl.checkValidity()) {
+      formRegistroEl.reportValidity();
+      return;
+    }
 
-  usuario.cuentasBancarias.push(nuevaCuenta);
-  cuentaSeleccionadaNum = numeroCuenta;
-  guardarDatos();
-  formAbrirCuenta.reset();
-  renderizarCuentas();
-  renderizarDetalle();
-  mostrarAviso(`Cuenta ${tipo} (${numeroCuenta}) creada con éxito.`);
-});
+    const nombreCompleto = nombreEl.value.trim();
+    if (nombreCompleto.length < 2) {
+      nombreEl.setCustomValidity("Ingresa tu nombre completo.");
+      nombreEl.reportValidity();
+      return;
+    }
+    nombreEl.setCustomValidity("");
 
-// BANK-20: Detalle de cuenta y movimientos + operación rápida si está activa
-function seleccionarCuenta(numeroCuenta) {
-  cuentaSeleccionadaNum = numeroCuenta;
-  renderizarDetalle();
-}
+    const numeroDocumento = documentoEl.value.trim();
+    if (!/^\d{5,20}$/.test(numeroDocumento)) {
+      documentoEl.setCustomValidity(
+        "Ingresa un documento válido (solo números).",
+      );
+      documentoEl.reportValidity();
+      return;
+    }
+    documentoEl.setCustomValidity("");
 
-function renderizarDetalle() {
-  const usuario = usuarios[titularActivoIndex];
-  const cuenta = usuario?.cuentasBancarias.find(
-    (c) => c.numeroCuenta === cuentaSeleccionadaNum,
-  );
+    if (fechaNacimientoEl.value > hoyISO) {
+      fechaNacimientoEl.setCustomValidity(
+        "La fecha de nacimiento no puede ser futura.",
+      );
+      fechaNacimientoEl.reportValidity();
+      return;
+    }
+    fechaNacimientoEl.setCustomValidity("");
 
-  if (!cuenta) {
-    detalleCuentaEl.innerHTML = `<p class="text-gray-400">No hay cuenta seleccionada.</p>`;
-    return;
-  }
+    const edad = calcularEdad(fechaNacimientoEl.value);
+    if (edad < 18) {
+      await Swal.fire({
+        icon: "warning",
+        title: "Registro no permitido",
+        text: "Debes tener al menos 18 años. Acércate a la oficina más cercana para recibir asesoría.",
+        confirmButtonText: "Entendido",
+        confirmButtonColor: "#820ad1",
+      });
+      return;
+    }
 
-  const bloqueada = cuenta.estado !== "Activa";
-  const movsHtml = cuenta.movimientos
-    .slice()
-    .reverse()
-    .map(
-      (m) => `
-      <li class="border-b border-gray-800 pb-2">
-        <div class="flex justify-between text-white font-medium">
-          <span>${m.tipo}</span>
-          <span>${formatoMoneda(m.monto)}</span>
-        </div>
-        <p class="text-xs text-gray-400">${m.descripcion} · ${m.fecha}</p>
-      </li>
-    `,
-    )
-    .join("");
+    const email = emailEl.value.trim().toLowerCase();
+    const telefono = telefonoEl.value.trim();
+    const botonEnvioEl = formRegistroEl.querySelector("button[type='submit']");
 
-  detalleCuentaEl.innerHTML = `
-    <div class="space-y-4">
-      <div class="bg-gray-800/70 p-3 rounded border border-gray-700 space-y-1">
-        <p class="text-white font-semibold">${cuenta.numeroCuenta} — ${cuenta.tipo}</p>
-        <p class="text-gray-300">Saldo actual: <strong class="text-white">${formatoMoneda(cuenta.saldo)}</strong></p>
-        <p class="text-gray-300">Estado: <strong>${cuenta.estado}</strong></p>
-      </div>
+    try {
+      botonEnvioEl.disabled = true;
+      botonEnvioEl.textContent = "Creando cuenta...";
 
-      ${
-        bloqueada
-          ? `<p class="text-xs text-amber-300 bg-amber-950/60 border border-amber-800 p-2 rounded">
-               Cuenta bloqueada: desbloquéala para registrar depósitos o retiros.
-             </p>`
-          : `<form id="formMovimiento" class="space-y-2 bg-gray-800/40 p-3 rounded border border-gray-800">
-               <p class="text-xs font-semibold text-gray-300">Registrar movimiento</p>
-               <div class="flex gap-2">
-                 <select id="tipoMov" class="bg-gray-800 border border-gray-700 rounded px-2 py-1.5 text-xs text-white">
-                   <option value="Depósito">Depósito</option>
-                   <option value="Retiro">Retiro</option>
-                 </select>
-                 <input id="montoMov" type="number" min="1" step="0.01" required placeholder="Monto"
-                   class="w-full bg-gray-800 border border-gray-700 rounded px-2 py-1.5 text-xs text-white" />
-               </div>
-               <button type="submit" class="w-full bg-nu-purple hover:opacity-90 text-xs font-semibold py-1.5 rounded">
-                 Aplicar movimiento
-               </button>
-             </form>`
+      const [resEmail, resDocumento] = await Promise.all([
+        fetch(`${API_CUENTAS_URL}?email=${encodeURIComponent(email)}`),
+        fetch(
+          `${API_CUENTAS_URL}?documento=${encodeURIComponent(numeroDocumento)}`,
+        ),
+      ]);
+
+      if (!resEmail.ok || !resDocumento.ok) {
+        throw new Error("No fue posible consultar las cuentas.");
       }
 
-      <div>
-        <h3 class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Historial de movimientos</h3>
-        <ul class="space-y-2 max-h-60 overflow-y-auto pr-1">
-          ${movsHtml || `<li class="text-gray-500 text-xs">Sin movimientos registrados.</li>`}
-        </ul>
-      </div>
-    </div>
-  `;
+      const cuentasPorEmail = await resEmail.json();
+      const cuentasPorDocumento = await resDocumento.json();
 
-  const formMov = document.getElementById("formMovimiento");
-  if (formMov) {
-    formMov.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const tipoMov = document.getElementById("tipoMov").value;
-      const monto = parseFloat(document.getElementById("montoMov").value);
-
-      if (isNaN(monto) || monto <= 0) {
-        mostrarAviso("Ingresa un monto mayor a cero.", true);
+      if (cuentasPorEmail.length > 0) {
+        mostrarAviso("Ya existe una cuenta registrada con este correo.", true);
+        emailEl.focus();
         return;
       }
 
-      if (tipoMov === "Retiro" && monto > cuenta.saldo) {
-        mostrarAviso("Saldo insuficiente para realizar el retiro.", true);
+      if (cuentasPorDocumento.length > 0) {
+        mostrarAviso(
+          "Ya existe una cuenta registrada con este documento.",
+          true,
+        );
+        documentoEl.focus();
         return;
       }
 
-      cuenta.saldo =
-        tipoMov === "Depósito" ? cuenta.saldo + monto : cuenta.saldo - monto;
-      cuenta.movimientos.push({
-        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
-        tipo: tipoMov,
-        monto,
-        fecha: new Date().toLocaleString(),
-        descripcion: `${tipoMov} en cuenta ${cuenta.numeroCuenta}`,
+      const passwordHash = await crearHash(passwordEl.value);
+      const nuevaCuenta = {
+        nombre: nombreCompleto,
+        nombreCompleto,
+        documento: numeroDocumento,
+        numeroDocumento,
+        fechaNacimiento: fechaNacimientoEl.value,
+        email,
+        telefono,
+        passwordHash,
+      };
+
+      const resRegistro = await fetch(API_CUENTAS_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(nuevaCuenta),
       });
 
-      guardarDatos();
-      renderizarCuentas();
-      renderizarDetalle();
-      mostrarAviso(`${tipoMov} de ${formatoMoneda(monto)} registrado.`);
-    });
-  }
-}
+      if (!resRegistro.ok) {
+        throw new Error("No fue posible crear la cuenta.");
+      }
 
-// BANK-21: Bloqueo / desbloqueo con confirmación
-async function confirmarCambioEstado(numeroCuenta) {
-  const usuario = usuarios[titularActivoIndex];
-  const cuenta = usuario?.cuentasBancarias.find(
-    (c) => c.numeroCuenta === numeroCuenta,
-  );
-  if (!cuenta) return;
+      // Sincroniza caché local si cuentas.js lee desde localStorage
+      const usuariosGuardados =
+        JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      usuariosGuardados.push(nuevaCuenta);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(usuariosGuardados));
 
-  const bloquear = cuenta.estado === "Activa";
-  const accionTexto = bloquear ? "bloquear" : "desbloquear";
-
-  const confirmacion = await Swal.fire({
-    title: `¿${bloquear ? "Bloquear" : "Desbloquear"} cuenta ${cuenta.numeroCuenta}?`,
-    text: bloquear
-      ? "Mientras esté bloqueada no se podrán realizar movimientos en esta cuenta."
-      : "La cuenta volverá a estar activa para operaciones.",
-    icon: "warning",
-    showCancelButton: true,
-    confirmButtonText: `Sí, ${accionTexto}`,
-    cancelButtonText: "Cancelar",
+      formRegistroEl.reset();
+      confirmarPasswordEl.setCustomValidity("");
+      mostrarAviso("¡Cuenta creada correctamente!", false);
+    } catch (error) {
+      mostrarAviso(
+        "No se pudo conectar con JSON Server. Ejecuta el servidor en el puerto 3000.",
+        true,
+      );
+    } finally {
+      botonEnvioEl.disabled = false;
+      botonEnvioEl.textContent = "Crear cuenta en Nu";
+    }
   });
-
-  if (!confirmacion.isConfirmed) return;
-
-  cuenta.estado = bloquear ? "Bloqueada" : "Activa";
-  cuenta.movimientos.push({
-    id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
-    tipo: bloquear ? "Bloqueo" : "Desbloqueo",
-    monto: 0,
-    fecha: new Date().toLocaleString(),
-    descripcion: `Estado cambiado a ${cuenta.estado}`,
-  });
-
-  guardarDatos();
-  renderizarCuentas();
-  renderizarDetalle();
-  mostrarAviso(`Cuenta ${cuenta.numeroCuenta} ahora está ${cuenta.estado}.`);
-}
-
-selectTitular.addEventListener("change", (e) => {
-  titularActivoIndex = Number(e.target.value);
-  const cuentasActuales = usuarios[titularActivoIndex]?.cuentasBancarias || [];
-  cuentaSeleccionadaNum = cuentasActuales[0]?.numeroCuenta || null;
-  renderizarCuentas();
-  renderizarDetalle();
 });
-
-cargarDatos();
