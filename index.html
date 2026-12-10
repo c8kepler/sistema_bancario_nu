@@ -3,18 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nu</title>
+    <meta name="theme-color" content="#241233">
+    <meta name="description" content="Nu (Académico): una experiencia sencilla para gestionar tus cuentas, movimientos y operaciones.">
+    <title>Nu (Académico) | Tu dinero, en tu ritmo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="src/output.css">
+    <link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
-    <main class="flex min-h-screen items-center justify-center bg-gray-100 p-6">
-        <div class="rounded-xl bg-white p-8 text-center shadow-lg">
-            <h1 class="mb-6 text-3xl font-bold">Bienvenido a Nu</h1>
-            <div class="flex flex-col gap-3 sm:flex-row">
-                <a class="rounded-md bg-purple-700 px-5 py-3 font-semibold text-white hover:bg-purple-800" href="pages/inicio-sesion.html">Iniciar sesión</a>
-                <a class="rounded-md border border-purple-700 px-5 py-3 font-semibold text-purple-700 hover:bg-purple-50" href="pages/registro.html">Crear una cuenta</a>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <main id="contenido">
+        <section class="landing-hero" aria-labelledby="hero-title">
+            <img
+                class="hero-image"
+                src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=2400&q=85"
+                alt="Una persona realizando un pago con tarjeta en una terminal"
+                fetchpriority="high"
+            >
+            <div class="hero-tint" aria-hidden="true"></div>
+
+            <header class="landing-header">
+                <a class="brand-mark" href="index.html" aria-label="Nu (Académico), inicio">nu<span>.</span></a>
+                <nav class="landing-nav" aria-label="Navegación principal">
+                    <a class="nav-login" href="pages/dashboard.html">Iniciar sesión</a>
+                    <a class="nav-register" href="pages/registro.html">Crear cuenta <span aria-hidden="true">↗</span></a>
+                </nav>
+            </header>
+
+            <div class="hero-content">
+                <p class="hero-eyebrow"><span></span> NU (ACADÉMICO) <b>/</b> BANCO DIGITAL</p>
+                <h1 id="hero-title">Nu,<br><em>en tu ritmo.</em></h1>
+                <p class="hero-description">Tus cuentas, movimientos y operaciones en un solo lugar. Simple de entender, fácil de usar.</p>
+                <div class="hero-actions">
+                    <a class="button-primary" href="pages/registro.html">Abrir mi cuenta <span aria-hidden="true">↗</span></a>
+                    <a class="button-text" href="pages/dashboard.html">Ya tengo cuenta <span aria-hidden="true">→</span></a>
+                </div>
             </div>
-        </div>
+
+            <div class="hero-footer" aria-label="Explorar la página">
+                <span>UNA EXPERIENCIA FINANCIERA MÁS CLARA</span>
+                <a href="#experiencia">DESCUBRIR <span aria-hidden="true">↓</span></a>
+            </div>
+        </section>
+
+        <section class="experience-section" id="experiencia" aria-labelledby="experience-title">
+            <div class="section-intro">
+                <div>
+                    <p class="section-kicker">01 <span>/</span> TODO EN ORDEN</p>
+                    <h2 id="experience-title">Tu día financiero,<br>sin complicaciones.</h2>
+                </div>
+                <p class="section-description">Una vista clara para que sepas qué tienes, qué pasó y qué puedes hacer después.</p>
+            </div>
+
+            <div class="feature-list">
+                <article class="feature-item">
+                    <span class="feature-number">01</span>
+                    <h3>Tus cuentas</h3>
+                    <p>Consulta tus cuentas y saldos desde un mismo espacio.</p>
+                    <span class="feature-arrow" aria-hidden="true">↗</span>
+                </article>
+                <article class="feature-item">
+                    <span class="feature-number">02</span>
+                    <h3>Tu historial</h3>
+                    <p>Revisa tus movimientos y encuentra cada operación.</p>
+                    <span class="feature-arrow" aria-hidden="true">↗</span>
+                </article>
+                <article class="feature-item">
+                    <span class="feature-number">03</span>
+                    <h3>Tus operaciones</h3>
+                    <p>Gestiona tus operaciones con una experiencia directa.</p>
+                    <span class="feature-arrow" aria-hidden="true">↗</span>
+                </article>
+            </div>
+
+            <footer class="landing-footer">
+                <a class="brand-mark footer-brand" href="index.html" aria-label="Nu (Académico), volver al inicio">nu<span>.</span></a>
+                <span>NU (ACADÉMICO) · BANCO DIGITAL</span>
+                <a href="pages/dashboard.html">Entrar a mi cuenta <span aria-hidden="true">→</span></a>
+            </footer>
+        </section>
     </main>
 </body>
 </html>
