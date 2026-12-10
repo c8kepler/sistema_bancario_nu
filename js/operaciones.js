@@ -227,6 +227,97 @@ function obtenerTipoMovimiento(tipo, esDestino) {
   return esDestino ? "transfer_in" : "transfer_out";
 }
 
+async function validarTransferencia(datos) {
+  if (datos.tipo !== "transfer-own" && datos.tipo !== "transfer-third") {
+    return datos;
+  }
+
+  const respuestaUsuario = await fetch(
+    `${API_CUENTAS_URL}/${encodeURIComponent(usuarioActualId)}`
+  );
+  if (!respuestaUsuario.ok) {
+    throw new Error("No se pudieron consultar los datos del usuario actual.");
+  }
+
+  usuarioActual = await respuestaUsuario.json();
+  const cuentaOrigen = obtenerCuentas(usuarioActual).find(
+    (cuenta) => String(cuenta.numeroCuenta) === datos.numeroOrigen
+  );
+
+  if (!cuentaOrigen) {
+    alert("No se encontró la cuenta de origen.");
+    return null;
+  }
+
+  const saldoOrigen = Number(cuentaOrigen.saldo);
+  if (!Number.isFinite(saldoOrigen)) {
+    throw new Error("El saldo de la cuenta de origen no es válido.");
+  }
+  if (saldoOrigen < datos.monto) {
+    alert("Saldo insuficiente para realizar la transferencia.");
+    return null;
+  }
+
+  if (datos.tipo === "transfer-own") {
+    return datos;
+  }
+
+  const respuestaUsuarios = await fetch(API_CUENTAS_URL);
+  if (!respuestaUsuarios.ok) {
+    throw new Error("No se pudieron consultar los destinatarios.");
+  }
+
+  usuarios = await respuestaUsuarios.json();
+  const indiceUsuarioActual = usuarios.findIndex(
+    (usuario) => String(usuario.id) === usuarioActualId
+  );
+  if (indiceUsuarioActual >= 0) {
+    usuarios[indiceUsuarioActual] = usuarioActual;
+  } else {
+    usuarios.push(usuarioActual);
+  }
+
+  const destinoIngresado = datos.numeroDestino.trim();
+  const usuarioPorCuenta = usuarios.find(
+    (usuario) =>
+      String(usuario.id) !== usuarioActualId &&
+      obtenerCuentas(usuario).some(
+        (cuenta) => String(cuenta.numeroCuenta) === destinoIngresado
+      )
+  );
+
+  if (usuarioPorCuenta) {
+    return datos;
+  }
+
+  const correoDestino = destinoIngresado.toLowerCase();
+  const usuarioPorCorreo = usuarios.find(
+    (usuario) =>
+      String(usuario.id) !== usuarioActualId &&
+      String(usuario.email || "").trim().toLowerCase() === correoDestino
+  );
+
+  if (!usuarioPorCorreo) {
+    alert("No se encontró un destinatario con esa cuenta o correo.");
+    return null;
+  }
+
+  const cuentasActivas = obtenerCuentas(usuarioPorCorreo).filter(
+    (cuenta) => cuenta.estado === "Activa" || cuenta.estado === "active"
+  );
+
+  if (cuentasActivas.length === 0) {
+    alert("El destinatario no tiene cuentas activas.");
+    return null;
+  }
+  if (cuentasActivas.length > 1) {
+    alert("El destinatario tiene varias cuentas activas. Ingresa el número de cuenta.");
+    return null;
+  }
+
+  return { ...datos, numeroDestino: String(cuentasActivas[0].numeroCuenta) };
+}
+
 async function procesarOperacion(datos) {
   const cuentasActuales = obtenerCuentas(usuarioActual);
   const cuentaOrigen = cuentasActuales.find(
@@ -381,7 +472,11 @@ form.addEventListener("submit", async (event) => {
   }
 
   try {
-    await procesarOperacion(datos);
+    const datosValidados = await validarTransferencia(datos);
+    if (!datosValidados) {
+      return;
+    }
+    await procesarOperacion(datosValidados);
   } catch (error) {
     mostrarMensaje(error.message);
     alert(error.message);
