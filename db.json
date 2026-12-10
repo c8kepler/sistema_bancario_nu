@@ -84,5 +84,23 @@
       ]
     }
   ],
+  "movimientos": [
+    {
+      "id": "transferencia-prueba-carlos-julian",
+      "emisor": {
+        "usuarioId": "1",
+        "nombre": "Carlos Martinez",
+        "numeroCuenta": "4001234567"
+      },
+      "receptor": {
+        "usuarioId": "2",
+        "nombre": "Julian Cardonas",
+        "numeroCuenta": "4001112223"
+      },
+      "monto": 50000,
+      "concepto": "Salchipapa",
+      "fecha": "2026-12-10T17:35:08.997Z"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

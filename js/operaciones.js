@@ -1,3 +1,9 @@
+import {
+  adaptarMovimiento,
+  API_MOVIMIENTOS_URL,
+  obtenerMovimientosUsuario
+} from "./movimientos.js";
+
 const API_CUENTAS_URL = "http://localhost:3000/cuentas";
 const usuarioActualId = "1";
 
@@ -11,6 +17,7 @@ const descripcionInput = document.getElementById("descripcion-operacion");
 const mensajeEstado = document.getElementById("mensaje-estado");
 const comprobanteSection = document.getElementById("comprobante-section");
 const comprobanteDetalle = document.getElementById("comprobante-detalle");
+const tablaMovimientosRecientes = document.getElementById("tabla-movimientos-recientes");
 
 let usuarios = [];
 let usuarioActual = null;
@@ -32,6 +39,59 @@ function formatearMoneda(valor) {
 
 function mostrarMensaje(texto) {
   mensajeEstado.textContent = texto;
+}
+
+async function cargarMovimientosRecientes() {
+  tablaMovimientosRecientes.innerHTML = "";
+
+  try {
+    const registros = await obtenerMovimientosUsuario(usuarioActualId);
+    const movimientos = registros
+      .map((movimiento) => adaptarMovimiento(movimiento, usuarioActualId))
+      .sort((a, b) => new Date(b.date) - new Date(a.date))
+      .slice(0, 5);
+
+    if (movimientos.length === 0) {
+      const fila = document.createElement("tr");
+      const celda = document.createElement("td");
+      celda.colSpan = 4;
+      celda.textContent = "No hay transferencias para mostrar.";
+      fila.appendChild(celda);
+      tablaMovimientosRecientes.appendChild(fila);
+      return true;
+    }
+
+    for (const movimiento of movimientos) {
+      const fila = document.createElement("tr");
+      fila.dataset.movimientoTipo = movimiento.type;
+
+      const fecha = new Date(movimiento.date);
+      const valores = [
+        Number.isNaN(fecha.getTime()) ? movimiento.date : fecha.toLocaleString("es-CO"),
+        movimiento.description,
+        movimiento.type === "transfer_out" ? "Enviado" : "Recibido",
+        formatearMoneda(movimiento.amount)
+      ];
+
+      for (const valor of valores) {
+        const celda = document.createElement("td");
+        celda.textContent = valor;
+        fila.appendChild(celda);
+      }
+
+      tablaMovimientosRecientes.appendChild(fila);
+    }
+
+    return true;
+  } catch (error) {
+    const fila = document.createElement("tr");
+    const celda = document.createElement("td");
+    celda.colSpan = 4;
+    celda.textContent = error.message;
+    fila.appendChild(celda);
+    tablaMovimientosRecientes.appendChild(fila);
+    return false;
+  }
 }
 
 function agregarOpcion(select, valor, texto) {
@@ -139,6 +199,25 @@ async function guardarCuentasUsuario(usuario, cuentasBancarias) {
 
   if (!respuesta.ok) {
     throw new Error(`No se pudieron guardar las cuentas de ${usuario.nombre || "un usuario"}.`);
+  }
+}
+
+async function guardarMovimientoTransferencia(transferencia, monto) {
+  const respuesta = await fetch(API_MOVIMIENTOS_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      id: transferencia.id,
+      emisor: transferencia.emisor,
+      receptor: transferencia.receptor,
+      monto,
+      concepto: transferencia.concepto,
+      fecha: transferencia.fecha
+    })
+  });
+
+  if (!respuesta.ok) {
+    throw new Error("No se pudo guardar el movimiento de la transferencia.");
   }
 }
 
@@ -444,20 +523,40 @@ async function procesarOperacion(datos) {
     return;
   }
 
+  const cuentasOrigenAnteriores = obtenerCuentas(usuarioActual);
+  const cuentasDestinoAnteriores = cuentaDestino && usuarioDestino.id !== usuarioActual.id
+    ? obtenerCuentas(usuarioDestino)
+    : null;
   let origenGuardado = false;
+  let destinoGuardado = false;
   try {
     await guardarCuentasUsuario(usuarioActual, cuentasOrigenNuevas);
     origenGuardado = true;
     if (cuentasDestinoNuevas) {
       await guardarCuentasUsuario(usuarioDestino, cuentasDestinoNuevas);
+      destinoGuardado = true;
+    }
+    if (transferencia) {
+      await guardarMovimientoTransferencia(transferencia, datos.monto);
     }
   } catch (error) {
-    if (origenGuardado && cuentasDestinoNuevas) {
+    let falloReversion = false;
+    if (destinoGuardado) {
       try {
-        await guardarCuentasUsuario(usuarioActual, obtenerCuentas(usuarioActual));
+        await guardarCuentasUsuario(usuarioDestino, cuentasDestinoAnteriores);
       } catch (errorReversion) {
-        throw new Error("No se pudo completar ni revertir la transferencia. Revisa los saldos de ambas cuentas.");
+        falloReversion = true;
       }
+    }
+    if (origenGuardado) {
+      try {
+        await guardarCuentasUsuario(usuarioActual, cuentasOrigenAnteriores);
+      } catch (errorReversion) {
+        falloReversion = true;
+      }
+    }
+    if (falloReversion) {
+      throw new Error("No se pudo completar ni revertir la transferencia. Revisa los saldos de ambas cuentas.");
     }
     throw error;
   }
@@ -468,7 +567,12 @@ async function procesarOperacion(datos) {
   }
 
   cargarCuentasEnSelectores();
-  mostrarMensaje("Operación completada.");
+  const historialActualizado = transferencia
+    ? await cargarMovimientosRecientes()
+    : true;
+  mostrarMensaje(historialActualizado
+    ? "Operación completada."
+    : "Operación completada, pero no se pudo actualizar el historial.");
   mostrarComprobante({
     tipoTexto: textoOperacion,
     numeroOrigen: datos.numeroOrigen,
@@ -518,3 +622,4 @@ form.addEventListener("submit", async (event) => {
 });
 
 cargarDatos();
+cargarMovimientosRecientes();

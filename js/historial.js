@@ -1,4 +1,5 @@
-const API_CUENTAS_URL = "http://localhost:3000/cuentas";
+import { adaptarMovimiento, obtenerMovimientosUsuario } from "./movimientos.js";
+
 const usuarioActualId = "1";
 const POR_PAGINA = 10;
 
@@ -24,30 +25,10 @@ function formatearMoneda(valor) {
   }).format(Number(valor) || 0);
 }
 
-function obtenerTipo(tipo) {
-  const tipoTexto = String(tipo || "").toLowerCase();
-
-  if (tipoTexto === "deposit" || tipoTexto === "depósito" || tipoTexto === "apertura") {
-    return "deposit";
-  }
-  if (tipoTexto === "withdrawal" || tipoTexto === "retiro") {
-    return "withdrawal";
-  }
-  if (tipoTexto === "transfer_out" || tipoTexto.includes("enviada")) {
-    return "transfer_out";
-  }
-  if (tipoTexto === "transfer_in" || tipoTexto.includes("recibida")) {
-    return "transfer_in";
-  }
-  return tipo || "other";
-}
-
 function obtenerEtiquetaTipo(tipo) {
   const etiquetas = {
-    deposit: "Depósito",
-    withdrawal: "Retiro",
-    transfer_out: "Transferencia enviada",
-    transfer_in: "Transferencia recibida"
+    transfer_out: "Enviado",
+    transfer_in: "Recibido"
   };
   return etiquetas[tipo] || tipo;
 }
@@ -137,52 +118,33 @@ function renderizar() {
   btnSiguiente.disabled = paginaActual >= totalPaginas;
 }
 
-function agregarCuentasAlFiltro(cuentas) {
+function agregarCuentasAlFiltro(movimientosUsuario) {
   filtroCuenta.innerHTML = "";
   const todas = document.createElement("option");
   todas.value = "all";
   todas.textContent = "Todas";
   filtroCuenta.appendChild(todas);
 
-  for (const cuenta of cuentas) {
+  const cuentas = [...new Set(
+    movimientosUsuario.map((movimiento) => movimiento.accountId).filter(Boolean)
+  )];
+
+  for (const numeroCuenta of cuentas) {
     const opcion = document.createElement("option");
-    opcion.value = String(cuenta.numeroCuenta);
-    opcion.textContent = `${cuenta.numeroCuenta} · ${cuenta.tipo || "Cuenta"}`;
+    opcion.value = numeroCuenta;
+    opcion.textContent = `${numeroCuenta} · Cuenta`;
     filtroCuenta.appendChild(opcion);
   }
 }
 
 async function cargarMovimientos() {
   try {
-    const respuesta = await fetch(
-      `${API_CUENTAS_URL}/${encodeURIComponent(usuarioActualId)}`
+    const registros = await obtenerMovimientosUsuario(usuarioActualId);
+    movimientos = registros.map((movimiento) =>
+      adaptarMovimiento(movimiento, usuarioActualId)
     );
-    if (!respuesta.ok) {
-      throw new Error("No se encontró el usuario en JSON Server.");
-    }
-
-    const usuario = await respuesta.json();
-    const cuentas = Array.isArray(usuario.cuentasBancarias)
-      ? usuario.cuentasBancarias
-      : [];
-    agregarCuentasAlFiltro(cuentas);
-
-    movimientos = [];
-    for (const cuenta of cuentas) {
-      const movimientosCuenta = Array.isArray(cuenta.movimientos)
-        ? cuenta.movimientos
-        : [];
-
-      for (const movimiento of movimientosCuenta) {
-        movimientos.push({
-          accountId: String(cuenta.numeroCuenta),
-          type: obtenerTipo(movimiento.tipo),
-          description: String(movimiento.descripcion || ""),
-          date: movimiento.fecha || movimiento.date || "",
-          amount: movimiento.monto || movimiento.amount || 0
-        });
-      }
-    }
+    agregarCuentasAlFiltro(movimientos);
+    mensajeCarga = "";
   } catch (error) {
     mensajeCarga = error instanceof TypeError
       ? "No se pudo conectar con JSON Server. Inicia el servidor en el puerto 3000."
