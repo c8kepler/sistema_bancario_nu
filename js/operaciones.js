@@ -83,15 +83,25 @@ async function cargarDatos() {
   }
 }
 
-function crearMovimiento(tipo, monto, descripcion, cuentaRelacionada) {
-  return {
-    id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+function crearMovimiento(tipo, monto, descripcion, cuentaRelacionada, transferencia) {
+  const movimiento = {
+    id: transferencia
+      ? transferencia.id
+      : `${Date.now()}-${Math.random().toString(16).slice(2)}`,
     tipo,
     monto,
-    fecha: new Date().toISOString(),
+    fecha: transferencia ? transferencia.fecha : new Date().toISOString(),
     descripcion,
     cuentaRelacionada
   };
+
+  if (transferencia) {
+    movimiento.emisor = transferencia.emisor;
+    movimiento.receptor = transferencia.receptor;
+    movimiento.concepto = transferencia.concepto;
+  }
+
+  return movimiento;
 }
 
 function cambiarCuenta(cuentas, numeroCuenta, cambio, movimiento) {
@@ -369,11 +379,30 @@ async function procesarOperacion(datos) {
     "transfer-third": "Transferencia a terceros"
   }[datos.tipo];
 
+  const transferencia = cuentaDestino
+    ? {
+        id: `transfer-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+        fecha: new Date().toISOString(),
+        emisor: {
+          usuarioId: usuarioActual.id,
+          nombre: usuarioActual.nombre,
+          numeroCuenta: datos.numeroOrigen
+        },
+        receptor: {
+          usuarioId: usuarioDestino.id,
+          nombre: usuarioDestino.nombre,
+          numeroCuenta: datos.numeroDestino
+        },
+        concepto: datos.descripcion
+      }
+    : null;
+
   const movimientoOrigen = crearMovimiento(
     tipoOrigen,
     datos.monto,
     datos.descripcion,
-    datos.numeroDestino
+    datos.numeroDestino,
+    transferencia
   );
   const cambioOrigen = datos.tipo === "deposit" ? datos.monto : -datos.monto;
   let cuentasOrigenNuevas = cambiarCuenta(
@@ -389,7 +418,8 @@ async function procesarOperacion(datos) {
       obtenerTipoMovimiento(datos.tipo, true),
       datos.monto,
       datos.descripcion,
-      datos.numeroOrigen
+      datos.numeroOrigen,
+      transferencia
     );
 
     if (usuarioDestino.id === usuarioActual.id) {
@@ -414,16 +444,17 @@ async function procesarOperacion(datos) {
     return;
   }
 
-  if (cuentasDestinoNuevas) {
-    await guardarCuentasUsuario(usuarioDestino, cuentasDestinoNuevas);
-  }
-
+  let origenGuardado = false;
   try {
     await guardarCuentasUsuario(usuarioActual, cuentasOrigenNuevas);
-  } catch (error) {
+    origenGuardado = true;
     if (cuentasDestinoNuevas) {
+      await guardarCuentasUsuario(usuarioDestino, cuentasDestinoNuevas);
+    }
+  } catch (error) {
+    if (origenGuardado && cuentasDestinoNuevas) {
       try {
-        await guardarCuentasUsuario(usuarioDestino, obtenerCuentas(usuarioDestino));
+        await guardarCuentasUsuario(usuarioActual, obtenerCuentas(usuarioActual));
       } catch (errorReversion) {
         throw new Error("No se pudo completar ni revertir la transferencia. Revisa los saldos de ambas cuentas.");
       }
@@ -447,6 +478,9 @@ async function procesarOperacion(datos) {
   });
   form.reset();
   tipoSelect.dispatchEvent(new Event("change"));
+  alert(datos.tipo === "transfer-third" || datos.tipo === "transfer-own"
+    ? "Transferencia realizada con éxito."
+    : "Operación realizada con éxito.");
 }
 
 tipoSelect.addEventListener("change", () => {
