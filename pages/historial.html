@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Historial</title>
   <link rel="stylesheet" href="../css/historial.css" />
-  <script src="../js/auth-guard.js"></script>
 </head>
 <body class="bank-page">
   <div class="app-shell">
@@ -52,8 +51,6 @@
               <label for="filtro-tipo">Tipo</label>
               <select id="filtro-tipo">
                 <option value="all">Todos</option>
-                <option value="deposit">Depósito</option>
-                <option value="withdrawal">Retiro</option>
                 <option value="transfer_out">Transferencia enviada</option>
                 <option value="transfer_in">Transferencia recibida</option>
               </select>
@@ -89,7 +86,7 @@
                   <th scope="col">Fecha</th>
                   <th scope="col">Cuenta</th>
                   <th scope="col">Tipo</th>
-                  <th scope="col">Descripción</th>
+                  <th scope="col">Concepto</th>
                   <th scope="col">Monto</th>
                 </tr>
               </thead>

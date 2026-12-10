@@ -1,4 +1,106 @@
 {
-  "cuentas": [],
+  "cuentas": [
+    {
+      "id": "1",
+      "nombre": "Carlos Martinez",
+      "nombreCompleto": "Carlos Martinez",
+      "documento": "1000000001",
+      "numeroDocumento": "1000000001",
+      "email": "carlos.martinez@example.test",
+      "telefono": "3000000001",
+      "cuentasBancarias": [
+        {
+          "numeroCuenta": "4001234567",
+          "tipo": "Ahorros",
+          "saldo": 1450000,
+          "estado": "Activa",
+          "movimientos": [
+            {
+              "id": "mov-carlos-1",
+              "tipo": "deposit",
+              "monto": 1500000,
+              "fecha": "2026-12-01T10:00:00.000Z",
+              "descripcion": "Saldo inicial para pruebas"
+            },
+            {
+              "id": "1796924108997-2ca9519ab928b",
+              "tipo": "transfer_out",
+              "monto": 50000,
+              "fecha": "2026-12-10T17:35:08.997Z",
+              "descripcion": "Salchipapa",
+              "cuentaRelacionada": "4001112223"
+            }
+          ]
+        },
+        {
+          "numeroCuenta": "4007654321",
+          "tipo": "Corriente",
+          "saldo": 300000,
+          "estado": "Activa",
+          "movimientos": [
+            {
+              "id": "mov-carlos-2",
+              "tipo": "deposit",
+              "monto": 300000,
+              "fecha": "2026-12-02T10:00:00.000Z",
+              "descripcion": "Saldo inicial para pruebas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "nombre": "Julian Cardonas",
+      "nombreCompleto": "Julian Cardonas",
+      "documento": "1000000002",
+      "numeroDocumento": "1000000002",
+      "email": "julian.cardonas@example.test",
+      "telefono": "3000000002",
+      "cuentasBancarias": [
+        {
+          "numeroCuenta": "4001112223",
+          "tipo": "Ahorros",
+          "saldo": 550000,
+          "estado": "Activa",
+          "movimientos": [
+            {
+              "id": "mov-julian-1",
+              "tipo": "deposit",
+              "monto": 500000,
+              "fecha": "2026-12-03T10:00:00.000Z",
+              "descripcion": "Saldo inicial para pruebas"
+            },
+            {
+              "id": "1796924108997-0945d61363329",
+              "tipo": "transfer_in",
+              "monto": 50000,
+              "fecha": "2026-12-10T17:35:08.997Z",
+              "descripcion": "Salchipapa",
+              "cuentaRelacionada": "4001234567"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "movimientos": [
+    {
+      "id": "transferencia-prueba-carlos-julian",
+      "emisor": {
+        "usuarioId": "1",
+        "nombre": "Carlos Martinez",
+        "numeroCuenta": "4001234567"
+      },
+      "receptor": {
+        "usuarioId": "2",
+        "nombre": "Julian Cardonas",
+        "numeroCuenta": "4001112223"
+      },
+      "monto": 50000,
+      "concepto": "Salchipapa",
+      "fecha": "2026-12-10T17:35:08.997Z"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }
