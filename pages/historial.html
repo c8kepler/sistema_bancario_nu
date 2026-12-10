@@ -4,75 +4,107 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Historial</title>
+  <link rel="stylesheet" href="../css/historial.css" />
   <script src="../js/auth-guard.js"></script>
 </head>
-<body>
-  <header>
-    <h1>Historial de movimientos</h1>
-    <nav aria-label="Navegación principal">
-      <ul>
-        <li><a href="dashboard.html">Dashboard</a></li>
-        <li><a href="cuentas.html">Cuentas</a></li>
-        <li><a href="operaciones.html">Operaciones</a></li>
-        <li><a href="historial.html">Historial</a></li>
-      </ul>
-    </nav>
-  </header>
+<body class="bank-page">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="dashboard.html">Nu</a>
+      <nav class="side-nav" aria-label="Navegación principal">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="cuentas.html">Cuentas</a>
+        <a href="operaciones.html">Operaciones</a>
+        <a href="historial.html" aria-current="page">Historial</a>
+      </nav>
+    </aside>
 
-  <main>
-    <section aria-label="Filtros">
-      <div>
-        <label for="filtro-cuenta">Cuenta</label>
-        <select id="filtro-cuenta">
-          <option value="all">Todas</option>
-        </select>
-      </div>
+    <div class="app-main">
+      <header class="topbar">
+        <div>
+          <h1>Historial de movimientos</h1>
+        </div>
+        <a class="topbar-link" href="dashboard.html">Volver al dashboard</a>
+      </header>
 
-      <div>
-        <label for="filtro-tipo">Tipo</label>
-        <select id="filtro-tipo">
-          <option value="all">Todos</option>
-          <option value="deposit">Depósito</option>
-          <option value="withdrawal">Retiro</option>
-          <option value="transfer_out">Transferencia enviada</option>
-          <option value="transfer_in">Transferencia recibida</option>
-        </select>
-      </div>
+      <nav class="mobile-nav" aria-label="Navegación principal">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="cuentas.html">Cuentas</a>
+        <a href="operaciones.html">Operaciones</a>
+        <a href="historial.html" aria-current="page">Historial</a>
+      </nav>
 
-      <div>
-        <label for="filtro-desde">Desde</label>
-        <input type="date" id="filtro-desde" />
-      </div>
+      <main class="page-content">
+        <section class="content-card" aria-label="Filtros">
+          <div class="section-heading">
+            <span class="section-mark" aria-hidden="true"></span>
+            <h2>Filtrar movimientos</h2>
+          </div>
+          <div class="filter-grid">
+            <div class="form-field">
+              <label for="filtro-cuenta">Cuenta</label>
+              <select id="filtro-cuenta">
+                <option value="all">Todas</option>
+              </select>
+            </div>
 
-      <div>
-        <label for="filtro-hasta">Hasta</label>
-        <input type="date" id="filtro-hasta" />
-      </div>
+            <div class="form-field">
+              <label for="filtro-tipo">Tipo</label>
+              <select id="filtro-tipo">
+                <option value="all">Todos</option>
+                <option value="deposit">Depósito</option>
+                <option value="withdrawal">Retiro</option>
+                <option value="transfer_out">Transferencia enviada</option>
+                <option value="transfer_in">Transferencia recibida</option>
+              </select>
+            </div>
 
-      <button type="button" id="btn-limpiar-filtros">Limpiar filtros</button>
-    </section>
+            <div class="form-field">
+              <label for="filtro-desde">Desde</label>
+              <input type="date" id="filtro-desde" />
+            </div>
 
-    <section aria-label="Movimientos">
-      <table>
-        <thead>
-          <tr>
-            <th>Fecha</th>
-            <th>Cuenta</th>
-            <th>Tipo</th>
-            <th>Descripción</th>
-            <th>Monto</th>
-          </tr>
-        </thead>
-        <tbody id="tabla-movimientos"></tbody>
-      </table>
-    </section>
+            <div class="form-field">
+              <label for="filtro-hasta">Hasta</label>
+              <input type="date" id="filtro-hasta" />
+            </div>
 
-    <nav aria-label="Paginación">
-      <button type="button" id="btn-anterior">Anterior</button>
-      <span id="info-pagina">Página 1 de 1</span>
-      <button type="button" id="btn-siguiente">Siguiente</button>
-    </nav>
-  </main>
+            <div class="filter-action">
+              <button type="button" class="button button-secondary" id="btn-limpiar-filtros">
+                Limpiar filtros
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-card movement-card" aria-label="Movimientos">
+          <div class="section-heading">
+            <span class="section-mark" aria-hidden="true"></span>
+            <h2>Movimientos recientes</h2>
+          </div>
+          <div class="table-scroll">
+            <table class="movement-table">
+              <thead>
+                <tr>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Cuenta</th>
+                  <th scope="col">Tipo</th>
+                  <th scope="col">Descripción</th>
+                  <th scope="col">Monto</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-movimientos"></tbody>
+            </table>
+          </div>
+          <nav class="pagination" aria-label="Paginación">
+            <button type="button" class="button button-secondary" id="btn-anterior">Anterior</button>
+            <span id="info-pagina" aria-live="polite">Página 1 de 1</span>
+            <button type="button" class="button button-secondary" id="btn-siguiente">Siguiente</button>
+          </nav>
+        </section>
+      </main>
+    </div>
+  </div>
 
   <script type="module" src="../js/historial.js"></script>
 </body>
