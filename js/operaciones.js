@@ -1,10 +1,26 @@
+const API_CUENTAS_URL = "http://localhost:3000/cuentas";
+const usuarioActualId = "1";
+
 const form = document.getElementById("form-operacion");
 const tipoSelect = document.getElementById("tipo-operacion");
+const cuentaOrigenSelect = document.getElementById("cuenta-origen");
+const cuentaDestinoPropiaSelect = document.getElementById("cuenta-destino-propia");
+const cuentaDestinoTerceroInput = document.getElementById("numero-cuenta-tercero");
 const montoInput = document.getElementById("monto-operacion");
 const descripcionInput = document.getElementById("descripcion-operacion");
 const mensajeEstado = document.getElementById("mensaje-estado");
 const comprobanteSection = document.getElementById("comprobante-section");
 const comprobanteDetalle = document.getElementById("comprobante-detalle");
+
+let usuarios = [];
+let usuarioActual = null;
+
+function obtenerCuentas(usuario) {
+  if (!usuario || !Array.isArray(usuario.cuentasBancarias)) {
+    return [];
+  }
+  return usuario.cuentasBancarias;
+}
 
 function formatearMoneda(valor) {
   return new Intl.NumberFormat("es-CO", {
@@ -14,122 +30,362 @@ function formatearMoneda(valor) {
   }).format(valor);
 }
 
-function validarOperacion(cuentaOrigen, monto, tipo, cuentaDestinoId, cuentaTerceroNumero) {
-  if (!cuentaOrigen) {
-    return { valido: false, mensaje: "Selecciona una cuenta válida." };
+function mostrarMensaje(texto) {
+  mensajeEstado.textContent = texto;
+}
+
+function agregarOpcion(select, valor, texto) {
+  const opcion = document.createElement("option");
+  opcion.value = valor;
+  opcion.textContent = texto;
+  select.appendChild(opcion);
+}
+
+function cargarCuentasEnSelectores() {
+  const cuentas = obtenerCuentas(usuarioActual);
+
+  cuentaOrigenSelect.innerHTML = "";
+  cuentaDestinoPropiaSelect.innerHTML = "";
+  agregarOpcion(cuentaOrigenSelect, "", "Selecciona una cuenta");
+  agregarOpcion(cuentaDestinoPropiaSelect, "", "Selecciona otra cuenta tuya");
+
+  for (const cuenta of cuentas) {
+    const texto = `${cuenta.numeroCuenta} · ${cuenta.tipo || "Cuenta"} · ${formatearMoneda(Number(cuenta.saldo) || 0)}`;
+    agregarOpcion(cuentaOrigenSelect, cuenta.numeroCuenta, texto);
+    agregarOpcion(cuentaDestinoPropiaSelect, cuenta.numeroCuenta, texto);
   }
 
-  if (cuentaOrigen.status === "blocked") {
-    return { valido: false, mensaje: "La cuenta está bloqueada y no permite operaciones." };
+  if (cuentas.length === 0) {
+    mostrarMensaje(`El usuario de prueba ${usuarioActualId} no tiene cuentas bancarias en JSON Server.`);
+  } else {
+    mostrarMensaje("");
   }
+}
 
-  if (Number.isNaN(monto) || monto <= 0) {
-    return { valido: false, mensaje: "El monto debe ser un número mayor a cero." };
-  }
-
-  const requiereSaldo =
-    tipo === "withdrawal" ||
-    tipo === "transfer-own" ||
-    tipo === "transfer-third";
-
-  if (requiereSaldo && monto > cuentaOrigen.balance) {
-    return { valido: false, mensaje: "Saldo insuficiente para realizar la operación." };
-  }
-
-  if (tipo === "transfer-own") {
-    if (!cuentaDestinoId) {
-      return { valido: false, mensaje: "Selecciona la cuenta destino propia." };
+async function cargarDatos() {
+  try {
+    const respuesta = await fetch(API_CUENTAS_URL);
+    if (!respuesta.ok) {
+      throw new Error("No se pudieron cargar los usuarios.");
     }
-    if (String(cuentaOrigen.id) === String(cuentaDestinoId)) {
-      return { valido: false, mensaje: "No puedes transferir a la misma cuenta." };
+
+    usuarios = await respuesta.json();
+    usuarioActual = usuarios.find((usuario) => String(usuario.id) === usuarioActualId);
+
+    if (!usuarioActual) {
+      mostrarMensaje(`No se encontró el usuario de prueba ${usuarioActualId} en JSON Server.`);
+      return;
+    }
+
+    cargarCuentasEnSelectores();
+  } catch (error) {
+    mostrarMensaje("No se pudo conectar con JSON Server. Inicia el servidor en el puerto 3000.");
+  }
+}
+
+function crearMovimiento(tipo, monto, descripcion, cuentaRelacionada) {
+  return {
+    id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+    tipo,
+    monto,
+    fecha: new Date().toISOString(),
+    descripcion,
+    cuentaRelacionada
+  };
+}
+
+function cambiarCuenta(cuentas, numeroCuenta, cambio, movimiento) {
+  return cuentas.map((cuenta) => {
+    if (String(cuenta.numeroCuenta) !== String(numeroCuenta)) {
+      return cuenta;
+    }
+
+    const saldoActual = Number(cuenta.saldo);
+    if (!Number.isFinite(saldoActual)) {
+      throw new Error("El saldo de la cuenta no es válido en JSON Server.");
+    }
+
+    const movimientos = Array.isArray(cuenta.movimientos)
+      ? cuenta.movimientos
+      : [];
+
+    return {
+      ...cuenta,
+      saldo: Math.round((saldoActual + cambio) * 100) / 100,
+      movimientos: [...movimientos, movimiento]
+    };
+  });
+}
+
+async function guardarCuentasUsuario(usuario, cuentasBancarias) {
+  const respuesta = await fetch(
+    `${API_CUENTAS_URL}/${encodeURIComponent(usuario.id)}`,
+    {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ cuentasBancarias })
+    }
+  );
+
+  if (!respuesta.ok) {
+    throw new Error(`No se pudieron guardar las cuentas de ${usuario.nombre || "un usuario"}.`);
+  }
+}
+
+function buscarCuentaTercero(numeroCuenta) {
+  for (const usuario of usuarios) {
+    if (String(usuario.id) === String(usuarioActual.id)) {
+      continue;
+    }
+
+    const cuenta = obtenerCuentas(usuario).find(
+      (item) => String(item.numeroCuenta) === String(numeroCuenta)
+    );
+    if (cuenta) {
+      return { usuario, cuenta };
+    }
+  }
+
+  return null;
+}
+
+function validarFormulario() {
+  const tipo = tipoSelect.value;
+  const numeroOrigen = cuentaOrigenSelect.value.trim();
+  const montoTexto = montoInput.value.trim();
+  const descripcion = descripcionInput.value.trim();
+
+  if (!tipo || !numeroOrigen || !montoTexto || !descripcion) {
+    alert("Completa todos los campos obligatorios.");
+    return null;
+  }
+
+  const monto = Number(montoTexto);
+  if (!Number.isFinite(monto) || monto <= 0) {
+    alert("El monto debe ser un número mayor a cero.");
+    return null;
+  }
+
+  let numeroDestino = "";
+  if (tipo === "transfer-own") {
+    numeroDestino = cuentaDestinoPropiaSelect.value.trim();
+    if (!numeroDestino) {
+      alert("Selecciona la cuenta destino propia.");
+      return null;
+    }
+    if (numeroDestino === numeroOrigen) {
+      alert("No puedes transferir a la misma cuenta.");
+      return null;
     }
   }
 
   if (tipo === "transfer-third") {
-    if (!cuentaTerceroNumero || cuentaTerceroNumero.trim() === "") {
-      return { valido: false, mensaje: "Ingresa el número de cuenta destino." };
+    numeroDestino = cuentaDestinoTerceroInput.value.trim();
+    if (!numeroDestino) {
+      alert("Ingresa el número de cuenta destino.");
+      return null;
     }
-    if (cuentaTerceroNumero.trim() === String(cuentaOrigen.number)) {
-      return { valido: false, mensaje: "No puedes transferir a la misma cuenta de origen." };
+    if (numeroDestino === numeroOrigen) {
+      alert("No puedes transferir a la misma cuenta de origen.");
+      return null;
     }
   }
 
-  return { valido: true, mensaje: "" };
+  return { tipo, numeroOrigen, numeroDestino, monto, descripcion };
 }
 
-function renderizarComprobante(datos) {
-  comprobanteDetalle.innerHTML = `
-    <p>Tipo: ${datos.tipo}</p>
-    <p>Cuenta origen: ${datos.cuentaOrigen}</p>
-    <p>Monto: ${formatearMoneda(datos.monto)}</p>
-    <p>Descripción: ${datos.descripcion || "Sin descripción"}</p>
-    <p>Fecha: ${datos.fecha}</p>
-  `;
+function mostrarComprobante(datos) {
+  comprobanteDetalle.innerHTML = "";
+  const detalle = [
+    `Operación: ${datos.tipoTexto}`,
+    `Cuenta origen: ${datos.numeroOrigen}`,
+    datos.numeroDestino ? `Cuenta destino: ${datos.numeroDestino}` : "",
+    `Monto: ${formatearMoneda(datos.monto)}`,
+    `Descripción: ${datos.descripcion}`,
+    `Fecha: ${new Date().toLocaleString("es-CO")}`
+  ];
+
+  for (const texto of detalle) {
+    if (!texto) {
+      continue;
+    }
+    const parrafo = document.createElement("p");
+    parrafo.textContent = texto;
+    comprobanteDetalle.appendChild(parrafo);
+  }
+
   comprobanteSection.hidden = false;
 }
 
-tipoSelect.addEventListener("change", () => {
-  const tipo = tipoSelect.value;
-  const bloquePropia = document.getElementById("campo-cuenta-propia");
-  const bloqueTercero = document.getElementById("campo-cuenta-tercero");
-
-  if (tipo === "transfer-own") {
-    bloquePropia.hidden = false;
-    bloqueTercero.hidden = true;
-  } else if (tipo === "transfer-third") {
-    bloqueTercero.hidden = false;
-    bloquePropia.hidden = true;
-  } else {
-    bloquePropia.hidden = true;
-    bloqueTercero.hidden = true;
+function obtenerTipoMovimiento(tipo, esDestino) {
+  if (tipo === "deposit") {
+    return "deposit";
   }
-});
+  if (tipo === "withdrawal") {
+    return "withdrawal";
+  }
+  return esDestino ? "transfer_in" : "transfer_out";
+}
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-
-  const monto = Number(montoInput.value);
-  const tipo = tipoSelect.value;
-  const destinoPropioId = document.getElementById("cuenta-destino-propia").value;
-  const numeroTercero = document.getElementById("numero-cuenta-tercero").value;
-
-  // Cuenta temporal de prueba mientras se conecta con las cuentas reales del usuario
-  const cuentaPrueba = {
-    id: 1,
-    number: "4001234567",
-    balance: 1500000,
-    status: "active"
-  };
-
-  const resultado = validarOperacion(
-    cuentaPrueba,
-    monto,
-    tipo,
-    destinoPropioId,
-    numeroTercero
+async function procesarOperacion(datos) {
+  const cuentasActuales = obtenerCuentas(usuarioActual);
+  const cuentaOrigen = cuentasActuales.find(
+    (cuenta) => String(cuenta.numeroCuenta) === datos.numeroOrigen
   );
 
-  if (!resultado.valido) {
-    mensajeEstado.textContent = resultado.mensaje;
-    comprobanteSection.hidden = true;
+  if (!cuentaOrigen) {
+    throw new Error("Selecciona una cuenta de origen válida.");
+  }
+  if (cuentaOrigen.estado !== "Activa" && cuentaOrigen.estado !== "active") {
+    throw new Error("La cuenta de origen está bloqueada o inactiva.");
+  }
+
+  const requiereSaldo = datos.tipo !== "deposit";
+  const saldoOrigen = Number(cuentaOrigen.saldo);
+  if (!Number.isFinite(saldoOrigen)) {
+    throw new Error("El saldo de la cuenta de origen no es válido.");
+  }
+  if (requiereSaldo && datos.monto > saldoOrigen) {
+    throw new Error("Saldo insuficiente para realizar la operación.");
+  }
+
+  let usuarioDestino = null;
+  let cuentaDestino = null;
+
+  if (datos.tipo === "transfer-own") {
+    cuentaDestino = cuentasActuales.find(
+      (cuenta) => String(cuenta.numeroCuenta) === datos.numeroDestino
+    );
+    usuarioDestino = usuarioActual;
+  } else if (datos.tipo === "transfer-third") {
+    const destinoEncontrado = buscarCuentaTercero(datos.numeroDestino);
+    if (!destinoEncontrado) {
+      throw new Error("No se encontró la cuenta destino en JSON Server.");
+    }
+    usuarioDestino = destinoEncontrado.usuario;
+    cuentaDestino = destinoEncontrado.cuenta;
+  }
+
+  if (cuentaDestino && cuentaDestino.estado !== "Activa" && cuentaDestino.estado !== "active") {
+    throw new Error("La cuenta destino está bloqueada o inactiva.");
+  }
+
+  const tipoOrigen = obtenerTipoMovimiento(datos.tipo, false);
+  const textoOperacion = {
+    deposit: "Depósito",
+    withdrawal: "Retiro",
+    "transfer-own": "Transferencia entre cuentas propias",
+    "transfer-third": "Transferencia a terceros"
+  }[datos.tipo];
+
+  const movimientoOrigen = crearMovimiento(
+    tipoOrigen,
+    datos.monto,
+    datos.descripcion,
+    datos.numeroDestino
+  );
+  const cambioOrigen = datos.tipo === "deposit" ? datos.monto : -datos.monto;
+  let cuentasOrigenNuevas = cambiarCuenta(
+    cuentasActuales,
+    datos.numeroOrigen,
+    cambioOrigen,
+    movimientoOrigen
+  );
+
+  let cuentasDestinoNuevas = null;
+  if (cuentaDestino) {
+    const movimientoDestino = crearMovimiento(
+      obtenerTipoMovimiento(datos.tipo, true),
+      datos.monto,
+      datos.descripcion,
+      datos.numeroOrigen
+    );
+
+    if (usuarioDestino.id === usuarioActual.id) {
+      cuentasOrigenNuevas = cambiarCuenta(
+        cuentasOrigenNuevas,
+        datos.numeroDestino,
+        datos.monto,
+        movimientoDestino
+      );
+    } else {
+      cuentasDestinoNuevas = cambiarCuenta(
+        obtenerCuentas(usuarioDestino),
+        datos.numeroDestino,
+        datos.monto,
+        movimientoDestino
+      );
+    }
+  }
+
+  if (!window.confirm(`¿Confirmas ${textoOperacion.toLowerCase()} por ${formatearMoneda(datos.monto)}?`)) {
+    mostrarMensaje("Operación cancelada.");
     return;
   }
 
-  const confirmar = window.confirm(
-    `Confirmar operación: ${tipo} por ${formatearMoneda(monto)}?`
-  );
-
-  if (!confirmar) {
-    mensajeEstado.textContent = "Operación cancelada.";
-    return;
+  if (cuentasDestinoNuevas) {
+    await guardarCuentasUsuario(usuarioDestino, cuentasDestinoNuevas);
   }
 
-  mensajeEstado.textContent = "Operación completada.";
-  renderizarComprobante({
-    tipo,
-    cuentaOrigen: cuentaPrueba.number,
-    monto,
-    descripcion: descripcionInput.value.trim(),
-    fecha: new Date().toLocaleString("es-CO")
+  try {
+    await guardarCuentasUsuario(usuarioActual, cuentasOrigenNuevas);
+  } catch (error) {
+    if (cuentasDestinoNuevas) {
+      try {
+        await guardarCuentasUsuario(usuarioDestino, obtenerCuentas(usuarioDestino));
+      } catch (errorReversion) {
+        throw new Error("No se pudo completar ni revertir la transferencia. Revisa los saldos de ambas cuentas.");
+      }
+    }
+    throw error;
+  }
+
+  usuarioActual.cuentasBancarias = cuentasOrigenNuevas;
+  if (cuentasDestinoNuevas) {
+    usuarioDestino.cuentasBancarias = cuentasDestinoNuevas;
+  }
+
+  cargarCuentasEnSelectores();
+  mostrarMensaje("Operación completada.");
+  mostrarComprobante({
+    tipoTexto: textoOperacion,
+    numeroOrigen: datos.numeroOrigen,
+    numeroDestino: datos.numeroDestino,
+    monto: datos.monto,
+    descripcion: datos.descripcion
   });
+  form.reset();
+  tipoSelect.dispatchEvent(new Event("change"));
+}
+
+tipoSelect.addEventListener("change", () => {
+  const esTransferenciaPropia = tipoSelect.value === "transfer-own";
+  const esTransferenciaTercero = tipoSelect.value === "transfer-third";
+
+  document.getElementById("campo-cuenta-propia").hidden = !esTransferenciaPropia;
+  document.getElementById("campo-cuenta-tercero").hidden = !esTransferenciaTercero;
 });
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  comprobanteSection.hidden = true;
+
+  const datos = validarFormulario();
+  if (!datos) {
+    return;
+  }
+
+  if (!usuarioActual) {
+    alert(`No se encontró el usuario de prueba ${usuarioActualId} en JSON Server.`);
+    return;
+  }
+
+  try {
+    await procesarOperacion(datos);
+  } catch (error) {
+    mostrarMensaje(error.message);
+    alert(error.message);
+  }
+});
+
+cargarDatos();
