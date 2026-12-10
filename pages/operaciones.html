@@ -3,76 +3,103 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Operaciones</title>
+  <title>Operaciones | Nu (Académico)</title>
+  <link rel="stylesheet" href="../css/banca.css" />
 </head>
-<body>
-  <header>
-    <h1>Operaciones</h1>
-    <nav aria-label="Navegación principal">
-      <ul>
-        <li><a href="dashboard.html">Dashboard</a></li>
-        <li><a href="cuentas.html">Cuentas</a></li>
-        <li><a href="operaciones.html">Operaciones</a></li>
-        <li><a href="historial.html">Historial</a></li>
-      </ul>
-    </nav>
-  </header>
+<body class="bank-page">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="dashboard.html">Nu <span>(Académico)</span></a>
+      <nav class="side-nav" aria-label="Navegación principal">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="cuentas.html">Cuentas</a>
+        <a href="operaciones.html" aria-current="page">Operaciones</a>
+        <a href="historial.html">Historial</a>
+      </nav>
+    </aside>
 
-  <main>
-    <section aria-labelledby="titulo-operacion">
-      <h2 id="titulo-operacion">Realizar operación</h2>
-
-      <form id="form-operacion">
+    <div class="app-main">
+      <header class="topbar">
         <div>
-          <label for="tipo-operacion">Tipo de operación</label>
-          <select id="tipo-operacion" name="type">
-            <option value="deposit">Depósito a cuenta propia</option>
-            <option value="withdrawal">Retiro de cuenta propia</option>
-            <option value="transfer-own">Transferencia entre cuentas propias</option>
-            <option value="transfer-third">Transferencia a terceros</option>
-          </select>
+          <p class="eyebrow">Nu (Académico)</p>
+          <h1>Operaciones</h1>
         </div>
+        <a class="topbar-link" href="dashboard.html">Volver al dashboard</a>
+      </header>
 
-        <div>
-          <label for="cuenta-origen">Cuenta</label>
-          <select id="cuenta-origen" name="accountId">
-            <option value="">Selecciona una cuenta</option>
-          </select>
-        </div>
+      <nav class="mobile-nav" aria-label="Navegación principal">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="cuentas.html">Cuentas</a>
+        <a href="operaciones.html" aria-current="page">Operaciones</a>
+        <a href="historial.html">Historial</a>
+      </nav>
 
-        <div id="campo-cuenta-propia" hidden>
-          <label for="cuenta-destino-propia">Cuenta destino propia</label>
-          <select id="cuenta-destino-propia" name="ownTargetAccount">
-            <option value="">Selecciona otra cuenta tuya</option>
-          </select>
-        </div>
+      <main class="page-content">
+        <section class="page-banner" aria-labelledby="titulo-operacion">
+          <p class="banner-label">Tu dinero, a tu manera</p>
+          <h2 id="titulo-operacion">Realizar una operación</h2>
+          <p>Deposita, retira o transfiere dinero entre tus cuentas.</p>
+        </section>
 
-        <div id="campo-cuenta-tercero" hidden>
-          <label for="numero-cuenta-tercero">Número de cuenta destino (tercero)</label>
-          <input type="text" id="numero-cuenta-tercero" name="targetAccount" />
-        </div>
+        <section class="content-card operation-card" aria-label="Datos de la operación">
+          <form id="form-operacion" class="form-grid">
+            <div class="form-field">
+              <label for="tipo-operacion">Tipo de operación</label>
+              <select id="tipo-operacion" name="type">
+                <option value="deposit">Depósito a cuenta propia</option>
+                <option value="withdrawal">Retiro de cuenta propia</option>
+                <option value="transfer-own">Transferencia entre cuentas propias</option>
+                <option value="transfer-third">Transferencia a terceros</option>
+              </select>
+            </div>
 
-        <div>
-          <label for="monto-operacion">Monto</label>
-          <input type="number" id="monto-operacion" name="amount" step="any" />
-        </div>
+            <div class="form-field">
+              <label for="cuenta-origen">Cuenta</label>
+              <select id="cuenta-origen" name="accountId">
+                <option value="">Selecciona una cuenta</option>
+              </select>
+            </div>
 
-        <div>
-          <label for="descripcion-operacion">Descripción</label>
-          <input type="text" id="descripcion-operacion" name="description" />
-        </div>
+            <div id="campo-cuenta-propia" class="form-field" hidden>
+              <label for="cuenta-destino-propia">Cuenta destino propia</label>
+              <select id="cuenta-destino-propia" name="ownTargetAccount">
+                <option value="">Selecciona otra cuenta tuya</option>
+              </select>
+            </div>
 
-        <button type="submit">Continuar</button>
-      </form>
+            <div id="campo-cuenta-tercero" class="form-field" hidden>
+              <label for="numero-cuenta-tercero">Número de cuenta destino (tercero)</label>
+              <input type="text" id="numero-cuenta-tercero" name="targetAccount" />
+            </div>
 
-      <p id="mensaje-estado" role="alert"></p>
-    </section>
+            <div class="form-field">
+              <label for="monto-operacion">Monto</label>
+              <input type="number" id="monto-operacion" name="amount" step="any" />
+            </div>
 
-    <section id="comprobante-section" aria-live="polite" hidden>
-      <h2>Comprobante</h2>
-      <div id="comprobante-detalle"></div>
-    </section>
-  </main>
+            <div class="form-field">
+              <label for="descripcion-operacion">Descripción</label>
+              <input type="text" id="descripcion-operacion" name="description" />
+            </div>
+
+            <div class="form-actions">
+              <button class="button button-primary" type="submit">Continuar</button>
+            </div>
+          </form>
+
+          <p id="mensaje-estado" class="status-message" role="alert"></p>
+        </section>
+
+        <section id="comprobante-section" class="content-card receipt-card" aria-live="polite" hidden>
+          <div class="section-heading">
+            <span class="section-mark" aria-hidden="true"></span>
+            <h2>Comprobante</h2>
+          </div>
+          <div id="comprobante-detalle" class="receipt-details"></div>
+        </section>
+      </main>
+    </div>
+  </div>
 
   <script type="module" src="../js/operaciones.js"></script>
 </body>
