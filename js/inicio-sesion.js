@@ -99,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             mostrarMensaje(`Bienvenido/a, ${cuenta.nombre}.`, "exito");
             setTimeout(() => {
-                window.location.href = "../index.html";
+                window.location.href = "dashboard.html";
             }, 600);
         } catch {
             mostrarMensaje("No fue posible iniciar sesión.");

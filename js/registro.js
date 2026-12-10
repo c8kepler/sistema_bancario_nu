@@ -15,6 +15,46 @@ document.addEventListener("DOMContentLoaded", () => {
         return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
     }
 
+    async function crearCuentaBancaria(usuario) {
+        for (let intento = 0; intento < 5; intento++) {
+            const digitos = crypto.getRandomValues(new Uint8Array(10));
+            const numeroCuenta = Array.from(digitos, (digito) => digito % 10).join("");
+            const respuestaBusqueda = await fetch(
+                "http://localhost:3000/cuentasBancarias"
+            );
+
+            if (!respuestaBusqueda.ok) {
+                throw new Error("No fue posible verificar el número de cuenta.");
+            }
+
+            const cuentasExistentes = await respuestaBusqueda.json();
+            if (cuentasExistentes.some((cuenta) => cuenta.numeroCuenta === numeroCuenta)) {
+                continue;
+            }
+
+            const respuestaCreacion = await fetch("http://localhost:3000/cuentasBancarias", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    numeroCuenta,
+                    usuarioId: usuario.id,
+                    titular: usuario.nombre,
+                    tipo: "Ahorros",
+                    saldo: 0,
+                    status: "active"
+                })
+            });
+
+            if (!respuestaCreacion.ok) {
+                throw new Error("No fue posible crear la cuenta bancaria.");
+            }
+
+            return numeroCuenta;
+        }
+
+        throw new Error("No fue posible asignar un número de cuenta único.");
+    }
+
     function mostrarMensaje(texto, tipo = "error") {
         mensaje.textContent = texto;
         mensaje.className = `rounded-md px-3 py-2 text-sm ${tipo === "exito"
@@ -148,11 +188,36 @@ document.addEventListener("DOMContentLoaded", () => {
                 throw new Error("No fue posible crear la cuenta.");
             }
 
+            const usuarioCreado = await respuestaRegistro.json();
+            let numeroCuentaBancaria;
+
+            try {
+                numeroCuentaBancaria = await crearCuentaBancaria(usuarioCreado);
+            } catch (error) {
+                const respuestaReversion = await fetch(
+                    `http://localhost:3000/cuentas/${encodeURIComponent(usuarioCreado.id)}`,
+                    { method: "DELETE" }
+                );
+
+                if (!respuestaReversion.ok) {
+                    throw new Error(
+                        `${error.message} Tampoco fue posible revertir el registro del usuario.`
+                    );
+                }
+
+                throw error;
+            }
+
             form.reset();
             confirmarPassword.setCustomValidity("");
-            mostrarMensaje("¡Cuenta creada correctamente!", "exito");
+            mostrarMensaje(
+                `¡Cuenta creada correctamente! Tu número de cuenta es ${numeroCuentaBancaria}.`,
+                "exito"
+            );
         } catch (error) {
-            mostrarMensaje("No se pudo conectar con JSON Server. Ejecuta el servidor en el puerto 3000.");
+            mostrarMensaje(
+                `No se pudo completar el registro: ${error.message} Asegúrate de que JSON Server esté activo en el puerto 3000.`
+            );
         } finally {
             const boton = form.querySelector("button[type='submit']");
             boton.disabled = false;

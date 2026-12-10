@@ -26,7 +26,7 @@
       <form id="form-operacion">
         <div>
           <label for="tipo-operacion">Tipo de operación</label>
-          <select id="tipo-operacion" name="type">
+          <select id="tipo-operacion" name="type" required>
             <option value="deposit">Depósito a cuenta propia</option>
             <option value="withdrawal">Retiro de cuenta propia</option>
             <option value="transfer-own">Transferencia entre cuentas propias</option>
@@ -36,26 +36,38 @@
 
         <div>
           <label for="cuenta-origen">Cuenta</label>
-          <select id="cuenta-origen" name="accountId">
+          <select id="cuenta-origen" name="accountNumber" required>
             <option value="">Selecciona una cuenta</option>
           </select>
         </div>
 
         <div id="campo-cuenta-propia" hidden>
           <label for="cuenta-destino-propia">Cuenta destino propia</label>
-          <select id="cuenta-destino-propia" name="ownTargetAccount">
+          <select id="cuenta-destino-propia" name="ownTargetAccountNumber">
             <option value="">Selecciona otra cuenta tuya</option>
           </select>
         </div>
 
         <div id="campo-cuenta-tercero" hidden>
           <label for="numero-cuenta-tercero">Número de cuenta destino (tercero)</label>
-          <input type="text" id="numero-cuenta-tercero" name="targetAccount" />
+          <input
+            type="text"
+            id="numero-cuenta-tercero"
+            name="targetAccount"
+            autocomplete="off"
+          />
         </div>
 
         <div>
           <label for="monto-operacion">Monto</label>
-          <input type="number" id="monto-operacion" name="amount" step="any" />
+          <input
+            type="number"
+            id="monto-operacion"
+            name="amount"
+            min="0.01"
+            step="0.01"
+            required
+          />
         </div>
 
         <div>

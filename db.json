@@ -1,4 +1,80 @@
 {
-  "cuentas": [],
+  "cuentas": [
+    {
+      "id": "usuario-provisional-pruebas",
+      "nombre": "Usuario Provisional",
+      "documento": "9000000000",
+      "fechaNacimiento": "1990-01-01",
+      "email": "pruebas@nu.test",
+      "telefono": "0000000000",
+      "passwordHash": "a1b61da2a5ecc358dd9964a9b540214a2a49a8c1fc9f79400cfd66d8cc3c5ad7"
+    },
+    {
+      "nombre": "Carlos Martinez",
+      "documento": "6094739",
+      "fechaNacimiento": "2000-05-10",
+      "email": "carlosmiguelmartinez257@gmail.com",
+      "telefono": "+573028016928",
+      "passwordHash": "82292415e8b12d7060266b976b6f07fec56dc2c8c0d991b23915e22a795b7023",
+      "id": "EEJIp7CGbiU"
+    },
+    {
+      "nombre": "Carlos Miguel Riwi",
+      "documento": "6094739",
+      "fechaNacimiento": "2000-05-10",
+      "email": "carlosmiguelriwi@gmail.com",
+      "telefono": "+57 3028016928",
+      "passwordHash": "5d501d8277cbc7c488aafecd5d45049f1f611ca77299b04290612059e8cab15f",
+      "id": "bs12l5iQxzs"
+    }
+  ],
+  "cuentasBancarias": [
+    {
+      "id": "cuenta-provisional-pruebas",
+      "numeroCuenta": "7000000001",
+      "usuarioId": "usuario-provisional-pruebas",
+      "titular": "Usuario Provisional",
+      "tipo": "Ahorros",
+      "saldo": 1000000,
+      "status": "active"
+    },
+    {
+      "numeroCuenta": "4756611637",
+      "usuarioId": "EEJIp7CGbiU",
+      "titular": "Carlos Martinez",
+      "tipo": "Ahorros",
+      "saldo": 0,
+      "status": "active",
+      "id": "IrXzD8oJFr0"
+    },
+    {
+      "numeroCuenta": "9000000001",
+      "usuarioId": "provisional-tercero-1",
+      "titular": "Titular de prueba 1",
+      "tipo": "Ahorros",
+      "saldo": 0,
+      "status": "active",
+      "id": "provisional-tercero-1"
+    },
+    {
+      "numeroCuenta": "9000000002",
+      "usuarioId": "provisional-tercero-2",
+      "titular": "Titular de prueba 2",
+      "tipo": "Ahorros",
+      "saldo": 0,
+      "status": "active",
+      "id": "provisional-tercero-2"
+    },
+    {
+      "numeroCuenta": "9067843221",
+      "usuarioId": "bs12l5iQxzs",
+      "titular": "Carlos Miguel Riwi",
+      "tipo": "Ahorros",
+      "saldo": 0,
+      "status": "active",
+      "id": "_Ml7VMeWMNE"
+    }
+  ],
+  "movimientos": [],
   "$schema": "./node_modules/json-server/schema.json"
 }
