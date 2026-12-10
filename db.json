@@ -82,6 +82,15 @@
           ]
         }
       ]
+    },
+    {
+      "nombre": "Pipesote",
+      "documento": "1027909050",
+      "fechaNacimiento": "2007-05-29",
+      "email": "pipesote@gmail.com",
+      "telefono": "314907650",
+      "passwordHash": "a67ea19c4727fa210e779d126386b236782ddbf2d89b57034f7a38077e0d1411",
+      "id": "khjSURTWFZY"
     }
   ],
   "movimientos": [
