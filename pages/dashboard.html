@@ -65,9 +65,9 @@
                     <div class="flex flex-wrap gap-3">
 
                         <!-- TODO: Conectar con el módulo de operaciones -->
-                        <button type="button" class="bg-white text-purple-700 px-5 py-3 rounded-lg font-semibold">
+                        <a type="button" class="bg-white text-purple-700 px-5 py-3 rounded-lg font-semibold" href="./operaciones.html">
                             Transferir dinero
-                        </button>
+                        </a>
 
                         <!-- TODO: Conectar con el modulo de operaciones -->
                         <button type="button" class="bg-purple-600 border border-purple-400 text-white px-5 py-3 rounded-lg font-semibold">
@@ -103,13 +103,36 @@
 
                 </section>
 
+                <!-- Últimos movimientos -->
+                <section class="mb-8">
+
+                    <div class="flex items-center justify-between mb-5">
+
+                        <h2 class="text-xl font-bold text-gray-900">
+                            Últimos movimientos
+                        </h2>
+
+                        <a href="historial.html" class="text-purple-700 font-semibold text-sm hover:underline">
+                            Ver historial
+                        </a>
+
+                    </div>
+
+                    <!-- Aquí se muestran los últimos 5 movimientos desde JavaScript -->
+                    <div id="ultimosMovimientos" class="bg-white rounded-2xl border border-gray-200 p-6">
+
+                    </div>
+
+                </section>
+
             </main>
 
         </div>
 
     </div>
 
-    <script src="../js/dashboard.js"></script>
+    <!-- type = module, permite la importación de funciones -->
+    <script type="module" src="../js/dashboard.js"></script>
 </body>
 
 </html>
