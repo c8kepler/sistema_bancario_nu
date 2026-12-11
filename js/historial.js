@@ -11,6 +11,8 @@ const tablaBody = document.getElementById("tabla-movimientos");
 const btnAnterior = document.getElementById("btn-anterior");
 const btnSiguiente = document.getElementById("btn-siguiente");
 const infoPagina = document.getElementById("info-pagina");
+const btnDescargarCsv = document.getElementById("btn-descargar-csv");
+const btnDescargarPdf = document.getElementById("btn-descargar-pdf");
 
 let movimientos = [];
 let paginaActual = 1;
@@ -24,9 +26,212 @@ function formatearMoneda(valor) {
   }).format(Number(valor) || 0);
 }
 
+function obtenerNombreArchivo(extension) {
+  const hoy = new Date();
+  const fecha = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}`;
+  return `extracto-movimientos-${fecha}.${extension}`;
+}
+
+function descargarArchivo(contenido, tipo, nombreArchivo) {
+  const blob = contenido instanceof Blob ? contenido : new Blob([contenido], { type: tipo });
+  const url = URL.createObjectURL(blob);
+  const enlace = document.createElement("a");
+  enlace.href = url;
+  enlace.download = nombreArchivo;
+  document.body.appendChild(enlace);
+  enlace.click();
+  enlace.remove();
+  URL.revokeObjectURL(url);
+}
+
+function escaparCsv(valor) {
+  const texto = String(valor ?? "");
+  return `"${texto.replaceAll('"', '""')}"`;
+}
+
+function descargarCsv(movimientosFiltrados) {
+  const encabezados = ["Fecha", "Cuenta", "Titular", "Tipo", "Concepto", "Monto"];
+  const filas = movimientosFiltrados.map((movimiento) => [
+    obtenerFechaISO(movimiento.date),
+    movimiento.accountId,
+    movimiento.ownerName,
+    obtenerEtiquetaTipo(movimiento.type),
+    movimiento.description,
+    movimiento.amount
+  ]);
+  const csv = "\uFEFF" + [encabezados, ...filas]
+    .map((fila) => fila.map(escaparCsv).join(","))
+    .join("\r\n");
+  descargarArchivo(csv, "text/csv;charset=utf-8", obtenerNombreArchivo("csv"));
+}
+
+function textoPdf(texto) {
+  const reemplazos = {
+    á: "\\351", Á: "\\301", é: "\\351", É: "\\305",
+    í: "\\355", Í: "\\315", ó: "\\363", Ó: "\\323",
+    ú: "\\372", Ú: "\\332", ü: "\\374", Ü: "\\334",
+    ñ: "\\361", Ñ: "\\321",
+    "$": "\\044", "\\": "\\\\", "(": "\\(", ")": "\\)"
+  };
+  return String(texto ?? "").replace(/[áÁéÉíÍóÓúÚüÜñÑ$\\()]/g, (caracter) => reemplazos[caracter]);
+}
+
+function dividirTextoPdf(texto, longitudMaxima) {
+  const palabras = String(texto || "").split(/\s+/).filter(Boolean);
+  if (palabras.length === 0) return [""];
+
+  const lineas = [];
+  let lineaActual = "";
+  palabras.forEach((palabra) => {
+    const candidata = lineaActual ? `${lineaActual} ${palabra}` : palabra;
+    if (candidata.length <= longitudMaxima) {
+      lineaActual = candidata;
+    } else {
+      if (lineaActual) lineas.push(lineaActual);
+      lineaActual = palabra;
+    }
+  });
+  if (lineaActual) lineas.push(lineaActual);
+  return lineas;
+}
+
+function crearPdf(movimientosFiltrados) {
+  const columnas = [
+    { titulo: "Fecha", x: 21, ancho: 70 },
+    { titulo: "Cuenta", x: 91, ancho: 95 },
+    { titulo: "Titular", x: 186, ancho: 125 },
+    { titulo: "Tipo", x: 311, ancho: 145 },
+    { titulo: "Concepto", x: 456, ancho: 205 },
+    { titulo: "Monto", x: 661, ancho: 110 }
+  ];
+  const paginas = [];
+
+  if (movimientosFiltrados.length === 0) {
+    paginas.push([]);
+  } else {
+    let paginaActual = [];
+    let yDisponible = 500;
+
+    movimientosFiltrados.forEach((movimiento) => {
+      const conceptoLineas = dividirTextoPdf(movimiento.description, 34);
+      const tipoLineas = dividirTextoPdf(obtenerEtiquetaTipo(movimiento.type), 24);
+      const titularLineas = dividirTextoPdf(movimiento.ownerName, 20);
+      const altura = Math.max(20, 8 + Math.max(conceptoLineas.length, tipoLineas.length, titularLineas.length) * 9);
+
+      if (yDisponible - altura < 45) {
+        paginas.push(paginaActual);
+        paginaActual = [];
+        yDisponible = 500;
+      }
+
+      paginaActual.push({ movimiento, conceptoLineas, tipoLineas, titularLineas, altura });
+      yDisponible -= altura;
+    });
+    paginas.push(paginaActual);
+  }
+
+  const objetos = [];
+  objetos[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+
+  const idsPaginas = [];
+  const idsContenidos = [];
+  paginas.forEach((_, indice) => {
+    idsPaginas.push(4 + indice * 2);
+    idsContenidos.push(5 + indice * 2);
+  });
+  objetos[2] = `<< /Type /Pages /Kids [${idsPaginas.map((id) => `${id} 0 R`).join(" ")}] /Count ${paginas.length} >>`;
+  objetos[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>";
+
+  paginas.forEach((pagina, indice) => {
+    const pageId = idsPaginas[indice];
+    const contentId = idsContenidos[indice];
+    objetos[pageId] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 3 0 R >> >> /Contents ${contentId} 0 R >>`;
+
+    const comandos = [
+      "/F1 16 Tf",
+      "1 0 0 1 21 575 Tm",
+      `(${textoPdf(`Extracto bancario - Pagina ${indice + 1} de ${paginas.length}`)}) Tj`,
+      "0.75 w",
+      "0.82 0.80 0.86 RG",
+      "0.96 0.95 0.97 rg"
+    ];
+
+    columnas.forEach((columna) => {
+      comandos.push(`${columna.x} 530 ${columna.ancho} 30 re f`);
+      comandos.push(`/F1 8 Tf 1 0 0 1 ${columna.x + 5} 541 Tm (${textoPdf(columna.titulo)}) Tj`);
+    });
+
+    comandos.push("0.50 w 0.82 0.80 0.86 RG 0.40 0.38 0.42 rg");
+    let y = 500;
+
+    pagina.forEach((fila) => {
+      const movimiento = fila.movimiento;
+      const altura = fila.altura;
+      y -= altura;
+
+      columnas.forEach((columna) => {
+        comandos.push(`${columna.x} ${y} ${columna.ancho} ${altura} re S`);
+      });
+
+      const valores = [
+        obtenerFechaISO(movimiento.date),
+        String(movimiento.accountId),
+        fila.titularLineas,
+        fila.tipoLineas,
+        fila.conceptoLineas,
+        [formatearMoneda(movimiento.amount)]
+      ];
+
+      columnas.forEach((columna, indiceColumna) => {
+        const contenido = valores[indiceColumna];
+        const lineas = Array.isArray(contenido) ? contenido : [contenido];
+        const desplazamiento = indiceColumna === 5 ? 0 : 5;
+        lineas.forEach((linea, indiceLinea) => {
+          const texto = textoPdf(linea);
+          const yLinea = y + altura - 14 - indiceLinea * 9;
+          let xLinea = columna.x + desplazamiento;
+          if (indiceColumna === 5) {
+            xLinea = columna.x + columna.ancho - 5 - (String(linea).length * 4.5);
+          }
+          comandos.push(`/F1 7.5 Tf 1 0 0 1 ${xLinea} ${yLinea} Tm (${texto}) Tj`);
+        });
+      });
+    });
+
+    if (pagina.length === 0) {
+      comandos.push("/F1 9 Tf 1 0 0 1 21 500 Tm (No hay movimientos para mostrar.) Tj");
+    }
+
+    const contenido = comandos.join("\n");
+    objetos[contentId] = `<< /Length ${contenido.length} >>\nstream\n${contenido}\nendstream`;
+  });
+
+  let pdf = "%PDF-1.4\n";
+  const desplazamientos = [0];
+  for (let id = 1; id < objetos.length; id++) {
+    if (!objetos[id]) continue;
+    desplazamientos[id] = pdf.length;
+    pdf += `${id} 0 obj\n${objetos[id]}\nendobj\n`;
+  }
+
+  const inicioXref = pdf.length;
+  pdf += `xref\n0 ${objetos.length}\n`;
+  pdf += "0000000000 65535 f \n";
+  for (let id = 1; id < objetos.length; id++) {
+    pdf += desplazamientos[id] ? `${String(desplazamientos[id]).padStart(10, "0")} 00000 n \n` : "0000000000 00000 f \n";
+  }
+  pdf += `trailer\n<< /Size ${objetos.length} /Root 1 0 R >>\nstartxref\n${inicioXref}\n%%EOF`;
+
+  return new Blob([pdf], { type: "application/pdf" });
+}
+
+function descargarPdf(movimientosFiltrados) {
+  descargarArchivo(crearPdf(movimientosFiltrados), "application/pdf", obtenerNombreArchivo("pdf"));
+}
+
 function obtenerEtiquetaTipo(tipo) {
   const etiquetas = {
-    deposit: "Depósito",
+    deposit: "Deposito",
     withdrawal: "Retiro",
     transfer_out: "Transferencia enviada",
     transfer_in: "Transferencia recibida"
@@ -102,6 +307,8 @@ function renderizar() {
   }
 
   infoPagina.textContent = `Página ${paginaActual} de ${totalPaginas}`;
+  btnDescargarCsv.disabled = movimientosFiltrados.length === 0;
+  btnDescargarPdf.disabled = movimientosFiltrados.length === 0;
   btnAnterior.disabled = paginaActual <= 1;
   btnSiguiente.disabled = paginaActual >= totalPaginas;
 }
@@ -175,6 +382,14 @@ btnAnterior.addEventListener("click", () => {
     paginaActual--;
     renderizar();
   }
+});
+
+btnDescargarCsv.addEventListener("click", () => {
+  descargarCsv(obtenerMovimientosFiltrados());
+});
+
+btnDescargarPdf.addEventListener("click", () => {
+  descargarPdf(obtenerMovimientosFiltrados());
 });
 
 btnSiguiente.addEventListener("click", () => {

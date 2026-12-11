@@ -167,6 +167,27 @@ body.bank-page {
   margin-bottom: 19px;
 }
 
+.export-heading {
+  justify-content: space-between;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.export-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.export-button {
+  min-height: 40px;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+
 .section-heading h2 {
   margin: 0;
   font-size: 1.08rem;
@@ -302,14 +323,16 @@ body.bank-page {
 
 .movement-table {
   width: 100%;
+  min-width: 940px;
   border-collapse: collapse;
+  table-layout: fixed;
   text-align: left;
   white-space: nowrap;
 }
 
 .movement-table th,
 .movement-table td {
-  padding: 13px 15px;
+  padding: 13px 18px;
   border-bottom: 1px solid #eeeaf1;
   font-size: 0.87rem;
 }
@@ -322,6 +345,27 @@ body.bank-page {
   letter-spacing: 0.035em;
   text-transform: uppercase;
 }
+
+.movement-table th:nth-child(1),
+.movement-table td:nth-child(1) { width: 110px; }
+
+.movement-table th:nth-child(2),
+.movement-table td:nth-child(2) { width: 140px; }
+
+.movement-table th:nth-child(3),
+.movement-table td:nth-child(3) { width: 150px; }
+
+.movement-table th:nth-child(4),
+.movement-table td:nth-child(4) { width: 180px; }
+
+.movement-table th:nth-child(5),
+.movement-table td:nth-child(5) {
+  width: 230px;
+  white-space: normal;
+}
+
+.movement-table th:nth-child(6),
+.movement-table td:nth-child(6) { width: 130px; }
 
 .movement-table td {
   color: #39333f;
@@ -414,6 +458,19 @@ body.bank-page {
 }
 
 @media (max-width: 520px) {
+  .export-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .export-actions {
+    width: 100%;
+  }
+
+  .export-button {
+    flex: 1;
+  }
+
   .topbar {
     align-items: flex-start;
   }
