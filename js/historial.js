@@ -72,6 +72,9 @@ function agregarCelda(fila, texto) {
 
 function renderizar() {
   const movimientosFiltrados = obtenerMovimientosFiltrados();
+  document.dispatchEvent(new CustomEvent("historial:movimientos-actualizados", {
+    detail: { movimientos: movimientosFiltrados }
+  }));
   const totalPaginas = Math.max(1, Math.ceil(movimientosFiltrados.length / POR_PAGINA));
   paginaActual = Math.min(paginaActual, totalPaginas);
   const inicio = (paginaActual - 1) * POR_PAGINA;
