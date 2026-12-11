@@ -106,8 +106,17 @@ button:focus-visible {
     line-height: 1;
 }
 
+.landing-header .brand-mark {
+    color: var(--landing-accent-light);
+}
+
 .brand-mark span {
     color: var(--landing-accent-light);
+    margin-left: 8px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
 }
 
 .landing-nav {

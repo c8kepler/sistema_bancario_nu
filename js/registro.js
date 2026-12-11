@@ -19,9 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function mostrarMensaje(texto, tipo = "error") {
         mensaje.textContent = texto;
-        mensaje.className = `rounded-md px-3 py-2 text-sm ${tipo === "exito"
-            ? "bg-green-100 text-green-700"
-            : "bg-red-100 text-red-700"}`;
+        mensaje.className = `mensaje ${tipo === "exito" ? "mensaje-exito" : "mensaje-error"}`;
     }
 
     function calcularEdad(fechaNacimiento) {
@@ -149,6 +147,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 throw new Error("No fue posible crear la cuenta.");
             }
 
+            const cuenta = await respuestaRegistro.json();
+            const sesion = {
+                id: cuenta.id,
+                nombre: cuenta.nombre,
+                email: cuenta.email,
+                documento: cuenta.documento
+            };
+
+            localStorage.removeItem("sesion");
+            sessionStorage.setItem("sesion", JSON.stringify(sesion));
+            window.location.href = "./dashboard.html";
             form.reset();
             confirmarPassword.setCustomValidity("");
             mostrarMensaje(
