@@ -77,6 +77,16 @@
           </div>
         </section>
 
+        <section class="content-card chart-card" aria-label="Gráfica de ingresos y gastos">
+          <div class="section-heading">
+            <span class="section-mark" aria-hidden="true"></span>
+            <h2>Ingresos y gastos</h2>
+          </div>
+          <div class="chart-container">
+            <canvas id="grafica-movimientos" role="img" aria-label="Ingresos y gastos mensuales"></canvas>
+          </div>
+        </section>
+
         <section class="content-card movement-card" aria-label="Movimientos">
           <div class="section-heading">
             <span class="section-mark" aria-hidden="true"></span>
@@ -108,6 +118,8 @@
   </div>
 
   <script src="../js/auth-guard.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script type="module" src="../js/grafica-historial.js"></script>
   <script type="module" src="../js/historial.js"></script>
 </body>
 </html>
