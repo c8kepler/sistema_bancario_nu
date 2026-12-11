@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#362344">
+    <title>Iniciar sesión | Nu (Académico)</title>
+    <link rel="stylesheet" href="../src/output.css">
+    <link rel="stylesheet" href="../css/inicio-sesion.css">
+</head>
+<body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="login-header">
+        <a href="../index.html" class="login-logo" aria-label="Nu (Académico), página de inicio">nu <span>(Académico)</span></a>
+        <nav class="login-nav" aria-label="Navegación principal">
+            <a href="../index.html#experiencia">Tu cuenta</a>
+            <a href="../index.html#experiencia">Cómo funciona</a>
+            <a class="login-nav-cta" href="registro.html">Quiero ser Nu <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main class="login-main" id="contenido">
+        <section class="login-layout" aria-labelledby="login-title">
+            <div class="login-copy">
+                <p class="login-eyebrow"><span></span> NU (ACADÉMICO) <b>/</b> BANCO DIGITAL</p>
+                <h1>Nu,<br><em>en tu ritmo.</em></h1>
+                <p class="login-intro">Tus cuentas, movimientos y operaciones en un solo lugar. Simple de entender, fácil de usar.</p>
+
+                <div class="login-panel">
+                    <h2 id="login-title">Inicia sesión</h2>
+                    <p class="panel-intro">Ingresa tus datos para continuar.</p>
+
+                    <form id="login-form" aria-label="Formulario de inicio de sesión">
+                        <div class="login-field">
+                            <label for="correo">Correo electrónico</label>
+                            <input
+                                type="email"
+                                id="correo"
+                                name="correo"
+                                autocomplete="email"
+                                placeholder="nombre@correo.com"
+                                required
+                                class="login-input"
+                            >
+                        </div>
+
+                        <div class="login-field">
+                            <div class="password-label">
+                                <label for="contrasena">Contraseña</label>
+                                <a href="#" class="forgot-password">¿La olvidaste?</a>
+                            </div>
+                            <input
+                                type="password"
+                                id="contrasena"
+                                name="contrasena"
+                                autocomplete="current-password"
+                                placeholder="Ingresa tu contraseña"
+                                minlength="8"
+                                required
+                                class="login-input"
+                            >
+                        </div>
+
+                        <label class="remember-option">
+                            <input type="checkbox" name="recordar">
+                            <span>Mantener mi sesión iniciada</span>
+                        </label>
+
+                        <p id="login-mensaje" role="alert" class="login-message hidden"></p>
+
+                        <button type="submit" class="login-submit"><span class="login-submit-label">Iniciar sesión</span><span aria-hidden="true">→</span></button>
+                    </form>
+
+                    <p class="signup-prompt">¿Aún no tienes cuenta? <a href="registro.html">Regístrate</a></p>
+                </div>
+            </div>
+
+            <div class="login-art" role="img" aria-label="Vista ilustrativa de una tarjeta Nu">
+                <div class="login-art-caption"><span>TODO LO QUE NECESITAS</span><span>01 — NU</span></div>
+                <div class="login-card" aria-hidden="true">
+                    <div class="login-card-top">
+                        <span class="login-chip"><i></i><i></i><i></i></span>
+                        <span class="login-contactless">)))</span>
+                    </div>
+                    <span class="login-card-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 4826</span>
+                    <div class="login-card-bottom">
+                        <span>VALENTINA TORRES</span>
+                        <span class="login-card-brand">nu</span>
+                    </div>
+                    <span class="login-card-orbit"></span>
+                </div>
+                <div class="login-art-note"><span class="art-note-check" aria-hidden="true">✓</span><span><b>Tu cuenta, siempre contigo</b><small>Simple. Clara. A tu manera.</small></span></div>
+                <span class="login-art-decoration" aria-hidden="true">nu.</span>
+            </div>
+        </section>
+    </main>
+    <script src="../js/inicio-sesion.js" defer></script>
+</body>
+</html>

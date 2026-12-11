@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historial</title>
+  <link rel="stylesheet" href="../css/historial.css" />
+</head>
+<body class="bank-page">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="dashboard.html">Nu</a>
+      <nav class="side-nav" aria-label="Navegación principal">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="cuentas.html">Cuentas</a>
+        <a href="operaciones.html">Operaciones</a>
+        <a href="historial.html" aria-current="page">Historial</a>
+      </nav>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div>
+          <h1>Historial de movimientos</h1>
+        </div>
+        <a class="topbar-link" href="dashboard.html">Volver al dashboard</a>
+      </header>
+
+      <nav class="mobile-nav" aria-label="Navegación principal">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="cuentas.html">Cuentas</a>
+        <a href="operaciones.html">Operaciones</a>
+        <a href="historial.html" aria-current="page">Historial</a>
+      </nav>
+
+      <main class="page-content">
+        <section class="content-card" aria-label="Filtros">
+          <p id="titular-historial" aria-live="polite"></p>
+          <div class="section-heading">
+            <span class="section-mark" aria-hidden="true"></span>
+            <h2>Filtrar movimientos</h2>
+          </div>
+          <div class="filter-grid">
+            <div class="form-field">
+              <label for="filtro-cuenta">Cuenta</label>
+              <select id="filtro-cuenta">
+                <option value="all">Todas</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="filtro-tipo">Tipo</label>
+              <select id="filtro-tipo">
+                <option value="all">Todos</option>
+                <option value="deposit">Depósito</option>
+                <option value="withdrawal">Retiro</option>
+                <option value="transfer_out">Transferencia enviada</option>
+                <option value="transfer_in">Transferencia recibida</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="filtro-desde">Desde</label>
+              <input type="date" id="filtro-desde" />
+            </div>
+
+            <div class="form-field">
+              <label for="filtro-hasta">Hasta</label>
+              <input type="date" id="filtro-hasta" />
+            </div>
+
+            <div class="filter-action">
+              <button type="button" class="button button-secondary" id="btn-limpiar-filtros">
+                Limpiar filtros
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-card chart-card" aria-label="Gráfica de ingresos y gastos">
+          <div class="section-heading">
+            <span class="section-mark" aria-hidden="true"></span>
+            <h2>Ingresos y gastos</h2>
+          </div>
+          <div class="chart-container">
+            <canvas id="grafica-movimientos" role="img" aria-label="Ingresos y gastos mensuales"></canvas>
+          </div>
+        </section>
+
+        <section class="content-card movement-card" aria-label="Movimientos">
+          <div class="section-heading">
+            <span class="section-mark" aria-hidden="true"></span>
+            <h2>Movimientos recientes</h2>
+          </div>
+          <div class="table-scroll">
+            <table class="movement-table">
+              <thead>
+                <tr>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Cuenta</th>
+                  <th scope="col">Titular</th>
+                  <th scope="col">Tipo</th>
+                  <th scope="col">Concepto</th>
+                  <th scope="col">Monto</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-movimientos"></tbody>
+            </table>
+          </div>
+          <nav class="pagination" aria-label="Paginación">
+            <button type="button" class="button button-secondary" id="btn-anterior">Anterior</button>
+            <span id="info-pagina" aria-live="polite">Página 1 de 1</span>
+            <button type="button" class="button button-secondary" id="btn-siguiente">Siguiente</button>
+          </nav>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/auth-guard.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script type="module" src="../js/grafica-historial.js"></script>
+  <script type="module" src="../js/historial.js"></script>
+</body>
+</html>

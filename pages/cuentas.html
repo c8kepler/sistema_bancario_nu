@@ -322,10 +322,7 @@
           <p>Listado, apertura, movimientos y bloqueo/desbloqueo de cuentas</p>
         </div>
         <div class="topbar-actions">
-          <select id="selectTitular" aria-label="Seleccionar usuario">
-            <option value="">Selecciona un usuario...</option>
-          </select>
-          <a href="./registro.html" class="btn btn-secondary">Nuevo usuario</a>
+          <p id="nombreTitular" aria-live="polite"></p>
           <a href="./../index.html" class="btn btn-secondary">Inicio</a>
         </div>
       </header>
@@ -334,35 +331,19 @@
 
       <!-- BANK-19: Apertura de nueva cuenta -->
       <section class="card-bank">
-        <h2>Abrir nueva cuenta</h2>
+        <h2>Abrir cuenta de ahorros</h2>
+        <p class="muted">Cada cuenta nueva inicia con $200.000 COP.</p>
         <form id="formAbrirCuenta" class="grid-form">
           <div>
-            <label for="tipoCuenta">Tipo de cuenta</label>
-            <select id="tipoCuenta" required>
-              <option value="Ahorros">Cuenta de Ahorros</option>
-              <option value="Corriente">Cuenta Corriente</option>
-            </select>
-          </div>
-          <div>
-            <label for="saldoInicial">Saldo inicial ($)</label>
-            <input
-              id="saldoInicial"
-              type="number"
-              min="0"
-              step="0.01"
-              required
-              placeholder="0.00"
-            />
-          </div>
-          <div>
             <button type="submit" class="btn btn-primary" style="width: 100%">
-              Crear cuenta
+              Crear cuenta de ahorros
             </button>
           </div>
         </form>
       </section>
 
       <div class="grid-main">
+        <!-- BANK-18 & BANK-21: Listado de cuentas y bloqueo/desbloqueo -->
         <section class="card-bank">
           <h2>Mis cuentas</h2>
           <div id="listaCuentas">
@@ -370,6 +351,7 @@
           </div>
         </section>
 
+        <!-- BANK-20: Detalle de cuenta y movimientos -->
         <section class="card-bank">
           <h2>Detalle y movimientos</h2>
           <div id="detalleCuenta">
@@ -381,6 +363,6 @@
       </div>
     </div>
 
-    <script src="./../js/cuentas.js"></script>
+    <script type="module" src="./../js/cuentas.js"></script>
   </body>
 </html>

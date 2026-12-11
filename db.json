@@ -1,15 +1,6 @@
 {
   "cuentas": [
     {
-      "nombre": "jose david palacios ramos",
-      "documento": "12345678",
-      "fechaNacimiento": "2008-07-10",
-      "email": "josedavidpalacios@gmail.com",
-      "telefono": "302123456",
-      "passwordHash": "ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f",
-      "id": "z-YH9dsamrY"
-    },
-    {
       "titularId": "z-YH9dsamrY",
       "documentoTitular": "12345678",
       "numeroCuenta": "1049622555",
@@ -26,6 +17,118 @@
         }
       ],
       "id": "CKPsd9EfePY"
+    },
+    {
+      "nombre": "Pipesote",
+      "nombreCompleto": "Pipesote",
+      "documento": "102030",
+      "numeroDocumento": "102030",
+      "fechaNacimiento": "2000-05-10",
+      "email": "pipesote@gmail.com",
+      "telefono": "3028016928",
+      "password": "sixsevensixseven",
+      "cuentasBancarias": [
+        {
+          "numeroCuenta": "3766564210",
+          "tipo": "Ahorros",
+          "saldo": 250000,
+          "estado": "Activa",
+          "movimientos": [
+            {
+              "id": "apertura-3766564210",
+              "tipo": "deposit",
+              "monto": 200000,
+              "fecha": "2026-12-11T16:01:18.781Z",
+              "descripcion": "Saldo inicial de apertura"
+            },
+            {
+              "id": "transfer-1797006283898-62c7864be45838",
+              "tipo": "transfer_in",
+              "monto": 50000,
+              "fecha": "2026-12-11T16:24:43.898Z",
+              "descripcion": "Caridad",
+              "cuentaRelacionada": "5776936489",
+              "emisor": {
+                "usuarioId": "ELnMhx-_XB0",
+                "nombre": "Carlos Miguel Martinez",
+                "numeroCuenta": "5776936489"
+              },
+              "receptor": {
+                "usuarioId": "1gq56ofSmlo",
+                "nombre": "Pipesote",
+                "numeroCuenta": "3766564210"
+              },
+              "concepto": "Caridad"
+            }
+          ]
+        }
+      ],
+      "id": "1gq56ofSmlo"
+    },
+    {
+      "nombre": "Carlos Miguel Martinez",
+      "nombreCompleto": "Carlos Miguel Martinez",
+      "documento": "6094739",
+      "numeroDocumento": "6094739",
+      "fechaNacimiento": "2000-05-10",
+      "email": "carlosmiguelmartinez257@gmail.com",
+      "telefono": "3028016928",
+      "password": "Contraseña",
+      "cuentasBancarias": [
+        {
+          "numeroCuenta": "5776936489",
+          "tipo": "Ahorros",
+          "saldo": 150000,
+          "estado": "Activa",
+          "movimientos": [
+            {
+              "id": "apertura-5776936489",
+              "tipo": "deposit",
+              "monto": 200000,
+              "fecha": "2026-12-11T16:24:11.695Z",
+              "descripcion": "Saldo inicial de apertura"
+            },
+            {
+              "id": "transfer-1797006283898-62c7864be45838",
+              "tipo": "transfer_out",
+              "monto": 50000,
+              "fecha": "2026-12-11T16:24:43.898Z",
+              "descripcion": "Caridad",
+              "cuentaRelacionada": "3766564210",
+              "emisor": {
+                "usuarioId": "ELnMhx-_XB0",
+                "nombre": "Carlos Miguel Martinez",
+                "numeroCuenta": "5776936489"
+              },
+              "receptor": {
+                "usuarioId": "1gq56ofSmlo",
+                "nombre": "Pipesote",
+                "numeroCuenta": "3766564210"
+              },
+              "concepto": "Caridad"
+            }
+          ]
+        }
+      ],
+      "id": "ELnMhx-_XB0"
+    }
+  ],
+  "movimientos": [
+    {
+      "id": "yP_-HkxOF64",
+      "emisor": {
+        "usuarioId": "ELnMhx-_XB0",
+        "nombre": "Carlos Miguel Martinez",
+        "numeroCuenta": "5776936489"
+      },
+      "receptor": {
+        "usuarioId": "1gq56ofSmlo",
+        "nombre": "Pipesote",
+        "numeroCuenta": "3766564210"
+      },
+      "monto": 50000,
+      "concepto": "Caridad",
+      "fecha": "2026-12-11T16:24:43.898Z"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
