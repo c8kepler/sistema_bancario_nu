@@ -1,0 +1,32 @@
+{
+  "cuentas": [
+    {
+      "nombre": "jose david palacios ramos",
+      "documento": "12345678",
+      "fechaNacimiento": "2008-07-10",
+      "email": "josedavidpalacios@gmail.com",
+      "telefono": "302123456",
+      "passwordHash": "ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f",
+      "id": "z-YH9dsamrY"
+    },
+    {
+      "titularId": "z-YH9dsamrY",
+      "documentoTitular": "12345678",
+      "numeroCuenta": "1049622555",
+      "tipo": "Ahorros",
+      "saldo": 1000000,
+      "bloqueada": false,
+      "estado": "ACTIVA",
+      "movimientos": [
+        {
+          "tipo": "Depósito inicial",
+          "monto": 1000000,
+          "descripcion": "Apertura de cuenta",
+          "fecha": "10/12/2026, 8:33:52 p. m."
+        }
+      ],
+      "id": "CKPsd9EfePY"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

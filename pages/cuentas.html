@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestión de Cuentas - NuBank</title>
+    <link rel="stylesheet" href="./../src/output.css" />
+    <script src="../js/auth-guard.js"></script>
+    <link rel="stylesheet" href="./../css/registro.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+      :root {
+        --nu-purple: #820ad1;
+        --nu-purple-hover: #6907a8;
+        --bg-page: #f3f4f6;
+        --bg-card: #ffffff;
+        --bg-soft: #f9fafb;
+        --text-main: #111827;
+        --text-muted: #4b5563;
+        --border-color: #e5e7eb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 24px 16px;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background-color: var(--bg-page);
+        color: var(--text-main);
+        line-height: 1.5;
+      }
+
+      .container-bank {
+        max-width: 1120px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .topbar {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 18px 22px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .topbar h1 {
+        margin: 0;
+        font-size: 1.5rem;
+        color: var(--nu-purple);
+      }
+
+      .topbar p {
+        margin: 4px 0 0;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+      }
+
+      .topbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .card-bank {
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 20px;
+      }
+
+      .card-bank h2 {
+        margin: 0 0 14px;
+        font-size: 1.15rem;
+        color: var(--text-main);
+      }
+
+      .grid-form {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        align-items: end;
+      }
+
+      .grid-main {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 20px;
+      }
+
+      @media (max-width: 860px) {
+        .grid-main {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-main);
+        margin-bottom: 6px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        background-color: #ffffff;
+        color: var(--text-main);
+        font-size: 0.92rem;
+      }
+
+      input:focus,
+      select:focus {
+        outline: 2px solid var(--nu-purple);
+        outline-offset: 1px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+          background-color 0.15s ease,
+          opacity 0.15s ease;
+      }
+
+      .btn-primary {
+        background-color: var(--nu-purple);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        background-color: var(--nu-purple-hover);
+      }
+
+      .btn-secondary {
+        background-color: #e5e7eb;
+        color: var(--text-main);
+      }
+
+      .btn-secondary:hover {
+        background-color: #d1d5db;
+      }
+
+      .btn-warn {
+        background-color: #d97706;
+        color: #ffffff;
+      }
+
+      .btn-warn:hover {
+        background-color: #b45309;
+      }
+
+      .btn-success {
+        background-color: #059669;
+        color: #ffffff;
+      }
+
+      .btn-success:hover {
+        background-color: #047857;
+      }
+
+      .btn-sm {
+        padding: 7px 12px;
+        font-size: 0.8rem;
+      }
+
+      .alert-box {
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .account-item {
+        border: 1px solid var(--border-color);
+        background-color: var(--bg-soft);
+        border-radius: 10px;
+        padding: 14px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .account-badges {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .badge {
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+      }
+
+      .badge-type {
+        background-color: #ede9fe;
+        color: #5b21b6;
+      }
+
+      .badge-activa {
+        background-color: #d1fae5;
+        color: #065f46;
+      }
+
+      .badge-bloqueada {
+        background-color: #fee2e2;
+        color: #991b1b;
+      }
+
+      .saldo-text {
+        margin: 6px 0 0;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--text-main);
+      }
+
+      .actions-group {
+        display: flex;
+        gap: 8px;
+      }
+
+      .detail-box {
+        background-color: var(--bg-soft);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 14px;
+      }
+
+      .detail-box p {
+        margin: 4px 0;
+        font-size: 0.9rem;
+        color: var(--text-main);
+      }
+
+      .mov-list {
+        list-style: none;
+        padding: 0;
+        margin: 8px 0 0;
+        max-height: 260px;
+        overflow-y: auto;
+      }
+
+      .mov-item {
+        border-bottom: 1px solid var(--border-color);
+        padding: 8px 0;
+      }
+
+      .mov-top {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text-main);
+      }
+
+      .mov-meta {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      .muted {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      .blocked-notice {
+        background-color: #fef3c7;
+        border: 1px solid #f59e0b;
+        color: #92400e;
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        margin-bottom: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-bank">
+      <header class="topbar">
+        <div>
+          <h1>Panel de Cuentas Bancarias</h1>
+          <p>Listado, apertura, movimientos y bloqueo/desbloqueo de cuentas</p>
+        </div>
+        <div class="topbar-actions">
+          <select id="selectTitular" aria-label="Seleccionar usuario">
+            <option value="">Selecciona un usuario...</option>
+          </select>
+          <a href="./registro.html" class="btn btn-secondary">Nuevo usuario</a>
+          <a href="./../index.html" class="btn btn-secondary">Inicio</a>
+        </div>
+      </header>
+
+      <div id="mensaje" class="alert-box hidden" role="alert"></div>
+
+      <!-- BANK-19: Apertura de nueva cuenta -->
+      <section class="card-bank">
+        <h2>Abrir nueva cuenta</h2>
+        <form id="formAbrirCuenta" class="grid-form">
+          <div>
+            <label for="tipoCuenta">Tipo de cuenta</label>
+            <select id="tipoCuenta" required>
+              <option value="Ahorros">Cuenta de Ahorros</option>
+              <option value="Corriente">Cuenta Corriente</option>
+            </select>
+          </div>
+          <div>
+            <label for="saldoInicial">Saldo inicial ($)</label>
+            <input
+              id="saldoInicial"
+              type="number"
+              min="0"
+              step="0.01"
+              required
+              placeholder="0.00"
+            />
+          </div>
+          <div>
+            <button type="submit" class="btn btn-primary" style="width: 100%">
+              Crear cuenta
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <div class="grid-main">
+        <section class="card-bank">
+          <h2>Mis cuentas</h2>
+          <div id="listaCuentas">
+            <p class="muted">Cargando cuentas...</p>
+          </div>
+        </section>
+
+        <section class="card-bank">
+          <h2>Detalle y movimientos</h2>
+          <div id="detalleCuenta">
+            <p class="muted">
+              Selecciona una cuenta para ver su detalle y movimientos.
+            </p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script src="./../js/cuentas.js"></script>
+  </body>
+</html>
