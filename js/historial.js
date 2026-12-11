@@ -394,6 +394,7 @@ function renderizar() {
   } else {
     for (const movimiento of movimientosPagina) {
       const fila = document.createElement("tr");
+      fila.dataset.movimientoTipo = movimiento.type;
       agregarCelda(fila, obtenerFechaISO(movimiento.date));
       agregarCelda(fila, movimiento.accountId);
       agregarCelda(fila, movimiento.ownerName);
