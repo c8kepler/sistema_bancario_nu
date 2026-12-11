@@ -1,11 +1,9 @@
 import {
-  adaptarMovimiento,
-  API_MOVIMIENTOS_URL,
-  obtenerMovimientosUsuario
+  API_MOVIMIENTOS_URL
 } from "./movimientos.js";
 
 const API_CUENTAS_URL = "http://localhost:3000/cuentas";
-const usuarioActualId = "1";
+const usuarioActualId = String(window.sesionActual?.id || "");
 
 const form = document.getElementById("form-operacion");
 const tipoSelect = document.getElementById("tipo-operacion");
@@ -42,20 +40,31 @@ function mostrarMensaje(texto) {
 }
 
 async function cargarMovimientosRecientes() {
-  tablaMovimientosRecientes.innerHTML = "";
+  tablaMovimientosRecientes.replaceChildren();
 
   try {
-    const registros = await obtenerMovimientosUsuario(usuarioActualId);
-    const movimientos = registros
-      .map((movimiento) => adaptarMovimiento(movimiento, usuarioActualId))
+    const titular = usuarioActual?.nombreCompleto || usuarioActual?.nombre || "Usuario";
+    const movimientos = obtenerCuentas(usuarioActual)
+      .flatMap((cuenta) =>
+        (Array.isArray(cuenta.movimientos) ? cuenta.movimientos : [])
+          .map((movimiento) => ({
+            ...movimiento,
+            accountId: String(cuenta.numeroCuenta || ""),
+            ownerName: titular,
+            date: movimiento.fecha || "",
+            description: movimiento.descripcion || movimiento.concepto || "",
+            amount: Number(movimiento.monto) || 0,
+            type: movimiento.tipo
+          }))
+      )
       .sort((a, b) => new Date(b.date) - new Date(a.date))
       .slice(0, 5);
 
     if (movimientos.length === 0) {
       const fila = document.createElement("tr");
       const celda = document.createElement("td");
-      celda.colSpan = 4;
-      celda.textContent = "No hay transferencias para mostrar.";
+      celda.colSpan = 6;
+      celda.textContent = "No hay movimientos para mostrar.";
       fila.appendChild(celda);
       tablaMovimientosRecientes.appendChild(fila);
       return true;
@@ -68,8 +77,15 @@ async function cargarMovimientosRecientes() {
       const fecha = new Date(movimiento.date);
       const valores = [
         Number.isNaN(fecha.getTime()) ? movimiento.date : fecha.toLocaleString("es-CO"),
+        movimiento.ownerName,
+        movimiento.accountId,
         movimiento.description,
-        movimiento.type === "transfer_out" ? "Enviado" : "Recibido",
+        ({
+          deposit: "Depósito",
+          withdrawal: "Retiro",
+          transfer_out: "Enviado",
+          transfer_in: "Recibido"
+        })[movimiento.type] || "Movimiento",
         formatearMoneda(movimiento.amount)
       ];
 
@@ -86,7 +102,7 @@ async function cargarMovimientosRecientes() {
   } catch (error) {
     const fila = document.createElement("tr");
     const celda = document.createElement("td");
-    celda.colSpan = 4;
+    celda.colSpan = 6;
     celda.textContent = error.message;
     fila.appendChild(celda);
     tablaMovimientosRecientes.appendChild(fila);
@@ -110,13 +126,14 @@ function cargarCuentasEnSelectores() {
   agregarOpcion(cuentaDestinoPropiaSelect, "", "Selecciona otra cuenta tuya");
 
   for (const cuenta of cuentas) {
-    const texto = `${cuenta.numeroCuenta} · ${cuenta.tipo || "Cuenta"} · ${formatearMoneda(Number(cuenta.saldo) || 0)}`;
+    const titular = usuarioActual.nombreCompleto || usuarioActual.nombre || "Usuario";
+    const texto = `${cuenta.numeroCuenta} · ${cuenta.tipo || "Cuenta"} · ${titular} · ${formatearMoneda(Number(cuenta.saldo) || 0)}`;
     agregarOpcion(cuentaOrigenSelect, cuenta.numeroCuenta, texto);
     agregarOpcion(cuentaDestinoPropiaSelect, cuenta.numeroCuenta, texto);
   }
 
   if (cuentas.length === 0) {
-    mostrarMensaje(`El usuario de prueba ${usuarioActualId} no tiene cuentas bancarias en JSON Server.`);
+    mostrarMensaje(`${usuarioActual.nombre || "El usuario"} no tiene cuentas bancarias en JSON Server.`);
   } else {
     mostrarMensaje("");
   }
@@ -133,11 +150,14 @@ async function cargarDatos() {
     usuarioActual = usuarios.find((usuario) => String(usuario.id) === usuarioActualId);
 
     if (!usuarioActual) {
-      mostrarMensaje(`No se encontró el usuario de prueba ${usuarioActualId} en JSON Server.`);
+      mostrarMensaje("No se encontraron los datos del usuario autenticado en JSON Server.");
       return;
     }
 
+    document.getElementById("titular-operaciones").textContent =
+      `Titular: ${usuarioActual.nombreCompleto || usuarioActual.nombre}`;
     cargarCuentasEnSelectores();
+    await cargarMovimientosRecientes();
   } catch (error) {
     mostrarMensaje("No se pudo conectar con JSON Server. Inicia el servidor en el puerto 3000.");
   }
@@ -567,9 +587,7 @@ async function procesarOperacion(datos) {
   }
 
   cargarCuentasEnSelectores();
-  const historialActualizado = transferencia
-    ? await cargarMovimientosRecientes()
-    : true;
+  const historialActualizado = await cargarMovimientosRecientes();
   mostrarMensaje(historialActualizado
     ? "Operación completada."
     : "Operación completada, pero no se pudo actualizar el historial.");
@@ -621,7 +639,7 @@ form.addEventListener("submit", async (event) => {
   }
 
   if (!usuarioActual) {
-    alert(`No se encontró el usuario de prueba ${usuarioActualId} en JSON Server.`);
+    alert("No se encontraron los datos del usuario autenticado en JSON Server.");
     return;
   }
 
@@ -638,4 +656,3 @@ form.addEventListener("submit", async (event) => {
 });
 
 cargarDatos();
-cargarMovimientosRecientes();

@@ -12,8 +12,6 @@
 
 <body>
 
-    <!-- TODO: Proteger esta página con el guard de autenticación -->
-
     <div class="min-h-screen bg-gray-50 flex">
 
         <!-- Menú lateral -->
@@ -39,7 +37,6 @@
                         Bienvenido de nuevo
                     </p>
 
-                    <!-- TODO: Reemplazar el nombre provisional por el nombre del usuario autenticado -->
                     <h2 id="nombreUsuario" class="text-2xl font-bold text-gray-900">
                         Hola, Usuario
                     </h2>
@@ -57,7 +54,6 @@
                         Saldo total disponible
                     </p>
 
-                    <!-- TODO: Reemplazar el saldo provisional por el saldo real de las cuentas de usuario -->
                     <h2 id="saldoTotal" class="text-4xl font-bold mb-6">
                         $ 0
                     </h2>
@@ -109,7 +105,7 @@
                     <!-- Tarjetas -->
                     <div id="tarjetasCuentas" class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-                        <!-- Dentro de este contenedor aparecen las tarjetas de ceuntas que se crean mediante dashboard.js -->
+                        <!-- Las tarjetas se cargan desde las cuentas del usuario autenticado. -->
                     </div>
 
                 </section>
