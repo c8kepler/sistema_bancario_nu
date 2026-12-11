@@ -595,6 +595,22 @@ tipoSelect.addEventListener("change", () => {
   document.getElementById("campo-cuenta-tercero").hidden = !esTransferenciaTercero;
 });
 
+// Leer el tipo de operación enviado desde los accesos rápidos del dashboard.
+const parametrosURL = new URLSearchParams(window.location.search);
+const tipoInicial = parametrosURL.get("tipo");
+
+const tiposPermitidos = [
+  "deposit",
+  "withdrawal",
+  "transfer-own",
+  "transfer-third"
+];
+
+if (tiposPermitidos.includes(tipoInicial)) {
+  tipoSelect.value = tipoInicial;
+  tipoSelect.dispatchEvent(new Event("change"));
+}
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   comprobanteSection.hidden = true;
