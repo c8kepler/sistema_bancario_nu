@@ -1,1 +1,8 @@
 @import "tailwindcss";
+
+/* Archivos HTML del proyecto */
+@source "../*.html";
+@source "../pages/**/*.html";
+
+/* Archivos JavaScript del proyecto */
+@source "../js/**/*.js";
