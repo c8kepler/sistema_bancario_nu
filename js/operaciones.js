@@ -60,6 +60,15 @@ function mostrarMensaje(texto) {
   mensajeEstado.textContent = texto;
 }
 
+function mostrarAlerta(texto, icono = "warning") {
+  return Swal.fire({
+    text: texto,
+    icon: icono,
+    confirmButtonText: "Entendido",
+    confirmButtonColor: "#820ad1"
+  });
+}
+
 async function cargarMovimientosRecientes() {
   tablaMovimientosRecientes.replaceChildren();
 
@@ -279,20 +288,20 @@ function buscarCuentaTercero(numeroCuenta) {
   return null;
 }
 
-function validarFormulario() {
+async function validarFormulario() {
   const tipo = tipoSelect.value;
   const numeroOrigen = cuentaOrigenSelect.value.trim();
   const montoTexto = montoInput.value.trim();
   const descripcion = descripcionInput.value.trim();
 
   if (!tipo || !numeroOrigen || !montoTexto || !descripcion) {
-    alert("Completa todos los campos obligatorios.");
+    await mostrarAlerta("Completa todos los campos obligatorios.");
     return null;
   }
 
   const monto = Number(montoTexto.replace(/\./g, ""));
   if (!Number.isFinite(monto) || monto <= 0) {
-    alert("El monto debe ser un número mayor a cero.");
+    await mostrarAlerta("El monto debe ser un número mayor a cero.");
     return null;
   }
 
@@ -300,11 +309,11 @@ function validarFormulario() {
   if (tipo === "transfer-own") {
     numeroDestino = cuentaDestinoPropiaSelect.value.trim();
     if (!numeroDestino) {
-      alert("Selecciona la cuenta destino propia.");
+      await mostrarAlerta("Selecciona la cuenta destino propia.");
       return null;
     }
     if (numeroDestino === numeroOrigen) {
-      alert("No puedes transferir a la misma cuenta.");
+      await mostrarAlerta("No puedes transferir a la misma cuenta.");
       return null;
     }
   }
@@ -312,11 +321,11 @@ function validarFormulario() {
   if (tipo === "transfer-third") {
     numeroDestino = cuentaDestinoTerceroInput.value.trim();
     if (!numeroDestino) {
-      alert("Ingresa el número de cuenta destino.");
+      await mostrarAlerta("Ingresa el número de cuenta destino.");
       return null;
     }
     if (numeroDestino === numeroOrigen) {
-      alert("No puedes transferir a la misma cuenta de origen.");
+      await mostrarAlerta("No puedes transferir a la misma cuenta de origen.");
       return null;
     }
   }
@@ -375,7 +384,7 @@ async function validarTransferencia(datos) {
   );
 
   if (!cuentaOrigen) {
-    alert("No se encontró la cuenta de origen.");
+    await mostrarAlerta("No se encontró la cuenta de origen.");
     return null;
   }
 
@@ -384,7 +393,7 @@ async function validarTransferencia(datos) {
     throw new Error("El saldo de la cuenta de origen no es válido.");
   }
   if (saldoOrigen < datos.monto) {
-    alert("Saldo insuficiente para realizar la transferencia.");
+    await mostrarAlerta("Saldo insuficiente para realizar la transferencia.");
     return null;
   }
 
@@ -428,7 +437,7 @@ async function validarTransferencia(datos) {
   );
 
   if (!usuarioPorCorreo) {
-    alert("No se encontró un destinatario con esa cuenta o correo.");
+    await mostrarAlerta("No se encontró un destinatario con esa cuenta o correo.");
     return null;
   }
 
@@ -437,11 +446,11 @@ async function validarTransferencia(datos) {
   );
 
   if (cuentasActivas.length === 0) {
-    alert("El destinatario no tiene cuentas activas.");
+    await mostrarAlerta("El destinatario no tiene cuentas activas.");
     return null;
   }
   if (cuentasActivas.length > 1) {
-    alert("El destinatario tiene varias cuentas activas. Ingresa el número de cuenta.");
+    await mostrarAlerta("El destinatario tiene varias cuentas activas. Ingresa el número de cuenta.");
     return null;
   }
 
@@ -621,9 +630,9 @@ async function procesarOperacion(datos) {
   });
   form.reset();
   tipoSelect.dispatchEvent(new Event("change"));
-  alert(datos.tipo === "transfer-third" || datos.tipo === "transfer-own"
+  await mostrarAlerta(datos.tipo === "transfer-third" || datos.tipo === "transfer-own"
     ? "Transferencia realizada con éxito."
-    : "Operación realizada con éxito.");
+    : "Operación realizada con éxito.", "success");
 }
 
 tipoSelect.addEventListener("change", () => {
@@ -656,13 +665,13 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   comprobanteSection.hidden = true;
 
-  const datos = validarFormulario();
+  const datos = await validarFormulario();
   if (!datos) {
     return;
   }
 
   if (!usuarioActual) {
-    alert("No se encontraron los datos del usuario autenticado en JSON Server.");
+    await mostrarAlerta("No se encontraron los datos del usuario autenticado en JSON Server.");
     return;
   }
 
@@ -674,7 +683,7 @@ form.addEventListener("submit", async (event) => {
     await procesarOperacion(datosValidados);
   } catch (error) {
     mostrarMensaje(error.message);
-    alert(error.message);
+    await mostrarAlerta(error.message);
   }
 });
 
