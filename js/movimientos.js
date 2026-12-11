@@ -1,4 +1,4 @@
-export const API_MOVIMIENTOS_URL = "http://localhost:3000/movimientos";
+export const API_MOVIMIENTOS_URL = "https://api-proyecto-db-nu-bank-production.up.railway.app/movimientos";
 
 export async function obtenerMovimientosUsuario(usuarioId) {
   const respuesta = await fetch(API_MOVIMIENTOS_URL);

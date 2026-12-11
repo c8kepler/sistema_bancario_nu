@@ -4,7 +4,7 @@ import {
   generarNumeroCuentaUnico
 } from "./cuentas-utils.js";
 
-const API_CUENTAS_URL = "http://localhost:3000/cuentas";
+const API_CUENTAS_URL = "https://api-proyecto-db-nu-bank-production.up.railway.app/cuentas";
 const sesion = window.sesionActual;
 const form = document.getElementById("formAbrirCuenta");
 const listaCuentas = document.getElementById("listaCuentas");

@@ -100,7 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
             boton.disabled = true;
             boton.textContent = "Creando cuenta...";
 
-            const respuestaUsuarios = await fetch("http://localhost:3000/cuentas");
+            const respuestaUsuarios = await fetch("https://api-proyecto-db-nu-bank-production.up.railway.app/cuentas");
             if (!respuestaUsuarios.ok) {
                 throw new Error("No fue posible consultar las cuentas.");
             }
@@ -120,7 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             const numeroCuenta = generarNumeroCuentaUnico(usuarios);
-            const respuestaRegistro = await fetch("http://localhost:3000/cuentas", {
+            const respuestaRegistro = await fetch("https://api-proyecto-db-nu-bank-production.up.railway.app/cuentas", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({

@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     async function buscarCuenta(email) {
         const respuesta = await fetch(
-            `http://localhost:3000/cuentas?email=${encodeURIComponent(email)}`
+            `https://api-proyecto-db-nu-bank-production.up.railway.app/cuentas?email=${encodeURIComponent(email)}`
         );
 
         if (!respuesta.ok) {
