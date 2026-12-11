@@ -1,10 +1,11 @@
-## BANK-1 : Registro
+## BANK-__: Título de la tarea
 
-### Cambios realizados
-- Se creo el Registro de usuario con nombre, documento, fecha de nacimiento, correo, teléfono y contraseña con su respectivo html,js y css
+### Descripción de los cambios
+Explica brevemente qué implementaste o modificaste.
 
 ### Verificación
-- [ ] La rama fue creada desde `develop`.
-- [ ] Probé la funcionalidad en el navegador.
-- [ ] No dejé código de prueba ni `console.log` innecesarios.
-- [ ] Mis commits siguen Conventional Commits.
+- [ ] Creé mi rama a partir de `develop`.
+- [ ] Probé los cambios en el navegador.
+- [ ] Eliminé código de prueba y `console.log` innecesarios.
+- [ ] Utilicé Conventional Commits en mis commits.
+- [ ] Verifiqué que el Pull Request tenga como destino `develop`.
