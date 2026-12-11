@@ -88,9 +88,19 @@
         </section>
 
         <section class="content-card movement-card" aria-label="Movimientos">
-          <div class="section-heading">
-            <span class="section-mark" aria-hidden="true"></span>
-            <h2>Movimientos recientes</h2>
+          <div class="section-heading export-heading">
+            <div class="section-title">
+              <span class="section-mark" aria-hidden="true"></span>
+              <h2>Movimientos recientes</h2>
+            </div>
+            <div class="export-actions" aria-label="Descargar extracto">
+              <button type="button" class="button button-secondary export-button" id="btn-descargar-csv">
+                Descargar CSV
+              </button>
+              <button type="button" class="button button-primary export-button" id="btn-descargar-pdf">
+                Descargar PDF
+              </button>
+            </div>
           </div>
           <div class="table-scroll">
             <table class="movement-table">
