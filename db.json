@@ -1,224 +1,116 @@
 {
   "cuentas": [
     {
-      "id": "1",
-      "nombre": "Carlos Martinez",
-      "nombreCompleto": "Carlos Martinez",
-      "documento": "1000000001",
-      "numeroDocumento": "1000000001",
-      "email": "carlos.martinez@example.test",
-      "telefono": "3000000001",
-      "cuentasBancarias": [
-        {
-          "numeroCuenta": "4001234567",
-          "tipo": "Ahorros",
-          "saldo": 1470000,
-          "estado": "Activa",
-          "movimientos": [
-            {
-              "id": "mov-carlos-1",
-              "tipo": "deposit",
-              "monto": 1500000,
-              "fecha": "2026-12-01T10:00:00.000Z",
-              "descripcion": "Saldo inicial para pruebas"
-            },
-            {
-              "id": "1796924108997-2ca9519ab928b",
-              "tipo": "transfer_out",
-              "monto": 50000,
-              "fecha": "2026-12-10T17:35:08.997Z",
-              "descripcion": "Salchipapa",
-              "cuentaRelacionada": "4001112223"
-            },
-            {
-              "id": "transfer-1796954690146-a3e2d578bfb3c",
-              "tipo": "transfer_in",
-              "monto": 20000,
-              "fecha": "2026-12-11T02:04:50.146Z",
-              "descripcion": "Extraccion",
-              "cuentaRelacionada": "3004153177",
-              "emisor": {
-                "usuarioId": "IJEiwODPmIQ",
-                "nombre": "Mia Khalifa",
-                "numeroCuenta": "3004153177"
-              },
-              "receptor": {
-                "usuarioId": "1",
-                "nombre": "Carlos Martinez",
-                "numeroCuenta": "4001234567"
-              },
-              "concepto": "Extraccion"
-            }
-          ]
-        },
-        {
-          "numeroCuenta": "4007654321",
-          "tipo": "Corriente",
-          "saldo": 300000,
-          "estado": "Activa",
-          "movimientos": [
-            {
-              "id": "mov-carlos-2",
-              "tipo": "deposit",
-              "monto": 300000,
-              "fecha": "2026-12-02T10:00:00.000Z",
-              "descripcion": "Saldo inicial para pruebas"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "2",
-      "nombre": "Julian Cardonas",
-      "nombreCompleto": "Julian Cardonas",
-      "documento": "1000000002",
-      "numeroDocumento": "1000000002",
-      "email": "julian.cardonas@example.test",
-      "telefono": "3000000002",
-      "cuentasBancarias": [
-        {
-          "numeroCuenta": "4001112223",
-          "tipo": "Ahorros",
-          "saldo": 550000,
-          "estado": "Activa",
-          "movimientos": [
-            {
-              "id": "mov-julian-1",
-              "tipo": "deposit",
-              "monto": 500000,
-              "fecha": "2026-12-03T10:00:00.000Z",
-              "descripcion": "Saldo inicial para pruebas"
-            },
-            {
-              "id": "1796924108997-0945d61363329",
-              "tipo": "transfer_in",
-              "monto": 50000,
-              "fecha": "2026-12-10T17:35:08.997Z",
-              "descripcion": "Salchipapa",
-              "cuentaRelacionada": "4001234567"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "nombre": "Pipesote",
-      "documento": "1027909050",
-      "fechaNacimiento": "2007-05-29",
-      "email": "pipesote@gmail.com",
-      "telefono": "314907650",
-      "passwordHash": "a67ea19c4727fa210e779d126386b236782ddbf2d89b57034f7a38077e0d1411",
-      "id": "khjSURTWFZY"
-    },
-    {
-      "nombre": "Mia Khalifa",
-      "nombreCompleto": "Mia Khalifa",
+      "nombreCompleto": "Pipesote",
       "documento": "102030",
       "numeroDocumento": "102030",
-      "fechaNacimiento": "2000-10-05",
-      "email": "mia.khalifa@gmail.com",
-      "telefono": "3028016528",
-      "passwordHash": "87b5a9fe60c1663b60da95025dcd805b4adc3e0624eef4bcdc285c72f42a7f72",
+      "fechaNacimiento": "2000-05-10",
+      "email": "pipesote@gmail.com",
+      "telefono": "3028016928",
+      "password": "sixsevensixseven",
       "cuentasBancarias": [
         {
-          "numeroCuenta": "3004153177",
+          "numeroCuenta": "3766564210",
           "tipo": "Ahorros",
-          "saldo": 180000,
+          "saldo": 250000,
           "estado": "Activa",
           "movimientos": [
             {
-              "id": "apertura-3004153177",
+              "id": "apertura-3766564210",
               "tipo": "deposit",
               "monto": 200000,
-              "fecha": "2026-12-11T02:03:35.458Z",
+              "fecha": "2026-12-11T16:01:18.781Z",
               "descripcion": "Saldo inicial de apertura"
             },
             {
-              "id": "transfer-1796954690146-a3e2d578bfb3c",
-              "tipo": "transfer_out",
-              "monto": 20000,
-              "fecha": "2026-12-11T02:04:50.146Z",
-              "descripcion": "Extraccion",
-              "cuentaRelacionada": "4001234567",
+              "id": "transfer-1797006283898-62c7864be45838",
+              "tipo": "transfer_in",
+              "monto": 50000,
+              "fecha": "2026-12-11T16:24:43.898Z",
+              "descripcion": "Caridad",
+              "cuentaRelacionada": "5776936489",
               "emisor": {
-                "usuarioId": "IJEiwODPmIQ",
-                "nombre": "Mia Khalifa",
-                "numeroCuenta": "3004153177"
+                "usuarioId": "ELnMhx-_XB0",
+                "nombre": "Carlos Miguel Martinez",
+                "numeroCuenta": "5776936489"
               },
               "receptor": {
-                "usuarioId": "1",
-                "nombre": "Carlos Martinez",
-                "numeroCuenta": "4001234567"
+                "usuarioId": "1gq56ofSmlo",
+                "nombre": "Pipesote",
+                "numeroCuenta": "3766564210"
               },
-              "concepto": "Extraccion"
+              "concepto": "Caridad"
             }
           ]
         }
       ],
-      "id": "IJEiwODPmIQ"
+      "id": "1gq56ofSmlo"
     },
     {
-      "nombre": "Camila Andre",
-      "nombreCompleto": "Camila Andre",
-      "documento": "506000",
-      "numeroDocumento": "506000",
-      "fechaNacimiento": "2000-10-10",
-      "email": "camila@gmail.com",
+      "nombre": "Carlos Miguel Martinez",
+      "nombreCompleto": "Carlos Miguel Martinez",
+      "documento": "6094739",
+      "numeroDocumento": "6094739",
+      "fechaNacimiento": "2000-05-10",
+      "email": "carlosmiguelmartinez257@gmail.com",
       "telefono": "3028016928",
-      "passwordHash": "9afec6b5001bdb079e321d67e6182a141c9c2c5db9672f5948c37a01c492ece3",
+      "password": "Contraseña",
       "cuentasBancarias": [
         {
-          "numeroCuenta": "2859453626",
+          "numeroCuenta": "5776936489",
           "tipo": "Ahorros",
-          "saldo": 200000,
+          "saldo": 150000,
           "estado": "Activa",
           "movimientos": [
             {
-              "id": "apertura-2859453626",
+              "id": "apertura-5776936489",
               "tipo": "deposit",
               "monto": 200000,
-              "fecha": "2026-12-11T02:05:46.990Z",
+              "fecha": "2026-12-11T16:24:11.695Z",
               "descripcion": "Saldo inicial de apertura"
+            },
+            {
+              "id": "transfer-1797006283898-62c7864be45838",
+              "tipo": "transfer_out",
+              "monto": 50000,
+              "fecha": "2026-12-11T16:24:43.898Z",
+              "descripcion": "Caridad",
+              "cuentaRelacionada": "3766564210",
+              "emisor": {
+                "usuarioId": "ELnMhx-_XB0",
+                "nombre": "Carlos Miguel Martinez",
+                "numeroCuenta": "5776936489"
+              },
+              "receptor": {
+                "usuarioId": "1gq56ofSmlo",
+                "nombre": "Pipesote",
+                "numeroCuenta": "3766564210"
+              },
+              "concepto": "Caridad"
             }
           ]
         }
       ],
-      "id": "X9P5nWAj2ws"
+      "id": "ELnMhx-_XB0"
     }
   ],
   "movimientos": [
     {
-      "id": "transferencia-prueba-carlos-julian",
+      "id": "yP_-HkxOF64",
       "emisor": {
-        "usuarioId": "1",
-        "nombre": "Carlos Martinez",
-        "numeroCuenta": "4001234567"
+        "usuarioId": "ELnMhx-_XB0",
+        "nombre": "Carlos Miguel Martinez",
+        "numeroCuenta": "5776936489"
       },
       "receptor": {
-        "usuarioId": "2",
-        "nombre": "Julian Cardonas",
-        "numeroCuenta": "4001112223"
+        "usuarioId": "1gq56ofSmlo",
+        "nombre": "Pipesote",
+        "numeroCuenta": "3766564210"
       },
       "monto": 50000,
-      "concepto": "Salchipapa",
-      "fecha": "2026-12-10T17:35:08.997Z"
-    },
-    {
-      "id": "4N3PjpfRjrk",
-      "emisor": {
-        "usuarioId": "IJEiwODPmIQ",
-        "nombre": "Mia Khalifa",
-        "numeroCuenta": "3004153177"
-      },
-      "receptor": {
-        "usuarioId": "1",
-        "nombre": "Carlos Martinez",
-        "numeroCuenta": "4001234567"
-      },
-      "monto": 20000,
-      "concepto": "Extraccion",
-      "fecha": "2026-12-11T02:04:50.146Z"
+      "concepto": "Caridad",
+      "fecha": "2026-12-11T16:24:43.898Z"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

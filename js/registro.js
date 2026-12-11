@@ -11,12 +11,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const confirmarPassword = document.querySelector("#confirmar-password");
     const mensaje = document.querySelector("#mensaje");
 
-    async function crearHash(texto) {
-        const bytes = new TextEncoder().encode(texto);
-        const digest = await crypto.subtle.digest("SHA-256", bytes);
-        return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
-    }
-
     function mostrarMensaje(texto, tipo = "error") {
         mensaje.textContent = texto;
         mensaje.className = `mensaje ${tipo === "exito" ? "mensaje-exito" : "mensaje-error"}`;
@@ -125,7 +119,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            const passwordHash = await crearHash(password.value);
             const numeroCuenta = generarNumeroCuentaUnico(usuarios);
             const respuestaRegistro = await fetch("http://localhost:3000/cuentas", {
                 method: "POST",
@@ -138,7 +131,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     fechaNacimiento: fechaNacimiento.value,
                     email: correo,
                     telefono: telefono.value.trim(),
-                    passwordHash,
+                    password: password.value,
                     cuentasBancarias: [crearCuentaAhorros(numeroCuenta)]
                 })
             });

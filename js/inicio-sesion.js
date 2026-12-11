@@ -12,14 +12,6 @@ document.addEventListener("DOMContentLoaded", () => {
         mensaje.className = `login-message is-visible ${tipo === "exito" ? "success" : "error"}`;
     }
 
-    async function crearHash(texto) {
-        const bytes = new TextEncoder().encode(texto);
-        const digest = await crypto.subtle.digest("SHA-256", bytes);
-        return Array.from(new Uint8Array(digest), (byte) =>
-            byte.toString(16).padStart(2, "0")
-        ).join("");
-    }
-
     function guardarSesion(sesion, mantenerSesion) {
         const sesionJSON = JSON.stringify(sesion);
 
@@ -79,9 +71,8 @@ document.addEventListener("DOMContentLoaded", () => {
             etiquetaBoton.textContent = "Verificando...";
 
             const cuenta = await buscarCuenta(email);
-            const passwordHash = await crearHash(contrasena.value);
 
-            if (!cuenta || cuenta.passwordHash !== passwordHash) {
+            if (!cuenta || cuenta.password !== contrasena.value) {
                 mostrarMensaje("Correo o contraseña incorrectos.");
                 contrasena.select();
                 return;

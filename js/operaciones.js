@@ -35,6 +35,27 @@ function formatearMoneda(valor) {
   }).format(valor);
 }
 
+function formatearEntradaMonto() {
+  const posicionCursor = montoInput.selectionStart ?? montoInput.value.length;
+  const digitosAntesCursor = montoInput.value
+    .slice(0, posicionCursor)
+    .replace(/\D/g, "").length;
+  const digitos = montoInput.value.replace(/\D/g, "");
+  const montoFormateado = digitos.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+  montoInput.value = montoFormateado;
+
+  let nuevaPosicion = 0;
+  let digitosContados = 0;
+  while (nuevaPosicion < montoFormateado.length && digitosContados < digitosAntesCursor) {
+    if (/\d/.test(montoFormateado[nuevaPosicion])) {
+      digitosContados++;
+    }
+    nuevaPosicion++;
+  }
+  montoInput.setSelectionRange(nuevaPosicion, nuevaPosicion);
+}
+
 function mostrarMensaje(texto) {
   mensajeEstado.textContent = texto;
 }
@@ -269,7 +290,7 @@ function validarFormulario() {
     return null;
   }
 
-  const monto = Number(montoTexto);
+  const monto = Number(montoTexto.replace(/\./g, ""));
   if (!Number.isFinite(monto) || monto <= 0) {
     alert("El monto debe ser un número mayor a cero.");
     return null;
@@ -612,6 +633,8 @@ tipoSelect.addEventListener("change", () => {
   document.getElementById("campo-cuenta-propia").hidden = !esTransferenciaPropia;
   document.getElementById("campo-cuenta-tercero").hidden = !esTransferenciaTercero;
 });
+
+montoInput.addEventListener("input", formatearEntradaMonto);
 
 // Leer el tipo de operación enviado desde los accesos rápidos del dashboard.
 const parametrosURL = new URLSearchParams(window.location.search);
