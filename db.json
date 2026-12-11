@@ -1,6 +1,24 @@
 {
   "cuentas": [
     {
+      "titularId": "z-YH9dsamrY",
+      "documentoTitular": "12345678",
+      "numeroCuenta": "1049622555",
+      "tipo": "Ahorros",
+      "saldo": 1000000,
+      "bloqueada": false,
+      "estado": "ACTIVA",
+      "movimientos": [
+        {
+          "tipo": "Depósito inicial",
+          "monto": 1000000,
+          "descripcion": "Apertura de cuenta",
+          "fecha": "10/12/2026, 8:33:52 p. m."
+        }
+      ],
+      "id": "CKPsd9EfePY"
+    },
+    {
       "nombre": "Pipesote",
       "nombreCompleto": "Pipesote",
       "documento": "102030",

@@ -16,6 +16,7 @@ let usuarios = [];
 let usuarioActual = null;
 
 function mostrarMensaje(texto, esError = false) {
+  if (!mensaje) return;
   mensaje.textContent = texto;
   mensaje.className = `alert-box ${esError ? "bg-red-100 text-red-700" : "bg-green-100 text-green-700"}`;
 }
@@ -55,6 +56,7 @@ async function guardarCuentas(cuentasBancarias) {
 }
 
 function renderizarDetalle(cuenta) {
+  if (!detalleCuenta) return;
   detalleCuenta.replaceChildren();
   const titular = usuarioActual.nombreCompleto || usuarioActual.nombre || "Usuario";
   const caja = document.createElement("div");
@@ -94,6 +96,7 @@ function renderizarDetalle(cuenta) {
 }
 
 function renderizarCuentas() {
+  if (!listaCuentas) return;
   listaCuentas.replaceChildren();
   const cuentas = Array.isArray(usuarioActual.cuentasBancarias)
     ? usuarioActual.cuentasBancarias
@@ -151,30 +154,36 @@ async function cargarDatos() {
       throw new Error("No se pudieron cargar las cuentas.");
     }
     usuarios = await respuesta.json();
-    usuarioActual = usuarios.find((usuario) => String(usuario.id) === String(sesion.id));
+    usuarioActual = usuarios.find((usuario) => String(usuario.id) === String(sesion?.id));
     if (!usuarioActual) {
       throw new Error("No se encontraron los datos del usuario autenticado.");
     }
     usuarioActual.cuentasBancarias = Array.isArray(usuarioActual.cuentasBancarias)
       ? usuarioActual.cuentasBancarias
       : [];
-    nombreTitular.textContent = `Titular: ${usuarioActual.nombreCompleto || usuarioActual.nombre}`;
+    if (nombreTitular) {
+      nombreTitular.textContent = `Titular: ${usuarioActual.nombreCompleto || usuarioActual.nombre}`;
+    }
     renderizarCuentas();
-    form.querySelector("button[type='submit']").disabled = false;
+    const submitBtn = form?.querySelector("button[type='submit']");
+    if (submitBtn) submitBtn.disabled = false;
   } catch (error) {
-    mostrarMensaje(error instanceof TypeError
-      ? "No se pudo conectar con JSON Server. Inicia el servidor en el puerto 3000."
-      : error.message, true);
-    listaCuentas.textContent = error.message;
+    mostrarMensaje(
+      error instanceof TypeError
+        ? "No se pudo conectar con el servidor de cuentas."
+        : error.message,
+      true
+    );
+    if (listaCuentas) listaCuentas.textContent = error.message;
   }
 }
 
-form.addEventListener("submit", async (event) => {
+form?.addEventListener("submit", async (event) => {
   event.preventDefault();
   const boton = form.querySelector("button[type='submit']");
 
   try {
-    boton.disabled = true;
+    if (boton) boton.disabled = true;
     if (!usuarioActual) {
       throw new Error("Espera a que se carguen tus datos antes de crear una cuenta.");
     }
@@ -189,9 +198,10 @@ form.addEventListener("submit", async (event) => {
   } catch (error) {
     mostrarMensaje(error.message, true);
   } finally {
-    boton.disabled = false;
+    if (boton) boton.disabled = false;
   }
 });
 
-form.querySelector("button[type='submit']").disabled = true;
+const submitInicial = form?.querySelector("button[type='submit']");
+if (submitInicial) submitInicial.disabled = true;
 cargarDatos();
