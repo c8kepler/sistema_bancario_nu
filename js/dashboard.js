@@ -1,4 +1,4 @@
-const API_CUENTAS_URL = "http://localhost:3000/cuentas";
+const API_CUENTAS_URL = "https://api-proyecto-db-nu-bank-production.up.railway.app/cuentas";
 const sesion = window.sesionActual;
 const saludo = document.getElementById("nombreUsuario");
 const saldo = document.getElementById("saldoTotal");
