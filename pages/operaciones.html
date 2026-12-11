@@ -38,6 +38,7 @@
           <p class="banner-label">Tu dinero, a tu manera</p>
           <h2 id="titulo-operacion">Realizar una operación</h2>
           <p>Deposita, retira o transfiere dinero entre tus cuentas.</p>
+          <p id="titular-operaciones" aria-live="polite"></p>
         </section>
 
         <section class="content-card operation-card" aria-label="Datos de la operación">
@@ -107,6 +108,8 @@
               <thead>
                 <tr>
                   <th scope="col">Fecha</th>
+                  <th scope="col">Titular</th>
+                  <th scope="col">Cuenta</th>
                   <th scope="col">Concepto</th>
                   <th scope="col">Tipo</th>
                   <th scope="col">Monto</th>
@@ -120,6 +123,7 @@
     </div>
   </div>
 
+  <script src="../js/auth-guard.js"></script>
   <script type="module" src="../js/operaciones.js"></script>
 </body>
 </html>

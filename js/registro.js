@@ -1,3 +1,5 @@
+import { crearCuentaAhorros, generarNumeroCuentaUnico } from "./cuentas-utils.js";
+
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.querySelector("#registro-form");
     const nombre = document.querySelector("#nombre");
@@ -104,41 +106,40 @@ document.addEventListener("DOMContentLoaded", () => {
             boton.disabled = true;
             boton.textContent = "Creando cuenta...";
 
-            const [respuestaCorreo, respuestaDocumento] = await Promise.all([
-                fetch(`http://localhost:3000/cuentas?email=${encodeURIComponent(correo)}`),
-                fetch(`http://localhost:3000/cuentas?documento=${encodeURIComponent(numeroDocumento)}`)
-            ]);
-
-            if (!respuestaCorreo.ok || !respuestaDocumento.ok) {
+            const respuestaUsuarios = await fetch("http://localhost:3000/cuentas");
+            if (!respuestaUsuarios.ok) {
                 throw new Error("No fue posible consultar las cuentas.");
             }
 
-            const cuentasPorCorreo = await respuestaCorreo.json();
-            const cuentasPorDocumento = await respuestaDocumento.json();
+            const usuarios = await respuestaUsuarios.json();
 
-            if (cuentasPorCorreo.length > 0) {
+            if (usuarios.some((usuario) => usuario.email?.toLowerCase() === correo)) {
                 mostrarMensaje("Ya existe una cuenta registrada con este correo.");
                 email.focus();
                 return;
             }
 
-            if (cuentasPorDocumento.length > 0) {
+            if (usuarios.some((usuario) => String(usuario.documento) === numeroDocumento)) {
                 mostrarMensaje("Ya existe una cuenta registrada con este documento.");
                 documento.focus();
                 return;
             }
 
             const passwordHash = await crearHash(password.value);
+            const numeroCuenta = generarNumeroCuentaUnico(usuarios);
             const respuestaRegistro = await fetch("http://localhost:3000/cuentas", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                     nombre: nombreCompleto,
+                    nombreCompleto,
                     documento: numeroDocumento,
+                    numeroDocumento,
                     fechaNacimiento: fechaNacimiento.value,
                     email: correo,
                     telefono: telefono.value.trim(),
-                    passwordHash
+                    passwordHash,
+                    cuentasBancarias: [crearCuentaAhorros(numeroCuenta)]
                 })
             });
 
@@ -157,8 +158,16 @@ document.addEventListener("DOMContentLoaded", () => {
             localStorage.removeItem("sesion");
             sessionStorage.setItem("sesion", JSON.stringify(sesion));
             window.location.href = "./dashboard.html";
+            form.reset();
+            confirmarPassword.setCustomValidity("");
+            mostrarMensaje(
+                `¡Cuenta creada correctamente! Tu cuenta de ahorros ${numeroCuenta} inicia con ${new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(200000)}.`,
+                "exito"
+            );
         } catch (error) {
-            mostrarMensaje("No se pudo conectar con JSON Server. Ejecuta el servidor en el puerto 3000.");
+            mostrarMensaje(error instanceof TypeError
+                ? "No se pudo conectar con JSON Server. Ejecuta el servidor en el puerto 3000."
+                : error.message || "No fue posible crear el usuario y su cuenta bancaria.");
         } finally {
             const boton = form.querySelector("button[type='submit']");
             boton.disabled = false;

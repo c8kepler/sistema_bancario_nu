@@ -1,6 +1,5 @@
-import { adaptarMovimiento, obtenerMovimientosUsuario } from "./movimientos.js";
-
-const usuarioActualId = "1";
+const API_CUENTAS_URL = "http://localhost:3000/cuentas";
+const usuarioActualId = String(window.sesionActual?.id || "");
 const POR_PAGINA = 10;
 
 const filtroCuenta = document.getElementById("filtro-cuenta");
@@ -27,20 +26,23 @@ function formatearMoneda(valor) {
 
 function obtenerEtiquetaTipo(tipo) {
   const etiquetas = {
-    transfer_out: "Enviado",
-    transfer_in: "Recibido"
+    deposit: "Depósito",
+    withdrawal: "Retiro",
+    transfer_out: "Transferencia enviada",
+    transfer_in: "Transferencia recibida"
   };
-  return etiquetas[tipo] || tipo;
+  return etiquetas[tipo] || tipo || "Movimiento";
 }
 
 function obtenerFechaISO(fecha) {
-  const fechaTexto = String(fecha || "");
-  const fechaParseada = new Date(fechaTexto);
-
-  if (!Number.isNaN(fechaParseada.getTime())) {
-    return fechaParseada.toISOString().slice(0, 10);
+  const fechaParseada = new Date(String(fecha || ""));
+  if (Number.isNaN(fechaParseada.getTime())) {
+    return String(fecha || "").slice(0, 10);
   }
-  return fechaTexto.slice(0, 10);
+  const anio = fechaParseada.getFullYear();
+  const mes = String(fechaParseada.getMonth() + 1).padStart(2, "0");
+  const dia = String(fechaParseada.getDate()).padStart(2, "0");
+  return `${anio}-${mes}-${dia}`;
 }
 
 function obtenerMovimientosFiltrados() {
@@ -58,13 +60,7 @@ function obtenerMovimientosFiltrados() {
     }
 
     const fechaMovimiento = obtenerFechaISO(movimiento.date);
-    if (desde && fechaMovimiento < desde) {
-      return false;
-    }
-    if (hasta && fechaMovimiento > hasta) {
-      return false;
-    }
-    return true;
+    return (!desde || fechaMovimiento >= desde) && (!hasta || fechaMovimiento <= hasta);
   });
 }
 
@@ -77,35 +73,24 @@ function agregarCelda(fila, texto) {
 function renderizar() {
   const movimientosFiltrados = obtenerMovimientosFiltrados();
   const totalPaginas = Math.max(1, Math.ceil(movimientosFiltrados.length / POR_PAGINA));
-
-  if (paginaActual > totalPaginas) {
-    paginaActual = totalPaginas;
-  }
-
+  paginaActual = Math.min(paginaActual, totalPaginas);
   const inicio = (paginaActual - 1) * POR_PAGINA;
   const movimientosPagina = movimientosFiltrados.slice(inicio, inicio + POR_PAGINA);
-  tablaBody.innerHTML = "";
+  tablaBody.replaceChildren();
 
-  if (mensajeCarga) {
+  if (mensajeCarga || movimientosPagina.length === 0) {
     const fila = document.createElement("tr");
     const celda = document.createElement("td");
-    celda.colSpan = 5;
-    celda.textContent = mensajeCarga;
-    fila.appendChild(celda);
-    tablaBody.appendChild(fila);
-  } else if (movimientosPagina.length === 0) {
-    const fila = document.createElement("tr");
-    const celda = document.createElement("td");
-    celda.colSpan = 5;
-    celda.textContent = "No hay movimientos para mostrar.";
+    celda.colSpan = 6;
+    celda.textContent = mensajeCarga || "No hay movimientos para mostrar.";
     fila.appendChild(celda);
     tablaBody.appendChild(fila);
   } else {
     for (const movimiento of movimientosPagina) {
       const fila = document.createElement("tr");
-      fila.dataset.movimientoTipo = movimiento.type;
       agregarCelda(fila, obtenerFechaISO(movimiento.date));
       agregarCelda(fila, movimiento.accountId);
+      agregarCelda(fila, movimiento.ownerName);
       agregarCelda(fila, obtenerEtiquetaTipo(movimiento.type));
       agregarCelda(fila, movimiento.description);
       agregarCelda(fila, formatearMoneda(movimiento.amount));
@@ -118,33 +103,43 @@ function renderizar() {
   btnSiguiente.disabled = paginaActual >= totalPaginas;
 }
 
-function agregarCuentasAlFiltro(movimientosUsuario) {
-  filtroCuenta.innerHTML = "";
+function agregarCuentasAlFiltro(cuentas, nombreTitular) {
+  filtroCuenta.replaceChildren();
   const todas = document.createElement("option");
   todas.value = "all";
   todas.textContent = "Todas";
   filtroCuenta.appendChild(todas);
 
-  const cuentas = [...new Set(
-    movimientosUsuario.map((movimiento) => movimiento.accountId).filter(Boolean)
-  )];
-
-  for (const numeroCuenta of cuentas) {
+  for (const cuenta of cuentas) {
     const opcion = document.createElement("option");
-    opcion.value = numeroCuenta;
-    opcion.textContent = `${numeroCuenta} · Cuenta`;
+    opcion.value = String(cuenta.numeroCuenta);
+    opcion.textContent = `${cuenta.numeroCuenta} · Ahorros · ${nombreTitular}`;
     filtroCuenta.appendChild(opcion);
   }
 }
 
 async function cargarMovimientos() {
   try {
-    const registros = await obtenerMovimientosUsuario(usuarioActualId);
-    movimientos = registros.map((movimiento) =>
-      adaptarMovimiento(movimiento, usuarioActualId)
-    );
-    agregarCuentasAlFiltro(movimientos);
-    mensajeCarga = "";
+    const respuesta = await fetch(`${API_CUENTAS_URL}/${encodeURIComponent(usuarioActualId)}`);
+    if (!respuesta.ok) {
+      throw new Error("No se pudieron cargar los datos del usuario autenticado.");
+    }
+
+    const usuario = await respuesta.json();
+    const nombreTitular = usuario.nombreCompleto || usuario.nombre || "Usuario";
+    const cuentas = Array.isArray(usuario.cuentasBancarias) ? usuario.cuentasBancarias : [];
+    movimientos = cuentas.flatMap((cuenta) =>
+      (Array.isArray(cuenta.movimientos) ? cuenta.movimientos : []).map((movimiento) => ({
+        accountId: String(cuenta.numeroCuenta || ""),
+        ownerName: nombreTitular,
+        type: movimiento.tipo,
+        description: movimiento.descripcion || movimiento.concepto || "",
+        date: movimiento.fecha || "",
+        amount: Number(movimiento.monto) || 0
+      }))
+    ).sort((a, b) => new Date(b.date) - new Date(a.date));
+    agregarCuentasAlFiltro(cuentas, nombreTitular);
+    document.getElementById("titular-historial").textContent = `Titular: ${nombreTitular}`;
   } catch (error) {
     mensajeCarga = error instanceof TypeError
       ? "No se pudo conectar con JSON Server. Inicia el servidor en el puerto 3000."

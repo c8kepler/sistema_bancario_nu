@@ -12,7 +12,7 @@
         {
           "numeroCuenta": "4001234567",
           "tipo": "Ahorros",
-          "saldo": 1450000,
+          "saldo": 1470000,
           "estado": "Activa",
           "movimientos": [
             {
@@ -29,6 +29,25 @@
               "fecha": "2026-12-10T17:35:08.997Z",
               "descripcion": "Salchipapa",
               "cuentaRelacionada": "4001112223"
+            },
+            {
+              "id": "transfer-1796954690146-a3e2d578bfb3c",
+              "tipo": "transfer_in",
+              "monto": 20000,
+              "fecha": "2026-12-11T02:04:50.146Z",
+              "descripcion": "Extraccion",
+              "cuentaRelacionada": "3004153177",
+              "emisor": {
+                "usuarioId": "IJEiwODPmIQ",
+                "nombre": "Mia Khalifa",
+                "numeroCuenta": "3004153177"
+              },
+              "receptor": {
+                "usuarioId": "1",
+                "nombre": "Carlos Martinez",
+                "numeroCuenta": "4001234567"
+              },
+              "concepto": "Extraccion"
             }
           ]
         },
@@ -91,6 +110,81 @@
       "telefono": "314907650",
       "passwordHash": "a67ea19c4727fa210e779d126386b236782ddbf2d89b57034f7a38077e0d1411",
       "id": "khjSURTWFZY"
+    },
+    {
+      "nombre": "Mia Khalifa",
+      "nombreCompleto": "Mia Khalifa",
+      "documento": "102030",
+      "numeroDocumento": "102030",
+      "fechaNacimiento": "2000-10-05",
+      "email": "mia.khalifa@gmail.com",
+      "telefono": "3028016528",
+      "passwordHash": "87b5a9fe60c1663b60da95025dcd805b4adc3e0624eef4bcdc285c72f42a7f72",
+      "cuentasBancarias": [
+        {
+          "numeroCuenta": "3004153177",
+          "tipo": "Ahorros",
+          "saldo": 180000,
+          "estado": "Activa",
+          "movimientos": [
+            {
+              "id": "apertura-3004153177",
+              "tipo": "deposit",
+              "monto": 200000,
+              "fecha": "2026-12-11T02:03:35.458Z",
+              "descripcion": "Saldo inicial de apertura"
+            },
+            {
+              "id": "transfer-1796954690146-a3e2d578bfb3c",
+              "tipo": "transfer_out",
+              "monto": 20000,
+              "fecha": "2026-12-11T02:04:50.146Z",
+              "descripcion": "Extraccion",
+              "cuentaRelacionada": "4001234567",
+              "emisor": {
+                "usuarioId": "IJEiwODPmIQ",
+                "nombre": "Mia Khalifa",
+                "numeroCuenta": "3004153177"
+              },
+              "receptor": {
+                "usuarioId": "1",
+                "nombre": "Carlos Martinez",
+                "numeroCuenta": "4001234567"
+              },
+              "concepto": "Extraccion"
+            }
+          ]
+        }
+      ],
+      "id": "IJEiwODPmIQ"
+    },
+    {
+      "nombre": "Camila Andre",
+      "nombreCompleto": "Camila Andre",
+      "documento": "506000",
+      "numeroDocumento": "506000",
+      "fechaNacimiento": "2000-10-10",
+      "email": "camila@gmail.com",
+      "telefono": "3028016928",
+      "passwordHash": "9afec6b5001bdb079e321d67e6182a141c9c2c5db9672f5948c37a01c492ece3",
+      "cuentasBancarias": [
+        {
+          "numeroCuenta": "2859453626",
+          "tipo": "Ahorros",
+          "saldo": 200000,
+          "estado": "Activa",
+          "movimientos": [
+            {
+              "id": "apertura-2859453626",
+              "tipo": "deposit",
+              "monto": 200000,
+              "fecha": "2026-12-11T02:05:46.990Z",
+              "descripcion": "Saldo inicial de apertura"
+            }
+          ]
+        }
+      ],
+      "id": "X9P5nWAj2ws"
     }
   ],
   "movimientos": [
@@ -109,6 +203,22 @@
       "monto": 50000,
       "concepto": "Salchipapa",
       "fecha": "2026-12-10T17:35:08.997Z"
+    },
+    {
+      "id": "4N3PjpfRjrk",
+      "emisor": {
+        "usuarioId": "IJEiwODPmIQ",
+        "nombre": "Mia Khalifa",
+        "numeroCuenta": "3004153177"
+      },
+      "receptor": {
+        "usuarioId": "1",
+        "nombre": "Carlos Martinez",
+        "numeroCuenta": "4001234567"
+      },
+      "monto": 20000,
+      "concepto": "Extraccion",
+      "fecha": "2026-12-11T02:04:50.146Z"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
