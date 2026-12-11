@@ -568,7 +568,16 @@ async function procesarOperacion(datos) {
     }
   }
 
-  if (!window.confirm(`¿Confirmas ${textoOperacion.toLowerCase()} por ${formatearMoneda(datos.monto)}?`)) {
+  const confirmacion = await Swal.fire({
+    text: `¿Confirmas ${textoOperacion.toLowerCase()} por ${formatearMoneda(datos.monto)}?`,
+    icon: "question",
+    showCancelButton: true,
+    confirmButtonText: "Confirmar",
+    cancelButtonText: "Cancelar",
+    confirmButtonColor: "#820ad1",
+    cancelButtonColor: "#b47dbe"
+  });
+  if (!confirmacion.isConfirmed) {
     mostrarMensaje("Operación cancelada.");
     return;
   }
