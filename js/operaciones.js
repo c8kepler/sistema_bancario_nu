@@ -60,6 +60,15 @@ function mostrarMensaje(texto) {
   mensajeEstado.textContent = texto;
 }
 
+function mostrarAlerta(texto, icono = "warning") {
+  return Swal.fire({
+    text: texto,
+    icon: icono,
+    confirmButtonText: "Entendido",
+    confirmButtonColor: "#820ad1"
+  });
+}
+
 async function cargarMovimientosRecientes() {
   tablaMovimientosRecientes.replaceChildren();
 
@@ -279,20 +288,20 @@ function buscarCuentaTercero(numeroCuenta) {
   return null;
 }
 
-function validarFormulario() {
+async function validarFormulario() {
   const tipo = tipoSelect.value;
   const numeroOrigen = cuentaOrigenSelect.value.trim();
   const montoTexto = montoInput.value.trim();
   const descripcion = descripcionInput.value.trim();
 
   if (!tipo || !numeroOrigen || !montoTexto || !descripcion) {
-    alert("Completa todos los campos obligatorios.");
+    await mostrarAlerta("Completa todos los campos obligatorios.");
     return null;
   }
 
   const monto = Number(montoTexto.replace(/\./g, ""));
   if (!Number.isFinite(monto) || monto <= 0) {
-    alert("El monto debe ser un número mayor a cero.");
+    await mostrarAlerta("El monto debe ser un número mayor a cero.");
     return null;
   }
 
@@ -656,7 +665,7 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   comprobanteSection.hidden = true;
 
-  const datos = validarFormulario();
+  const datos = await validarFormulario();
   if (!datos) {
     return;
   }
