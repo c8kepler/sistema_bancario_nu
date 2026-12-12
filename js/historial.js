@@ -448,7 +448,6 @@ async function cargarMovimientos() {
       }))
     ).sort((a, b) => new Date(b.date) - new Date(a.date));
     agregarCuentasAlFiltro(cuentas, nombreTitular);
-    document.getElementById("titular-historial").textContent = `Titular: ${nombreTitular}`;
   } catch (error) {
     mensajeCarga = error instanceof TypeError
       ? "No se pudo conectar con JSON Server. Inicia el servidor en el puerto 3000."

@@ -6,6 +6,7 @@
   <title>Historial</title>
   <link rel="stylesheet" href="../src/output.css" />
   <link rel="stylesheet" href="../css/historial.css" />
+  <link rel="stylesheet" href="../css/usuario-encabezado.css" />
 </head>
 <body class="bank-page min-h-screen bg-[#F7F5FA] text-[#1A1423]">
   <div class="app-shell min-h-screen flex">
@@ -53,9 +54,7 @@
       <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white px-6 py-5 border-b border-gray-200">
         <div>
           <p class="text-sm text-gray-500">Bienvenido de nuevo</p>
-          <h2 id="saludoUsuario" class="text-2xl font-bold text-gray-900">
-            Hola, Usuario
-          </h2>
+          <h2 id="saludoUsuario" class="text-2xl font-bold text-gray-900" aria-busy="true"></h2>
         </div>
         <div class="flex items-center gap-4">
           <button type="button" id="cambiarTema"
@@ -66,11 +65,10 @@
           <div class="flex items-center gap-3">
             <div id="avatarUsuario"
               class="w-11 h-11 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold">
-              U
             </div>
             <div class="hidden sm:block">
-              <p id="nombreEncabezado" class="text-sm font-semibold text-gray-900">Usuario</p>
-              <p id="correoEncabezado" class="text-xs text-gray-500">usuario@correo.com</p>
+              <p id="nombreEncabezado" class="text-sm font-semibold text-gray-900" aria-busy="true"></p>
+              <p id="correoEncabezado" class="text-xs text-gray-500" aria-busy="true"></p>
             </div>
           </div>
         </div>
@@ -87,7 +85,7 @@
       <main class="page-content">
         <h1 class="text-2xl font-bold text-gray-900">Historial de movimientos</h1>
         <section class="content-card" aria-label="Filtros">
-          <p id="titular-historial" aria-live="polite"></p>
+          <p id="titular-historial" aria-live="polite" aria-busy="true"></p>
           <div class="section-heading">
             <span class="section-mark" aria-hidden="true"></span>
             <h2>Filtrar movimientos</h2>

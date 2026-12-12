@@ -10,8 +10,6 @@ const form = document.getElementById("formAbrirCuenta");
 const listaCuentas = document.getElementById("listaCuentas");
 const detalleCuenta = document.getElementById("detalleCuenta");
 const mensaje = document.getElementById("mensaje");
-const nombreTitular = document.getElementById("nombreTitular");
-
 let usuarios = [];
 let usuarioActual = null;
 
@@ -161,9 +159,6 @@ async function cargarDatos() {
     usuarioActual.cuentasBancarias = Array.isArray(usuarioActual.cuentasBancarias)
       ? usuarioActual.cuentasBancarias
       : [];
-    if (nombreTitular) {
-      nombreTitular.textContent = `Titular: ${usuarioActual.nombreCompleto || usuarioActual.nombre}`;
-    }
     renderizarCuentas();
     const submitBtn = form?.querySelector("button[type='submit']");
     if (submitBtn) submitBtn.disabled = false;

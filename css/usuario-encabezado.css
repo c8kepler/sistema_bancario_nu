@@ -1,0 +1,104 @@
+#saludoUsuario[aria-busy="true"]::before,
+#nombreUsuario[aria-busy="true"]::before,
+#nombreEncabezado[aria-busy="true"]::before,
+#correoEncabezado[aria-busy="true"]::before,
+#nombreTitular[aria-busy="true"]::before,
+#titular-operaciones[aria-busy="true"]::before,
+#titular-historial[aria-busy="true"]::before,
+#nombrePerfil[aria-busy="true"]::before,
+#correoPerfil[aria-busy="true"]::before,
+#documentoPerfil[aria-busy="true"]::before {
+  display: block;
+  content: "";
+  border-radius: 0.25rem;
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: encabezado-shimmer 1.4s ease-in-out infinite;
+}
+
+#saludoUsuario[aria-busy="true"]::before,
+#nombreUsuario[aria-busy="true"]::before {
+  width: 13rem;
+  height: 1.5rem;
+}
+
+#nombreEncabezado[aria-busy="true"]::before {
+  width: 8rem;
+  height: 0.875rem;
+}
+
+#correoEncabezado[aria-busy="true"]::before {
+  width: 10rem;
+  height: 0.75rem;
+}
+
+#nombreTitular[aria-busy="true"]::before {
+  width: 8rem;
+  height: 0.875rem;
+}
+
+#titular-operaciones[aria-busy="true"]::before,
+#titular-historial[aria-busy="true"]::before {
+  width: 8rem;
+  height: 0.875rem;
+}
+
+#nombrePerfil[aria-busy="true"]::before {
+  width: 10rem;
+  height: 1.25rem;
+}
+
+#correoPerfil[aria-busy="true"]::before,
+#documentoPerfil[aria-busy="true"]::before {
+  width: 9rem;
+  height: 0.875rem;
+}
+
+#avatarUsuario[aria-busy="true"],
+#avatarPerfil[aria-busy="true"] {
+  color: transparent;
+  background-color: #e5e7eb;
+  animation: encabezado-pulse 1.4s ease-in-out infinite;
+}
+
+.user-data-transition {
+  transition: opacity 180ms ease-out, transform 180ms ease-out;
+}
+
+.user-data-entering {
+  opacity: 0;
+  transform: translateY(2px);
+}
+
+@keyframes encabezado-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes encabezado-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #saludoUsuario[aria-busy="true"]::before,
+  #nombreUsuario[aria-busy="true"]::before,
+  #nombreEncabezado[aria-busy="true"]::before,
+  #correoEncabezado[aria-busy="true"]::before,
+  #nombreTitular[aria-busy="true"]::before,
+  #titular-operaciones[aria-busy="true"]::before,
+  #titular-historial[aria-busy="true"]::before,
+  #nombrePerfil[aria-busy="true"]::before,
+  #correoPerfil[aria-busy="true"]::before,
+  #documentoPerfil[aria-busy="true"]::before,
+  #avatarUsuario[aria-busy="true"],
+  #avatarPerfil[aria-busy="true"] {
+    animation: none;
+  }
+
+  .user-data-transition {
+    transition: none;
+  }
+}

@@ -184,8 +184,6 @@ async function cargarDatos() {
       return;
     }
 
-    document.getElementById("titular-operaciones").textContent =
-      `Titular: ${usuarioActual.nombreCompleto || usuarioActual.nombre}`;
     cargarCuentasEnSelectores();
     await cargarMovimientosRecientes();
   } catch (error) {

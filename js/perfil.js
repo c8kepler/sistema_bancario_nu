@@ -43,6 +43,13 @@ async function cargarPerfil() {
 
     } catch (error) {
         console.error("Error al cargar el perfil:", error);
+        const sesionGuardada = window.sesionActual;
+        if (!sesionGuardada?.nombre || !sesionGuardada?.email) {
+            document.getElementById("nombrePerfil").textContent = "No disponible";
+            document.getElementById("correoPerfil").textContent = "No disponible";
+            document.getElementById("avatarPerfil").textContent = "!";
+        }
+        document.getElementById("documentoPerfil").textContent = "Documento no disponible";
 
         Swal.fire({
             icon: "error",

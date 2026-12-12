@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="./../src/output.css" />
     <script src="../js/auth-guard.js"></script>
     <link rel="stylesheet" href="./../css/registro.css" />
+    <link rel="stylesheet" href="../css/usuario-encabezado.css" />
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <style>
       :root {
@@ -356,9 +357,7 @@
         <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white px-6 py-5 border-b border-gray-200">
           <div>
             <p class="text-sm text-gray-500">Bienvenido de nuevo</p>
-            <h2 id="saludoUsuario" class="text-2xl font-bold text-gray-900">
-              Hola, Usuario
-            </h2>
+            <h2 id="saludoUsuario" class="text-2xl font-bold text-gray-900" aria-busy="true"></h2>
           </div>
           <div class="flex items-center gap-4">
             <button type="button" id="cambiarTema"
@@ -369,11 +368,10 @@
             <div class="flex items-center gap-3">
               <div id="avatarUsuario"
                 class="w-11 h-11 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold">
-                U
               </div>
               <div class="hidden sm:block">
-                <p id="nombreEncabezado" class="text-sm font-semibold text-gray-900">Usuario</p>
-                <p id="correoEncabezado" class="text-xs text-gray-500">usuario@correo.com</p>
+                <p id="nombreEncabezado" class="text-sm font-semibold text-gray-900" aria-busy="true"></p>
+                <p id="correoEncabezado" class="text-xs text-gray-500" aria-busy="true"></p>
               </div>
             </div>
           </div>
@@ -386,7 +384,7 @@
                 Panel de Cuentas Bancarias
               </h1>
               <p class="mt-1 text-sm text-gray-600">Listado, apertura, movimientos y bloqueo/desbloqueo de cuentas</p>
-              <p id="nombreTitular" class="mt-2 text-sm text-gray-500" aria-live="polite"></p>
+              <p id="nombreTitular" class="mt-2 text-sm text-gray-500" aria-live="polite" aria-busy="true"></p>
             </section>
 
       <div id="mensaje" class="alert-box hidden" role="alert"></div>
