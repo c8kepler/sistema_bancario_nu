@@ -1,5 +1,3 @@
-const API_CUENTAS_URL = "https://api-proyecto-db-nu-bank-production.up.railway.app/cuentas";
-const sesion = window.sesionActual;
 const saludo = document.getElementById("nombreUsuario");
 const saldo = document.getElementById("saldoTotal");
 const contenedorMovimientos = document.getElementById("ultimosMovimientos");
@@ -46,7 +44,7 @@ function renderizarCuentas(cuentas, nombreTitular) {
     }
 }
 
-function renderizarMovimientos(cuentas) {
+function renderizarMovimientos(cuentas, nombreTitular) {
     contenedorMovimientos.replaceChildren();
     const movimientos = cuentas.flatMap((cuenta) =>
         (Array.isArray(cuenta.movimientos) ? cuenta.movimientos : [])
@@ -69,7 +67,7 @@ function renderizarMovimientos(cuentas) {
         const elemento = document.createElement("article");
         elemento.className = "border-b border-gray-200 py-4";
         agregarTexto(elemento, "", movimiento.descripcion || "Movimiento");
-        agregarTexto(elemento, "Titular: ", sesion.nombre || "Usuario");
+        agregarTexto(elemento, "Titular: ", nombreTitular);
         agregarTexto(elemento, "Cuenta: ", movimiento.numeroCuenta || "");
         agregarTexto(elemento, "", new Date(movimiento.fecha).toLocaleString("es-CO"));
         agregarTexto(elemento, "", etiquetas[movimiento.tipo] || "Movimiento");
@@ -79,21 +77,18 @@ function renderizarMovimientos(cuentas) {
 }
 
 async function cargarDashboard() {
-    saludo.textContent = `Hola, ${sesion.nombre || "Usuario"}`;
-
     try {
-        const respuesta = await fetch(`${API_CUENTAS_URL}/${encodeURIComponent(sesion.id)}`);
-        if (!respuesta.ok) {
-            throw new Error("No se pudieron consultar los datos del usuario.");
+        const usuario = await window.usuarioActualPromise;
+        if (!usuario) {
+            throw new Error("No se pudieron cargar los datos del usuario.");
         }
-
-        const usuario = await respuesta.json();
+        const nombreTitular = usuario.nombreCompleto || usuario.nombre || "Usuario";
         const cuentas = Array.isArray(usuario.cuentasBancarias) ? usuario.cuentasBancarias : [];
         saldo.textContent = formatearMoneda(
             cuentas.reduce((total, cuenta) => total + (Number(cuenta.saldo) || 0), 0)
         );
-        renderizarCuentas(cuentas, usuario.nombreCompleto || usuario.nombre || "Usuario");
-        renderizarMovimientos(cuentas);
+        renderizarCuentas(cuentas, nombreTitular);
+        renderizarMovimientos(cuentas, nombreTitular);
     } catch (error) {
         console.error("Error al cargar el dashboard:", error);
         saldo.textContent = "No disponible";

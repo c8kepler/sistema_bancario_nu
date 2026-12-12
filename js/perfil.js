@@ -1,8 +1,5 @@
 const API_USUARIOS_URL = "https://api-proyecto-db-nu-bank-production.up.railway.app/cuentas";
 
-// Obtener la sesión iniciada
-const sesion = window.sesionActual;
-
 // Obtener el formulario y campos
 const formularioPerfil = document.getElementById("formPerfil");
 const campoNombre = document.getElementById("nombreCompleto");
@@ -15,18 +12,7 @@ let usuarioActual = null;
 // Consultar los usuarios y cargar la información del perfil
 async function cargarPerfil() {
     try {
-        const respuesta = await fetch(API_USUARIOS_URL);
-
-        if (!respuesta.ok) {
-            throw new Error("No fue posible consultar los usuarios.");
-        }
-
-        const usuarios = await respuesta.json();
-
-        // Buscar al usuario que inició sesión
-        const usuario = usuarios.find(
-            (usuario) => String(usuario.id) === String(sesion.id)
-        );
+        const usuario = await window.usuarioActualPromise;
 
         if (!usuario) {
             throw new Error("No se encontró la información del usuario.");
@@ -40,15 +26,8 @@ async function cargarPerfil() {
         const documento = usuario.documento || usuario.numeroDocumento || "";
         const telefono = usuario.telefono || "";
 
-        // Actualizar el encabezado
-        document.getElementById("saludoUsuario").textContent = `Hola, ${nombre}`;
-        document.getElementById("nombreEncabezado").textContent = nombre;
-        document.getElementById("correoEncabezado").textContent = correo;
-
-        // Actualizar los avatares
+        // Actualizar el avatar del perfil
         const inicial = nombre.trim().charAt(0).toUpperCase() || "U";
-
-        document.getElementById("avatarUsuario").textContent = inicial;
         document.getElementById("avatarPerfil").textContent = inicial;
 
         // Actualizar la tarjeta del perfil
@@ -64,6 +43,13 @@ async function cargarPerfil() {
 
     } catch (error) {
         console.error("Error al cargar el perfil:", error);
+        const sesionGuardada = window.sesionActual;
+        if (!sesionGuardada?.nombre || !sesionGuardada?.email) {
+            document.getElementById("nombrePerfil").textContent = "No disponible";
+            document.getElementById("correoPerfil").textContent = "No disponible";
+            document.getElementById("avatarPerfil").textContent = "!";
+        }
+        document.getElementById("documentoPerfil").textContent = "Documento no disponible";
 
         Swal.fire({
             icon: "error",
@@ -145,22 +131,7 @@ async function guardarPerfil(evento) {
 
         // Actualizar los datos del usuario en memoria
         usuarioActual = usuarioActualizado;
-
-        // Actualizar la sesión activa
-        sesion.nombre = nombreNuevo;
-        sesion.email = correoNuevo;
-
-        // Guardar los cambios en el almacenamiento de la sesión
-        if (localStorage.getItem("sesion")) {
-            localStorage.setItem("sesion", JSON.stringify(sesion));
-        } else {
-            sessionStorage.setItem("sesion", JSON.stringify(sesion));
-        }
-
-        // Actualizar el encabezado
-        document.getElementById("saludoUsuario").textContent = `Hola, ${nombreNuevo}`;
-        document.getElementById("nombreEncabezado").textContent = nombreNuevo;
-        document.getElementById("correoEncabezado").textContent = correoNuevo;
+        window.actualizarEncabezadoUsuario(usuarioActualizado);
 
         // Actualizar la tarjeta del perfil
         document.getElementById("nombrePerfil").textContent = nombreNuevo;
@@ -169,7 +140,6 @@ async function guardarPerfil(evento) {
         // Actualizar las iniciales de los avatares
         const inicial = nombreNuevo.trim().charAt(0).toUpperCase() || "U";
 
-        document.getElementById("avatarUsuario").textContent = inicial;
         document.getElementById("avatarPerfil").textContent = inicial;
 
         Swal.fire({

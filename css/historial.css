@@ -1,12 +1,12 @@
 :root {
   color-scheme: light;
   --nu-purple: #820ad1;
-  --nu-purple-dark: #6907a8;
+  --nu-purple-dark: #6b21a8;
   --nu-purple-soft: #f3e8ff;
-  --page-bg: #f7f7fa;
+  --page-bg: #f7f5fa;
   --card-bg: #ffffff;
-  --text-main: #17141c;
-  --text-muted: #6b6572;
+  --text-main: #1a1423;
+  --text-muted: #4b5563;
   --border-color: #e9e5ed;
 }
 
@@ -24,8 +24,6 @@ body.bank-page {
   margin: 0;
   background: var(--page-bg);
   color: var(--text-main);
-  font-family:
-    Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
 }
 
@@ -77,9 +75,17 @@ body.bank-page {
   font-size: 0.94rem;
   font-weight: 600;
   text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   transition:
     color 150ms ease,
     background-color 150ms ease;
+}
+
+.mobile-nav a > span:first-child {
+  width: 1rem;
+  text-align: center;
 }
 
 .side-nav a {
@@ -404,6 +410,25 @@ body.bank-page {
 .pagination span {
   color: var(--text-muted);
   font-size: 0.86rem;
+}
+
+@media (max-width: 1023px) {
+  .mobile-nav {
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    overflow-x: auto;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--card-bg);
+    scrollbar-width: thin;
+  }
+
+  .mobile-nav a {
+    flex: 0 0 auto;
+    padding: 8px 11px;
+    font-size: 0.84rem;
+  }
 }
 
 @media (max-width: 1050px) {

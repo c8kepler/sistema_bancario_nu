@@ -7,6 +7,7 @@
 
      <!-- Estilos de Tailwind -->
     <link rel="stylesheet" href="../src/output.css">
+     <link rel="stylesheet" href="../css/usuario-encabezado.css">
 
     <!-- Protección de sesión -->
     <script src="../js/auth-guard.js"></script>
@@ -91,9 +92,7 @@
                         Bienvenido de nuevo
                     </p>
 
-                    <h2 id="saludoUsuario" class="text-2xl font-bold text-gray-900">
-                        Hola, Usuario
-                    </h2>
+                    <h2 id="saludoUsuario" class="text-2xl font-bold text-gray-900" aria-busy="true"></h2>
                 </div>
 
                 <!-- Acciones del encabezado -->
@@ -113,17 +112,12 @@
 
                         <div id="avatarUsuario"
                             class="w-11 h-11 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold">
-                            U
                         </div>
 
                         <div class="hidden sm:block">
-                            <p id="nombreEncabezado" class="text-sm font-semibold text-gray-900">
-                                Usuario
-                            </p>
+                            <p id="nombreEncabezado" class="text-sm font-semibold text-gray-900" aria-busy="true"></p>
 
-                            <p id="correoEncabezado" class="text-xs text-gray-500">
-                                usuario@correo.com
-                            </p>
+                            <p id="correoEncabezado" class="text-xs text-gray-500" aria-busy="true"></p>
                         </div>
 
                     </div>
@@ -140,22 +134,15 @@
                     <div class="flex flex-col sm:flex-row sm:items-center gap-5">
 
                         <div id="avatarPerfil"
-                            class="w-20 h-20 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center text-2xl font-bold shrink-0">
-                            U
-                        </div>
+                            class="w-20 h-20 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center text-2xl font-bold shrink-0"
+                            aria-busy="true"></div>
 
                         <div class="flex-1">
-                            <h2 id="nombrePerfil" class="text-xl font-bold text-gray-900">
-                                Nombre del usuario
-                            </h2>
+                            <h2 id="nombrePerfil" class="text-xl font-bold text-gray-900" aria-busy="true"></h2>
 
-                            <p id="correoPerfil" class="text-sm text-gray-500 mt-1">
-                                usuario@correo.com
-                            </p>
+                            <p id="correoPerfil" class="text-sm text-gray-500 mt-1" aria-busy="true"></p>
 
-                            <p id="documentoPerfil" class="text-sm text-gray-500 mt-2">
-                                Documento: --
-                            </p>
+                            <p id="documentoPerfil" class="text-sm text-gray-500 mt-2" aria-busy="true"></p>
                         </div>
 
                         <div class="sm:text-right">
@@ -299,6 +286,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <!-- Funcionalidad del perfil -->
+    <script src="../js/usuario-encabezado.js"></script>
     <script src="../js/perfil.js"></script>
 
     <!-- Funcionalidad de cambio de contraseña -->

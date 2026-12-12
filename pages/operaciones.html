@@ -4,41 +4,91 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Operaciones</title>
+  <link rel="stylesheet" href="../src/output.css" />
   <link rel="stylesheet" href="../css/operaciones.css" />
+  <link rel="stylesheet" href="../css/usuario-encabezado.css" />
 </head>
-<body class="bank-page">
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="dashboard.html">Nu </a>
-      <nav class="side-nav" aria-label="Navegación principal">
-        <a href="dashboard.html">Dashboard</a>
-        <a href="cuentas.html">Cuentas</a>
-        <a href="operaciones.html" aria-current="page">Operaciones</a>
-        <a href="historial.html">Historial</a>
+<body class="bank-page min-h-screen bg-[#F7F5FA] text-[#1A1423]">
+  <div class="app-shell min-h-screen flex">
+    <aside class="hidden lg:flex flex-col w-64 min-h-screen bg-white border-r border-gray-200 p-6">
+      <div class="mb-10">
+        <h1 class="text-xl font-bold text-purple-700">Nu (Académico)</h1>
+      </div>
+      <nav class="flex flex-col gap-2" aria-label="Navegación principal">
+        <a href="./dashboard.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-purple-50 hover:text-purple-700">
+          <span>⌂</span>
+          <span>Inicio</span>
+        </a>
+        <a href="./cuentas.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-purple-50 hover:text-purple-700">
+          <span>▤</span>
+          <span>Cuentas</span>
+        </a>
+        <a href="./operaciones.html" aria-current="page"
+          class="flex items-center gap-3 px-4 py-3 rounded-lg bg-purple-100 text-purple-800 font-semibold">
+          <span>↔</span>
+          <span>Operaciones</span>
+        </a>
+        <a href="./historial.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-purple-50 hover:text-purple-700">
+          <span>▧</span>
+          <span>Historial</span>
+        </a>
+        <a href="./perfil.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-purple-50 hover:text-purple-700">
+          <span>♟</span>
+          <span>Perfil</span>
+        </a>
       </nav>
+      <div class="mt-auto pt-6 border-t border-gray-200">
+        <button id="logout" type="button"
+          class="flex items-center gap-3 px-4 py-3 w-full rounded-lg text-red-600 hover:bg-red-50">
+          <span>⇥</span>
+          <span>Cerrar sesión</span>
+        </button>
+      </div>
     </aside>
 
-    <div class="app-main">
-      <header class="topbar">
+    <div class="flex-1">
+      <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white px-6 py-5 border-b border-gray-200">
         <div>
-          <h1>Operaciones</h1>
+          <p class="text-sm text-gray-500">Bienvenido de nuevo</p>
+          <h2 id="saludoUsuario" class="text-2xl font-bold text-gray-900" aria-busy="true"></h2>
         </div>
-        <a class="topbar-link" href="dashboard.html">Volver al dashboard</a>
+        <div class="flex items-center gap-4">
+          <button type="button" id="cambiarTema"
+            class="w-10 h-10 flex items-center justify-center rounded-full border border-gray-200 hover:bg-gray-100"
+            aria-label="Cambiar tema">
+            ☀
+          </button>
+          <div class="flex items-center gap-3">
+            <div id="avatarUsuario"
+              class="w-11 h-11 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold">
+            </div>
+            <div class="hidden sm:block">
+              <p id="nombreEncabezado" class="text-sm font-semibold text-gray-900" aria-busy="true"></p>
+              <p id="correoEncabezado" class="text-xs text-gray-500" aria-busy="true"></p>
+            </div>
+          </div>
+        </div>
       </header>
 
       <nav class="mobile-nav" aria-label="Navegación principal">
-        <a href="dashboard.html">Dashboard</a>
-        <a href="cuentas.html">Cuentas</a>
-        <a href="operaciones.html" aria-current="page">Operaciones</a>
-        <a href="historial.html">Historial</a>
+        <a href="./dashboard.html"><span>⌂</span><span>Inicio</span></a>
+        <a href="./cuentas.html"><span>▤</span><span>Cuentas</span></a>
+        <a href="./operaciones.html" aria-current="page"><span>↔</span><span>Operaciones</span></a>
+        <a href="./historial.html"><span>▧</span><span>Historial</span></a>
+        <a href="./perfil.html"><span>♟</span><span>Perfil</span></a>
       </nav>
 
       <main class="page-content">
+        <h1 class="text-2xl font-bold text-gray-900">Operaciones</h1>
         <section class="page-banner" aria-labelledby="titulo-operacion">
           <p class="banner-label">Tu dinero, a tu manera</p>
           <h2 id="titulo-operacion">Realizar una operación</h2>
           <p>Deposita, retira o transfiere dinero entre tus cuentas.</p>
-          <p id="titular-operaciones" aria-live="polite"></p>
+          <p id="titular-operaciones" aria-live="polite" aria-busy="true"></p>
         </section>
 
         <section class="content-card operation-card" aria-label="Datos de la operación">
@@ -125,6 +175,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="../js/auth-guard.js"></script>
+  <script src="../js/usuario-encabezado.js"></script>
+  <script src="../js/cierre-sesion.js"></script>
   <script type="module" src="../js/operaciones.js"></script>
 </body>
 </html>
