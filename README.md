@@ -72,6 +72,7 @@ La URL de Railway aún está escrita directamente en varios archivos JavaScript.
 - Dashboard con saldo consolidado, cuentas y últimos movimientos.
 - Apertura, detalle, bloqueo y desbloqueo de cuentas.
 - Depósitos, retiros y transferencias entre cuentas propias o a terceros, con validación y comprobante.
+- Vista académica de pago de servicios con opción PSE; no procesa transacciones ni envía datos.
 - Historial con filtros, paginación y gráfica.
 - Edición del perfil y cambio de contraseña con validación de la contraseña actual.
 

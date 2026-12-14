@@ -16,9 +16,21 @@ const mensajeEstado = document.getElementById("mensaje-estado");
 const comprobanteSection = document.getElementById("comprobante-section");
 const comprobanteDetalle = document.getElementById("comprobante-detalle");
 const tablaMovimientosRecientes = document.getElementById("tabla-movimientos-recientes");
+const botonPagarServicios = document.getElementById("btn-pagar-servicios");
 
 let usuarios = [];
 let usuarioActual = null;
+
+const SERVICIOS_PUBLICOS = {
+  epm: "EPM (Agua, luz y gas)",
+  enel: "Enel Colombia",
+  eaab: "Acueducto de Bogotá (EAAB)",
+  vanti: "Vanti",
+  claro: "Claro",
+  movistar: "Movistar",
+  tigo: "Tigo",
+  wom: "WOM"
+};
 
 function obtenerCuentas(usuario) {
   if (!usuario || !Array.isArray(usuario.cuentasBancarias)) {
@@ -64,6 +76,86 @@ function mostrarAlerta(texto, icono = "warning") {
   return Swal.fire({
     text: texto,
     icon: icono,
+    confirmButtonText: "Entendido",
+    confirmButtonColor: "#820ad1"
+  });
+}
+
+async function abrirPagoServiciosDemo() {
+  const resultado = await Swal.fire({
+    title: "Pago de servicios",
+    html: `
+      <form class="nu-service-form" id="form-pago-servicios">
+        <label for="proveedor-servicio">
+          Proveedor
+          <select id="proveedor-servicio" required>
+            <option value="">Selecciona un servicio</option>
+            <option value="epm">💧⚡ EPM (Agua, luz y gas)</option>
+            <option value="enel">⚡ Enel Colombia</option>
+            <option value="eaab">💧 Acueducto de Bogotá (EAAB)</option>
+            <option value="vanti">🔥 Vanti</option>
+            <option value="claro">📱 Claro</option>
+            <option value="movistar">📶 Movistar</option>
+            <option value="tigo">📱 Tigo</option>
+            <option value="wom">📡 WOM</option>
+          </select>
+        </label>
+        <label for="referencia-servicio">
+          Referencia, contrato o número de línea
+          <input id="referencia-servicio" type="text" maxlength="40" autocomplete="off"
+            placeholder="Ingresa la referencia del servicio" required>
+        </label>
+        <label for="monto-servicio">
+          Valor a pagar (COP)
+          <input id="monto-servicio" type="number" min="1" step="1" inputmode="numeric"
+            placeholder="Ej. 85000" required>
+        </label>
+        <div class="nu-pse-option" aria-label="Método de pago: PSE">
+          <span class="nu-pse-mark" aria-hidden="true">PSE</span>
+          <span class="nu-pse-copy">
+            <strong>Pagos Seguros en Línea</strong>
+            <small>Método de pago seleccionado</small>
+          </span>
+        </div>
+      </form>
+    `,
+    customClass: {
+      popup: "nu-services-popup"
+    },
+    showCancelButton: true,
+    confirmButtonText: "Simular pago con PSE",
+    cancelButtonText: "Cancelar",
+    confirmButtonColor: "#820ad1",
+    cancelButtonColor: "#6b7280",
+    focusConfirm: false,
+    preConfirm: () => {
+      const proveedor = document.getElementById("proveedor-servicio").value;
+      const referencia = document.getElementById("referencia-servicio").value.trim();
+      const monto = Number(document.getElementById("monto-servicio").value);
+
+      if (!Object.hasOwn(SERVICIOS_PUBLICOS, proveedor)) {
+        Swal.showValidationMessage("Selecciona un proveedor de servicios.");
+        return false;
+      }
+      if (!referencia) {
+        Swal.showValidationMessage("Ingresa la referencia del servicio.");
+        return false;
+      }
+      if (!Number.isSafeInteger(monto) || monto <= 0) {
+        Swal.showValidationMessage("Ingresa un valor entero mayor a cero.");
+        return false;
+      }
+
+      return { proveedor, referencia, monto };
+    }
+  });
+
+  if (!resultado.isConfirmed || !resultado.value) return;
+
+  await Swal.fire({
+    icon: "info",
+    title: "PAGO TAN EXITOSO COMO TÚ",
+    text: `El pago de ${SERVICIOS_PUBLICOS[resultado.value.proveedor]} fue realizado con exito.`,
     confirmButtonText: "Entendido",
     confirmButtonColor: "#820ad1"
   });
@@ -651,6 +743,7 @@ tipoSelect.addEventListener("change", () => {
 });
 
 montoInput.addEventListener("input", formatearEntradaMonto);
+botonPagarServicios.addEventListener("click", abrirPagoServiciosDemo);
 
 // Leer el tipo de operación enviado desde los accesos rápidos del dashboard.
 const parametrosURL = new URLSearchParams(window.location.search);

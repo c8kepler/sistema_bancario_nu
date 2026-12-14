@@ -277,33 +277,104 @@ body.bank-page {
   opacity: 0.65;
 }
 
-.page-banner {
-  overflow: hidden;
-  padding: 27px 30px;
-  border-radius: 16px;
-  background: linear-gradient(115deg, var(--nu-purple), #6f08b6);
-  color: #ffffff;
-  box-shadow: 0 10px 24px rgb(87 18 123 / 12%);
+.service-payment-trigger {
+  justify-self: start;
+  gap: 0.65rem;
+  min-height: 3.25rem;
+  padding: 0.8rem 1.25rem;
 }
 
-.page-banner h2 {
-  margin: 3px 0 5px;
-  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
-  letter-spacing: -0.03em;
+.service-payment-trigger > span:first-child {
+  font-size: 1.2rem;
 }
 
-.page-banner p {
-  margin: 0;
-  color: #f0dcff;
-  font-size: 0.94rem;
+.service-payment-owner {
+  margin: -0.75rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
 }
 
-.page-banner .banner-label {
-  color: #ead0ff;
-  font-size: 0.76rem;
+.swal2-popup.nu-services-popup {
+  width: min(32rem, calc(100vw - 2rem));
+  border-radius: 1rem;
+  background: #ffffff !important;
+  color: #111827 !important;
+}
+
+.swal2-popup.nu-services-popup .swal2-title,
+.swal2-popup.nu-services-popup .swal2-html-container {
+  color: #111827 !important;
+}
+
+.swal2-popup.nu-services-popup .swal2-html-container {
+  margin: 0.75rem 1.5rem 1rem;
+}
+
+.nu-service-form {
+  display: grid;
+  gap: 0.8rem;
+  text-align: left;
+}
+
+.nu-service-form label,
+.nu-service-form legend {
+  color: #1f2937 !important;
+  font-size: 0.88rem;
   font-weight: 650;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  text-align: left;
+}
+
+.nu-service-form select,
+.nu-service-form input {
+  width: 100%;
+  min-height: 2.8rem;
+  margin-top: 0.3rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #d1d5db !important;
+  border-radius: 0.55rem;
+  background: #ffffff !important;
+  color: #111827 !important;
+  font: inherit;
+}
+
+.nu-service-form select:focus,
+.nu-service-form input:focus {
+  border-color: var(--nu-purple) !important;
+  outline: 3px solid rgb(130 10 209 / 15%);
+}
+
+.nu-pse-option {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.65rem;
+  background: #f9fafb;
+  color: #111827;
+}
+
+.nu-pse-mark {
+  display: grid;
+  width: 3rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 0.4rem;
+  background: #e8f5ff;
+  color: #075985;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.nu-pse-copy {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.nu-pse-copy small {
+  color: #4b5563;
+  font-size: 0.75rem;
+  font-weight: 400;
 }
 
 .form-grid {
@@ -458,6 +529,10 @@ body.bank-page {
   .content-card {
     padding: 19px;
   }
+
+  .service-payment-trigger {
+    width: 100%;
+  }
 }
 
 @media (max-width: 520px) {
@@ -491,10 +566,6 @@ body.bank-page {
 
   .mobile-nav a {
     text-align: center;
-  }
-
-  .page-banner {
-    padding: 22px;
   }
 
   .form-grid,
