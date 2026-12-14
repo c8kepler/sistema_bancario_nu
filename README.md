@@ -68,6 +68,7 @@ La URL de Railway aún está escrita directamente en varios archivos JavaScript.
 ## Funcionalidades implementadas
 
 - Registro con validación de mayoría de edad y duplicados; login, sesión, cierre y protección de páginas privadas.
+- Navegación con menú lateral en escritorio y menú desplegable en dispositivos móviles.
 - Dashboard con saldo consolidado, cuentas y últimos movimientos.
 - Apertura, detalle, bloqueo y desbloqueo de cuentas.
 - Depósitos, retiros y transferencias entre cuentas propias o a terceros, con validación y comprobante.
