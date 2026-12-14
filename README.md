@@ -22,39 +22,15 @@ Las versiones de TailwindCSS y JSON Server están fijadas en `package.json`; `pa
 ## Requisitos
 
 - Node.js y npm.
-- Un servidor HTTP estático para abrir el frontend. Por ejemplo, la extensión Live Server de VS Code. No abras las páginas directamente con `file://`, porque usan módulos JavaScript.
+- Un servidor HTTP estático para abrir el frontend. Por ejemplo, la extensión Live Server de VS Code.
 
-## Instalación y ejecución
+## Ejecución
 
-Desde la raíz del proyecto:
-
-```bash
-npm install
-```
-
-### Ejecutar JSON Server local
-
-```bash
-npm run server
-```
-
-Esto inicia JSON Server en `http://localhost:3000` con `db.json`.
 
 ### Abrir el frontend
 
-Abre `index.html` con un servidor estático, como Live Server. El frontend actualmente envía sus peticiones a la API de Railway; iniciar JSON Server local **no cambia automáticamente** el backend que usan las páginas.
+Abrir `index.html` con un servidor estático, como Live Server. El frontend actualmente envía sus peticiones a la API de Railway.
 
-### Compilar TailwindCSS
-
-```bash
-npm run build:css
-```
-
-Para recompilar automáticamente mientras editas:
-
-```bash
-npm run watch:css
-```
 
 El CSS generado se escribe en `src/output.css`. La hoja de entrada es `src/input.css`.
 
@@ -109,8 +85,6 @@ No hay una suite de pruebas automatizadas configurada. Probar manualmente, con d
 5. Filtros combinados y paginación del historial.
 6. Edición del perfil y cambio de contraseña con contraseña actual correcta e incorrecta.
 
-No se incluyen contraseñas de demostración en este documento. Crear usuarios de prueba desde el formulario usando exclusivamente datos ficticios. La semilla actual de `db.json` debe completarse para satisfacer el mínimo de usuarios, cuentas y transacciones requerido para la entrega.
-
 ## Identidad visual
 
 - Marca de referencia: Nu (uso académico).
@@ -118,9 +92,4 @@ No se incluyen contraseñas de demostración en este documento. Crear usuarios d
 - Tipografías usadas en páginas de marca: DM Sans y Space Grotesk.
 - TailwindCSS se compila desde `src/input.css` hacia `src/output.css`; los estilos específicos están en `css/`.
 
-## Pendiente de completar para la entrega
-
-- Añadir usuarios de prueba ficticios, incluida una persona menor de edad, y completar la semilla de `db.json`.
-- Centralizar la configuración y las peticiones de API en `config.js` y `api.js`.
-- Agregar capturas del proyecto/Jira, el enlace de Jira y la evidencia del video y la retrospectiva.
-- El botón del historial etiquetado “CSV” actualmente genera un archivo Excel `.xls`; ajustar la etiqueta o implementar CSV real.
+- El botón del historial etiquetado “CSV” actualmente genera un archivo Excel `.xls`.
