@@ -91,5 +91,4 @@ No hay una suite de pruebas automatizadas configurada. Probar manualmente, con d
 - Color principal: `#820ad1`; fondos claros: `#F7F5FA`; texto principal: `#1A1423`.
 - Tipografías usadas en páginas de marca: DM Sans y Space Grotesk.
 - TailwindCSS se compila desde `src/input.css` hacia `src/output.css`; los estilos específicos están en `css/`.
-
-- El botón del historial etiquetado “CSV” actualmente genera un archivo Excel `.xls`.
+- El botón del historial etiquetado “CSV” actualmente genera un "CSV"`.
