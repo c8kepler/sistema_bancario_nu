@@ -54,7 +54,7 @@ function escaparHtml(valor) {
   })[caracter]);
 }
 
-function descargarExcel(movimientosFiltrados) {
+function descargarCsv(movimientosFiltrados) {
   const encabezados = ["Fecha", "Cuenta", "Titular", "Tipo", "Concepto", "Monto"];
   const filas = movimientosFiltrados.map((movimiento) => [
     obtenerFechaISO(movimiento.date),
@@ -64,33 +64,13 @@ function descargarExcel(movimientosFiltrados) {
     movimiento.description,
     formatearMoneda(movimiento.amount)
   ]);
-  const filasHtml = filas.map((fila) => `
-    <tr>
-      ${fila.map((valor, columna) => `<td class="${columna === 5 ? "monto" : ""}">${escaparHtml(valor)}</td>`).join("")}
-    </tr>`).join("");
-  const excel = `\uFEFF<!DOCTYPE html>
-    <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
-    <head><meta charset="UTF-8"><style>
-      body { margin: 10pt; font-family: Arial, sans-serif; color: #2c2b2d; }
-      table { border-collapse: collapse; table-layout: fixed; }
-      col.fecha { width: 110px; } col.cuenta { width: 145px; }
-      col.titular { width: 150px; } col.tipo { width: 175px; }
-      col.concepto { width: 240px; } col.monto { width: 130px; }
-      tr.titulo td { height: 28px; color: #53118b; font-size: 18pt; font-weight: bold; border: 0; padding: 0 6px 4px; }
-      tr.resumen td { height: 24px; color: #090909; font-size: 11pt; font-weight: bold; border: 0; padding: 0 6px; }
-      tr.encabezado th { height: 32px; background: #53118b; color: #fff; font-size: 12pt; font-weight: bold; border: 1px solid #53118b; padding: 6px 8px; text-align: left; }
-      tbody td { height: 24px; border: 1px solid #d9d2df; padding: 5px 8px; font-size: 11pt; mso-number-format:"\\@"; }
-      .monto { text-align: right; white-space: nowrap; }
-    </style></head>
-    <body><table>
-      <colgroup><col class="fecha"><col class="cuenta"><col class="titular"><col class="tipo"><col class="concepto"><col class="monto"></colgroup>
-      <tr class="titulo"><td colspan="6">Extracto de movimientos</td></tr>
-      <tr class="resumen"><td colspan="6">Generado: ${escaparHtml(new Date().toLocaleDateString("es-CO"))} · Total de movimientos: ${filas.length}</td></tr>
-      <tr><td colspan="6" style="height:8px;border:0"></td></tr>
-      <thead><tr class="encabezado">${encabezados.map((encabezado) => `<th>${escaparHtml(encabezado)}</th>`).join("")}</tr></thead>
-      <tbody>${filasHtml}</tbody>
-    </table></body></html>`;
-  descargarArchivo(excel, "application/vnd.ms-excel;charset=utf-8", obtenerNombreArchivo("xls"));
+  const contenidoCsv = [encabezados, ...filas]
+    .map((fila) => fila
+      .map((valor) => `"${String(valor ?? "").replaceAll('"', '""')}"`)
+      .join(","))
+    .join("\r\n");
+
+  descargarArchivo(`\uFEFF${contenidoCsv}`, "text/csv;charset=utf-8", obtenerNombreArchivo("csv"));
 }
 
 function textoPdf(texto) {
@@ -483,7 +463,7 @@ btnAnterior.addEventListener("click", () => {
 });
 
 btnDescargarCsv.addEventListener("click", () => {
-  descargarExcel(obtenerMovimientosFiltrados());
+  descargarCsv(obtenerMovimientosFiltrados());
 });
 
 btnDescargarPdf.addEventListener("click", () => {
