@@ -94,12 +94,11 @@
 
       <main class="page-content">
         <h1 class="text-2xl font-bold text-gray-900">Operaciones</h1>
-        <section class="page-banner" aria-labelledby="titulo-operacion">
-          <p class="banner-label">Tu dinero, a tu manera</p>
-          <h2 id="titulo-operacion">Realizar una operación</h2>
-          <p>Deposita, retira o transfiere dinero entre tus cuentas.</p>
-          <p id="titular-operaciones" aria-live="polite" aria-busy="true"></p>
-        </section>
+        <button type="button" class="button button-primary service-payment-trigger" id="btn-pagar-servicios">
+          <span aria-hidden="true">▤</span>
+          <span>Pagar servicios</span>
+        </button>
+        <p id="titular-operaciones" class="service-payment-owner" aria-live="polite" aria-busy="true"></p>
 
         <section class="content-card operation-card" aria-label="Datos de la operación">
           <form id="form-operacion" class="form-grid">
