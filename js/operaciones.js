@@ -79,7 +79,7 @@ function mostrarMensaje(texto) {
   mensajeEstado.textContent = texto;
 }
 
-// Despliega una alerta para que el usuario 
+// Recibe un texto y tipo de icono
 
 function mostrarAlerta(texto, icono = "warning") {
   return Swal.fire({
@@ -89,7 +89,7 @@ function mostrarAlerta(texto, icono = "warning") {
     confirmButtonColor: "#820ad1"
   });
 }
-
+ // Despliega la alerta con las opciones mediante swal.fire
 async function abrirPagoServiciosDemo() {
   const resultado = await Swal.fire({
     title: "Pago de servicios",
@@ -128,6 +128,7 @@ async function abrirPagoServiciosDemo() {
         </div>
       </form>
     `,
+    // CustomClass: Para cambiarle los estilos al popup desde css
     customClass: {
       popup: "nu-services-popup"
     },
