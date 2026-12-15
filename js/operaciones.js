@@ -241,14 +241,14 @@ async function cargarMovimientosRecientes() {
     return false;
   }
 }
-
+// crea un elemento <option> y lo agrega a un selector.
 function agregarOpcion(select, valor, texto) {
   const opcion = document.createElement("option");
   opcion.value = valor;
   opcion.textContent = texto;
   select.appendChild(opcion);
 }
-
+// Recarga los selectores para que los valores se actualicen
 function cargarCuentasEnSelectores() {
   const cuentas = obtenerCuentas(usuarioActual);
 
@@ -270,7 +270,7 @@ function cargarCuentasEnSelectores() {
     mostrarMensaje("");
   }
 }
-
+// Consulta la lista de usuarios a la Api, busca usuarios cuya ID coindie con la sesion, al encontrarlo carga sus cuents sino muestra un mensaje en pantalla
 async function cargarDatos() {
   try {
     const respuesta = await fetch(API_CUENTAS_URL);
@@ -725,6 +725,8 @@ async function procesarOperacion(datos) {
     usuarioDestino.cuentasBancarias = cuentasDestinoNuevas;
   }
 
+
+  // Carga los movimientos guardados dentro de las cuentas, adaptanlos al formato de tabla si falla el procesarlo presenta el error en la tabla
   cargarCuentasEnSelectores();
   const historialActualizado = await cargarMovimientosRecientes();
   mostrarMensaje(historialActualizado
