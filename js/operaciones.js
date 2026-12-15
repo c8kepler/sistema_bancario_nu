@@ -32,12 +32,16 @@ const SERVICIOS_PUBLICOS = {
   wom: "WOM"
 };
 
+// Pregunta si hay usuario o si hay cuenta bancaria
+
 function obtenerCuentas(usuario) {
   if (!usuario || !Array.isArray(usuario.cuentasBancarias)) {
     return [];
   }
   return usuario.cuentasBancarias;
 }
+
+// Se asegura de que el valor de los montos tenga formato de COP y que la fraccion máxima sea de 0 digitos
 
 function formatearMoneda(valor) {
   return new Intl.NumberFormat("es-CO", {
@@ -47,13 +51,14 @@ function formatearMoneda(valor) {
   }).format(valor);
 }
 
+// Asegura que a partir de 3 cifras se divida con un punto e intenta conservar la posicion del cursor para no regresar al principio (Recomendacion de IA)
 function formatearEntradaMonto() {
   const posicionCursor = montoInput.selectionStart ?? montoInput.value.length;
   const digitosAntesCursor = montoInput.value
     .slice(0, posicionCursor)
-    .replace(/\D/g, "").length;
+    .replace(/\D/g, "").length; // Buscar todo lo que noes un numero y borrarlo
   const digitos = montoInput.value.replace(/\D/g, "");
-  const montoFormateado = digitos.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const montoFormateado = digitos.replace(/\B(?=(\d{3})+(?!\d))/g, "."); // poner puntos a las 3 cifras
 
   montoInput.value = montoFormateado;
 
@@ -68,9 +73,13 @@ function formatearEntradaMonto() {
   montoInput.setSelectionRange(nuevaPosicion, nuevaPosicion);
 }
 
+//Muestra los mensajes de estado designados según la situación 
+
 function mostrarMensaje(texto) {
   mensajeEstado.textContent = texto;
 }
+
+// Despliega una alerta para que el usuario 
 
 function mostrarAlerta(texto, icono = "warning") {
   return Swal.fire({
@@ -108,7 +117,7 @@ async function abrirPagoServiciosDemo() {
         <label for="monto-servicio">
           Valor a pagar (COP)
           <input id="monto-servicio" type="number" min="1" step="1" inputmode="numeric"
-            placeholder="Ej. 85000" required>
+            placeholder="Ej. 67000" required>
         </label>
         <div class="nu-pse-option" aria-label="Método de pago: PSE">
           <span class="nu-pse-mark" aria-hidden="true">PSE</span>
