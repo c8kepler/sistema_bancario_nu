@@ -29,11 +29,13 @@ const SERVICIOS_PUBLICOS = {
   claro: "Claro",
   movistar: "Movistar",
   tigo: "Tigo",
-  wom: "WOM"
+  wom: "WOM",
 };
 
-// Pregunta si hay usuario o si hay cuenta bancaria
-
+/**
+ * Nombre: obtenerCuentas.
+ * Explicacion: devuelve las cuentas bancarias de un usuario y retorna una lista vacia si no existen.
+ */
 function obtenerCuentas(usuario) {
   if (!usuario || !Array.isArray(usuario.cuentasBancarias)) {
     return [];
@@ -41,8 +43,10 @@ function obtenerCuentas(usuario) {
   return usuario.cuentasBancarias;
 }
 
-// Se asegura de que el valor de los montos tenga formato de COP y que la fraccion máxima sea de 0 digitos
-
+/**
+ * Nombre: formatearMoneda.
+ * Explicacion: convierte un valor numerico al formato de moneda colombiana sin decimales.
+ */
 function formatearMoneda(valor) {
   return new Intl.NumberFormat("es-CO", {
     style: "currency",
@@ -51,7 +55,10 @@ function formatearMoneda(valor) {
   }).format(valor);
 }
 
-// Asegura que a partir de 3 cifras se divida con un punto e intenta conservar la posicion del cursor para no regresar al principio (Recomendacion de IA)
+/**
+ * Nombre: formatearEntradaMonto.
+ * Explicacion: elimina caracteres no numericos, separa los miles con puntos y conserva la posicion del cursor.
+ */
 function formatearEntradaMonto() {
   const posicionCursor = montoInput.selectionStart ?? montoInput.value.length;
   const digitosAntesCursor = montoInput.value
@@ -73,14 +80,18 @@ function formatearEntradaMonto() {
   montoInput.setSelectionRange(nuevaPosicion, nuevaPosicion);
 }
 
-//Muestra los mensajes de estado designados según la situación 
-
+/**
+ * Nombre: mostrarMensaje.
+ * Explicacion: escribe un mensaje de estado visible dentro del formulario.
+ */
 function mostrarMensaje(texto) {
   mensajeEstado.textContent = texto;
 }
 
-// Recibe un texto y tipo de icono
-
+/**
+ * Nombre: mostrarAlerta.
+ * Explicacion: presenta una alerta modal con un texto y un icono configurable.
+ */
 function mostrarAlerta(texto, icono = "warning") {
   return Swal.fire({
     text: texto,
@@ -89,7 +100,10 @@ function mostrarAlerta(texto, icono = "warning") {
     confirmButtonColor: "#820ad1"
   });
 }
- // Despliega la alerta con las opciones mediante swal.fire
+/**
+ * Nombre: abrirPagoServiciosDemo.
+ * Explicacion: muestra el formulario de pago de servicios, valida los datos y simula el pago con PSE.
+ */
 async function abrirPagoServiciosDemo() {
   const resultado = await Swal.fire({
     title: "Pago de servicios",
@@ -166,6 +180,10 @@ async function abrirPagoServiciosDemo() {
   });
 }
 
+/**
+ * Nombre: cargarMovimientosRecientes.
+ * Explicacion: obtiene los cinco movimientos mas recientes y los renderiza en la tabla de la pagina.
+ */
 async function cargarMovimientosRecientes() {
   tablaMovimientosRecientes.replaceChildren();
 
@@ -236,14 +254,20 @@ async function cargarMovimientosRecientes() {
     return false;
   }
 }
-// crea un elemento <option> y lo agrega a un selector.
+/**
+ * Nombre: agregarOpcion.
+ * Explicacion: crea una opcion para un selector HTML y la agrega al elemento indicado.
+ */
 function agregarOpcion(select, valor, texto) {
   const opcion = document.createElement("option");
   opcion.value = valor;
   opcion.textContent = texto;
   select.appendChild(opcion);
 }
-// Recarga los selectores para que los valores se actualicen
+/**
+ * Nombre: cargarCuentasEnSelectores.
+ * Explicacion: actualiza los selectores de cuenta origen y cuenta destino con las cuentas disponibles.
+ */
 function cargarCuentasEnSelectores() {
   const cuentas = obtenerCuentas(usuarioActual);
 
@@ -265,7 +289,10 @@ function cargarCuentasEnSelectores() {
     mostrarMensaje("");
   }
 }
-// Consulta la lista de usuarios a la Api, busca usuarios cuya ID coindie con la sesion, al encontrarlo carga sus cuents sino muestra un mensaje en pantalla
+/**
+ * Nombre: cargarDatos.
+ * Explicacion: consulta los usuarios, identifica al usuario autenticado y carga sus cuentas y movimientos.
+ */
 async function cargarDatos() {
   try {
     const respuesta = await fetch(API_CUENTAS_URL);
@@ -288,6 +315,10 @@ async function cargarDatos() {
   }
 }
 
+/**
+ * Nombre: crearMovimiento.
+ * Explicacion: construye el objeto de movimiento que se guardara en una cuenta o transferencia.
+ */
 function crearMovimiento(tipo, monto, descripcion, cuentaRelacionada, transferencia) {
   const movimiento = {
     id: transferencia
@@ -309,6 +340,10 @@ function crearMovimiento(tipo, monto, descripcion, cuentaRelacionada, transferen
   return movimiento;
 }
 
+/**
+ * Nombre: cambiarCuenta.
+ * Explicacion: actualiza el saldo y agrega un movimiento a una cuenta dentro de una lista de cuentas.
+ */
 function cambiarCuenta(cuentas, numeroCuenta, cambio, movimiento) {
   return cuentas.map((cuenta) => {
     if (String(cuenta.numeroCuenta) !== String(numeroCuenta)) {
@@ -332,6 +367,10 @@ function cambiarCuenta(cuentas, numeroCuenta, cambio, movimiento) {
   });
 }
 
+/**
+ * Nombre: guardarCuentasUsuario.
+ * Explicacion: envia mediante PATCH las cuentas modificadas de un usuario a la API.
+ */
 async function guardarCuentasUsuario(usuario, cuentasBancarias) {
   const respuesta = await fetch(
     `${API_CUENTAS_URL}/${encodeURIComponent(usuario.id)}`,
@@ -347,6 +386,10 @@ async function guardarCuentasUsuario(usuario, cuentasBancarias) {
   }
 }
 
+/**
+ * Nombre: guardarMovimientoTransferencia.
+ * Explicacion: registra en la API los datos generales de una transferencia entre usuarios.
+ */
 async function guardarMovimientoTransferencia(transferencia, monto) {
   const respuesta = await fetch(API_MOVIMIENTOS_URL, {
     method: "POST",
@@ -366,6 +409,10 @@ async function guardarMovimientoTransferencia(transferencia, monto) {
   }
 }
 
+/**
+ * Nombre: buscarCuentaTercero.
+ * Explicacion: busca una cuenta destino perteneciente a otro usuario y devuelve el usuario y la cuenta encontrados.
+ */
 function buscarCuentaTercero(numeroCuenta) {
   for (const usuario of usuarios) {
     if (String(usuario.id) === String(usuarioActual.id)) {
@@ -383,6 +430,10 @@ function buscarCuentaTercero(numeroCuenta) {
   return null;
 }
 
+/**
+ * Nombre: validarFormulario.
+ * Explicacion: valida los campos obligatorios y organiza los datos necesarios para procesar la operacion.
+ */
 async function validarFormulario() {
   const tipo = tipoSelect.value;
   const numeroOrigen = cuentaOrigenSelect.value.trim();
@@ -428,6 +479,10 @@ async function validarFormulario() {
   return { tipo, numeroOrigen, numeroDestino, monto, descripcion };
 }
 
+/**
+ * Nombre: mostrarComprobante.
+ * Explicacion: genera y muestra los detalles de la operacion completada en el comprobante.
+ */
 function mostrarComprobante(datos) {
   comprobanteDetalle.innerHTML = "";
   const detalle = [
@@ -451,6 +506,10 @@ function mostrarComprobante(datos) {
   comprobanteSection.hidden = false;
 }
 
+/**
+ * Nombre: obtenerTipoMovimiento.
+ * Explicacion: transforma el tipo de operacion en el tipo de movimiento usado por el historial.
+ */
 function obtenerTipoMovimiento(tipo, esDestino) {
   if (tipo === "deposit") {
     return "deposit";
@@ -461,6 +520,10 @@ function obtenerTipoMovimiento(tipo, esDestino) {
   return esDestino ? "transfer_in" : "transfer_out";
 }
 
+/**
+ * Nombre: validarTransferencia.
+ * Explicacion: verifica saldo, cuenta de origen y destinatario antes de realizar una transferencia.
+ */
 async function validarTransferencia(datos) {
   if (datos.tipo !== "transfer-own" && datos.tipo !== "transfer-third") {
     return datos;
@@ -552,6 +615,10 @@ async function validarTransferencia(datos) {
   return { ...datos, numeroDestino: String(cuentasActivas[0].numeroCuenta) };
 }
 
+/**
+ * Nombre: procesarOperacion.
+ * Explicacion: calcula saldos, solicita confirmacion, guarda la operacion y actualiza la interfaz.
+ */
 async function procesarOperacion(datos) {
   const cuentasActuales = obtenerCuentas(usuarioActual);
   const cuentaOrigen = cuentasActuales.find(
