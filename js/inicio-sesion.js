@@ -57,6 +57,25 @@ document.addEventListener("DOMContentLoaded", () => {
         return cuentas[0] || null;
     }
 
+    async function actualizarCuenta(id, cambios) {
+        const respuesta = await fetch(
+            `https://api-proyecto-db-nu-bank-production.up.railway.app/cuentas/${encodeURIComponent(id)}`,
+            {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(cambios)
+            }
+        );
+
+        if (!respuesta.ok) {
+            throw new Error("No fue posible actualizar el estado de la cuenta.");
+        }
+
+        return respuesta.json();
+    }
+
     window.cerrarSesion = function cerrarSesion() {
         localStorage.removeItem("sesion");
         sessionStorage.removeItem("sesion");
@@ -80,11 +99,45 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const cuenta = await buscarCuenta(email);
 
-            if (!cuenta || cuenta.password !== contrasena.value) {
+            if (!cuenta) {
                 mostrarMensaje("Correo o contraseña incorrectos.");
                 contrasena.select();
                 return;
             }
+
+            if (cuenta.bloqueada === true) {
+                mostrarMensaje("Tu cuenta está bloqueada. Recupera tu contraseña para volver a iniciar sesión.");
+                contrasena.select();
+                return;
+            }
+
+            if (cuenta.password !== contrasena.value) {
+                const intentosActuales = Number.isInteger(cuenta.intentosFallidos)
+                    && cuenta.intentosFallidos >= 0
+                    ? cuenta.intentosFallidos
+                    : 0;
+                const intentosFallidos = intentosActuales + 1;
+                const bloqueada = intentosFallidos >= 3;
+
+                await actualizarCuenta(cuenta.id, {
+                    intentosFallidos,
+                    ...(bloqueada ? { bloqueada: true } : {})
+                });
+
+                if (bloqueada) {
+                    mostrarMensaje("Tu cuenta está bloqueada. Recupera tu contraseña para volver a iniciar sesión.");
+                } else {
+                    const intentosRestantes = 3 - intentosFallidos;
+                    mostrarMensaje(
+                        `Correo o contraseña incorrectos. Te ${intentosRestantes === 1 ? "queda" : "quedan"} ${intentosRestantes} ${intentosRestantes === 1 ? "intento" : "intentos"}.`
+                    );
+                }
+
+                contrasena.select();
+                return;
+            }
+
+            await actualizarCuenta(cuenta.id, { intentosFallidos: 0 });
 
             const sesion = {
                 id: cuenta.id,

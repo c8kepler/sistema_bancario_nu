@@ -44,21 +44,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 cuenta.email?.trim().toLowerCase() === email
             ) || null;
 
-            if (!cuentaVerificada) {
-                await Swal.fire({
-                    icon: "error",
-                    title: "Correo no encontrado",
-                    text: "No encontramos una cuenta registrada con ese correo."
-                });
-                return;
-            }
-
-            if (codigo.value !== CODIGO_RECUPERACION) {
+            if (!cuentaVerificada || codigo.value !== CODIGO_RECUPERACION) {
                 cuentaVerificada = null;
                 await Swal.fire({
                     icon: "error",
-                    title: "Verificación fallida",
-                    text: "codigo incorrecto"
+                    title: "No fue posible verificar",
+                    text: "Revisa los datos e inténtalo de nuevo."
                 });
                 codigo.focus();
                 return;
@@ -127,7 +118,11 @@ document.addEventListener("DOMContentLoaded", () => {
                     headers: {
                         "Content-Type": "application/json"
                     },
-                    body: JSON.stringify({ password: nuevaContrasena.value })
+                    body: JSON.stringify({
+                        password: nuevaContrasena.value,
+                        intentosFallidos: 0,
+                        bloqueada: false
+                    })
                 }
             );
 
