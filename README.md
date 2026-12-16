@@ -67,7 +67,7 @@ La URL de Railway aún está escrita directamente en varios archivos JavaScript.
 
 ## Funcionalidades implementadas
 
-- Registro con validación de mayoría de edad y duplicados; login, sesión, cierre y protección de páginas privadas.
+- Registro con validación de mayoría de edad y duplicados; login, recuperación de contraseña simulada, sesión, cierre y protección de páginas privadas.
 - Navegación con menú lateral en escritorio y menú desplegable en dispositivos móviles.
 - Dashboard con saldo consolidado, cuentas y últimos movimientos.
 - Apertura, detalle, bloqueo y desbloqueo de cuentas.
@@ -86,6 +86,9 @@ No hay una suite de pruebas automatizadas configurada. Probar manualmente, con d
 4. Depósito, retiro válido, retiro con saldo insuficiente y transferencias válidas e inválidas.
 5. Filtros combinados y paginación del historial.
 6. Edición del perfil y cambio de contraseña con contraseña actual correcta e incorrecta.
+7. Recuperación académica de contraseña con el código ficticio `4444`, correo existente, código incorrecto y contraseñas coincidentes.
+
+La recuperación de contraseña es únicamente una demostración: el código `4444` está definido en el frontend y no se envía por correo. No debe usarse con cuentas ni contraseñas reales.
 
 ## Identidad visual
 

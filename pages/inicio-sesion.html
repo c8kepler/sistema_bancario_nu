@@ -47,18 +47,27 @@
                         <div class="login-field">
                             <div class="password-label">
                                 <label for="contrasena">Contraseña</label>
-                                <a href="#" class="forgot-password">¿La olvidaste?</a>
+                                <a href="recuperar.html" class="forgot-password">¿La olvidaste?</a>
                             </div>
-                            <input
-                                type="password"
-                                id="contrasena"
-                                name="contrasena"
-                                autocomplete="current-password"
-                                placeholder="Ingresa tu contraseña"
-                                minlength="8"
-                                required
-                                class="login-input"
-                            >
+                            <div class="password-input-wrap">
+                                <input
+                                    type="password"
+                                    id="contrasena"
+                                    name="contrasena"
+                                    autocomplete="current-password"
+                                    placeholder="Ingresa tu contraseña"
+                                    minlength="8"
+                                    required
+                                    class="login-input"
+                                >
+                                <button
+                                    type="button"
+                                    id="mostrar-contrasena"
+                                    class="toggle-password"
+                                    aria-controls="contrasena"
+                                    aria-pressed="false"
+                                >Mostrar</button>
+                            </div>
                         </div>
 
                         <label class="remember-option">

@@ -1,0 +1,21 @@
+#recovery-form {
+    display: grid;
+    gap: 15px;
+}
+
+.recovery-fields,
+.recovery-password-fields {
+    display: grid;
+    gap: 13px;
+}
+
+.recovery-password-fields[hidden] {
+    display: none;
+}
+
+.recovery-demo-note {
+    margin: 8px 0 0;
+    color: var(--login-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}

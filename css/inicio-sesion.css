@@ -246,6 +246,33 @@ input:focus-visible {
     transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
 }
 
+.password-input-wrap {
+    position: relative;
+}
+
+.password-input-wrap .login-input {
+    padding-right: 76px;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    padding: 5px 0 5px 5px;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: var(--login-purple);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    color: var(--login-purple-dark);
+}
+
 .login-input::placeholder {
     color: #99929f;
 }
