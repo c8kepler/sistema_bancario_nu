@@ -2,10 +2,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const form = document.querySelector("#login-form");
     const correo = document.querySelector("#correo");
     const contrasena = document.querySelector("#contrasena");
+    const botonMostrarContrasena = document.querySelector("#mostrar-contrasena");
     const recordar = document.querySelector("input[name='recordar']");
     const mensaje = document.querySelector("#login-mensaje");
 
     if (!form || !correo || !contrasena || !mensaje) return;
+
+    botonMostrarContrasena?.addEventListener("click", () => {
+        const mostrar = contrasena.type === "password";
+        contrasena.type = mostrar ? "text" : "password";
+        botonMostrarContrasena.textContent = mostrar ? "Ocultar" : "Mostrar";
+        botonMostrarContrasena.setAttribute("aria-pressed", String(mostrar));
+    });
 
     function mostrarMensaje(texto, tipo = "error") {
         mensaje.textContent = texto;

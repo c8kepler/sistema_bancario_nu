@@ -1,0 +1,16 @@
+.nu-pocket-form {
+  display: grid;
+  gap: 0.1rem;
+  text-align: left;
+}
+
+.nu-pocket-form .nu-pocket-muted {
+  margin: 0 0 0.65rem;
+  padding: 0.7rem 0.8rem;
+  border-left: 3px solid #820ad1;
+  border-radius: 0.45rem;
+  background: var(--nu-swal-soft, #f7f3fa);
+  color: var(--nu-swal-muted, #655a6d);
+  font-size: 0.86rem;
+  font-weight: 600;
+}

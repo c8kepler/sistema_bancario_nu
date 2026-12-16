@@ -294,70 +294,34 @@ body.bank-page {
   font-size: 0.85rem;
 }
 
-.swal2-popup.nu-services-popup {
-  width: min(32rem, calc(100vw - 2rem));
-  border-radius: 1rem;
-  background: #ffffff !important;
-  color: #111827 !important;
-}
-
-.swal2-popup.nu-services-popup .swal2-title,
-.swal2-popup.nu-services-popup .swal2-html-container {
-  color: #111827 !important;
-}
-
-.swal2-popup.nu-services-popup .swal2-html-container {
-  margin: 0.75rem 1.5rem 1rem;
-}
-
 .nu-service-form {
   display: grid;
-  gap: 0.8rem;
+  gap: 0.2rem;
   text-align: left;
 }
 
-.nu-service-form label,
-.nu-service-form legend {
-  color: #1f2937 !important;
-  font-size: 0.88rem;
-  font-weight: 650;
-  text-align: left;
-}
-
-.nu-service-form select,
-.nu-service-form input {
-  width: 100%;
-  min-height: 2.8rem;
-  margin-top: 0.3rem;
-  padding: 0.65rem 0.75rem;
-  border: 1px solid #d1d5db !important;
-  border-radius: 0.55rem;
-  background: #ffffff !important;
-  color: #111827 !important;
-  font: inherit;
-}
-
-.nu-service-form select:focus,
-.nu-service-form input:focus {
-  border-color: var(--nu-purple) !important;
-  outline: 3px solid rgb(130 10 209 / 15%);
+.nu-service-form label {
+  margin-bottom: 0.35rem;
 }
 
 .nu-pse-option {
   display: flex;
   align-items: center;
   gap: 0.8rem;
+  margin-top: 0.25rem;
   padding: 0.75rem;
-  border: 1px solid #d1d5db;
-  border-radius: 0.65rem;
-  background: #f9fafb;
-  color: #111827;
+  border: 1px solid var(--nu-swal-border, #e5ddeb);
+  border-radius: 0.7rem;
+  background: var(--nu-swal-soft, #f7f3fa);
+  color: var(--nu-swal-text, #1a1423);
+  text-align: left;
 }
 
 .nu-pse-mark {
   display: grid;
   width: 3rem;
   height: 2.25rem;
+  flex: 0 0 auto;
   place-items: center;
   border-radius: 0.4rem;
   background: #e8f5ff;
@@ -372,7 +336,6 @@ body.bank-page {
 }
 
 .nu-pse-copy small {
-  color: #4b5563;
   font-size: 0.75rem;
   font-weight: 400;
 }
@@ -440,10 +403,12 @@ body.bank-page {
   border-bottom: 0;
 }
 
+.movement-table tr[data-movimiento-tipo="deposit"] td:last-child,
 .movement-table tr[data-movimiento-tipo="transfer_in"] td:last-child {
   color: #07875b;
 }
 
+.movement-table tr[data-movimiento-tipo="withdrawal"] td:last-child,
 .movement-table tr[data-movimiento-tipo="transfer_out"] td:last-child {
   color: #bd3545;
 }
