@@ -283,17 +283,19 @@ function renderizarBolsillos(bolsillos) {
                 title: "Retirar dinero",
                 text: "Bolsillo: " + bolsillo.nombre,
                 html: `
-                    <p class="text-sm text-gray-500">
-                        Saldo disponible: ${formatearMoneda(bolsillo.saldo)}
-                    </p>
+                    <div class="nu-pocket-form">
+                        <p class="nu-pocket-muted">
+                            Saldo disponible: ${formatearMoneda(bolsillo.saldo)}
+                        </p>
 
-                    <label for="cuentaDestino">Cuenta de destino</label>
-                    <select id="cuentaDestino" class="swal2-input">
-                        <option value="">Selecciona una cuenta</option>
-                    </select>
+                        <label for="cuentaDestino">Cuenta de destino</label>
+                        <select id="cuentaDestino" class="swal2-input">
+                            <option value="">Selecciona una cuenta</option>
+                        </select>
 
-                    <label for="montoRetirar">Monto a retirar</label>
-                    <input id="montoRetirar" type="number" class="swal2-input" placeholder="Ejemplo: 50000" min="1">
+                        <label for="montoRetirar">Monto a retirar</label>
+                        <input id="montoRetirar" type="number" class="swal2-input" placeholder="Ejemplo: 50000" min="1">
+                    </div>
                 `,
                 showCancelButton: true,
                 confirmButtonText: "Continuar",
@@ -430,13 +432,15 @@ function renderizarBolsillos(bolsillos) {
                 title: "Agregar dinero",
                 text: "Bolsillo: " + bolsillo.nombre,
                 html: `
-                    <label for="cuentaOrigen">Cuenta de origen</label>
-                    <select id="cuentaOrigen" class="swal2-input">
-                        <option value="">Selecciona una cuenta</option>
-                    </select>
+                    <div class="nu-pocket-form">
+                        <label for="cuentaOrigen">Cuenta de origen</label>
+                        <select id="cuentaOrigen" class="swal2-input">
+                            <option value="">Selecciona una cuenta</option>
+                        </select>
 
-                    <label for="montoAgregar">Monto a ahorrar</label>
-                    <input id="montoAgregar" type="number" class="swal2-input" placeholder="Ejemplo: 50000" min="1">
+                        <label for="montoAgregar">Monto a ahorrar</label>
+                        <input id="montoAgregar" type="number" class="swal2-input" placeholder="Ejemplo: 50000" min="1">
+                    </div>
                 `,
                 showCancelButton: true,
                 confirmButtonText: "Continuar",

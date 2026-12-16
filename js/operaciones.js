@@ -128,15 +128,10 @@ async function abrirPagoServiciosDemo() {
         </div>
       </form>
     `,
-    // CustomClass: Para cambiarle los estilos al popup desde css
-    customClass: {
-      popup: "nu-services-popup"
-    },
     showCancelButton: true,
     confirmButtonText: "Simular pago con PSE",
     cancelButtonText: "Cancelar",
     confirmButtonColor: "#820ad1",
-    cancelButtonColor: "#6b7280",
     focusConfirm: false,
     preConfirm: () => {
       const proveedor = document.getElementById("proveedor-servicio").value;
@@ -164,7 +159,7 @@ async function abrirPagoServiciosDemo() {
 
   await Swal.fire({
     icon: "info",
-    title: "PAGO TAN EXITOSO COMO TÚ",
+    title: "Pago Exitoso",
     text: `El pago de ${SERVICIOS_PUBLICOS[resultado.value.proveedor]} fue realizado con exito.`,
     confirmButtonText: "Entendido",
     confirmButtonColor: "#820ad1"
