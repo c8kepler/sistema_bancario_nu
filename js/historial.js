@@ -18,6 +18,10 @@ let movimientos = [];
 let paginaActual = 1;
 let mensajeCarga = "";
 
+/**
+ * Nombre: formatearMoneda.
+ * Explicacion: convierte un valor en moneda colombiana para mostrarlo en la tabla y exportaciones.
+ */
 function formatearMoneda(valor) {
   return new Intl.NumberFormat("es-CO", {
     style: "currency",
@@ -26,12 +30,20 @@ function formatearMoneda(valor) {
   }).format(Number(valor) || 0);
 }
 
+/**
+ * Nombre: obtenerNombreArchivo.
+ * Explicacion: genera un nombre de archivo con la fecha actual y la extension indicada.
+ */
 function obtenerNombreArchivo(extension) {
   const hoy = new Date();
   const fecha = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}`;
   return `extracto-movimientos-${fecha}.${extension}`;
 }
 
+/**
+ * Nombre: descargarArchivo.
+ * Explicacion: crea una descarga local a partir de texto o datos binarios.
+ */
 function descargarArchivo(contenido, tipo, nombreArchivo) {
   const blob = contenido instanceof Blob ? contenido : new Blob([contenido], { type: tipo });
   const url = URL.createObjectURL(blob);
@@ -44,6 +56,10 @@ function descargarArchivo(contenido, tipo, nombreArchivo) {
   URL.revokeObjectURL(url);
 }
 
+/**
+ * Nombre: escaparHtml.
+ * Explicacion: convierte caracteres especiales en entidades HTML para evitar interpretacion como etiquetas.
+ */
 function escaparHtml(valor) {
   return String(valor ?? "").replace(/[&<>"']/g, (caracter) => ({
     "&": "&amp;",
@@ -54,6 +70,10 @@ function escaparHtml(valor) {
   })[caracter]);
 }
 
+/**
+ * Nombre: descargarCsv.
+ * Explicacion: genera un archivo CSV con los movimientos que actualmente estan filtrados.
+ */
 function descargarCsv(movimientosFiltrados) {
   const encabezados = ["Fecha", "Cuenta", "Titular", "Tipo", "Concepto", "Monto"];
   const filas = movimientosFiltrados.map((movimiento) => [
@@ -73,6 +93,10 @@ function descargarCsv(movimientosFiltrados) {
   descargarArchivo(`\uFEFF${contenidoCsv}`, "text/csv;charset=utf-8", obtenerNombreArchivo("csv"));
 }
 
+/**
+ * Nombre: textoPdf.
+ * Explicacion: adapta texto con caracteres especiales para representarlo dentro del contenido PDF.
+ */
 function textoPdf(texto) {
   const reemplazos = {
     á: "\\351", Á: "\\301", é: "\\351", É: "\\305",
@@ -84,6 +108,10 @@ function textoPdf(texto) {
   return String(texto ?? "").replace(/[áÁéÉíÍóÓúÚüÜñÑ$\\()]/g, (caracter) => reemplazos[caracter]);
 }
 
+/**
+ * Nombre: dividirTextoPdf.
+ * Explicacion: divide una cadena larga en lineas que respetan la longitud maxima indicada.
+ */
 function dividirTextoPdf(texto, longitudMaxima) {
   const palabras = String(texto || "").split(/\s+/).filter(Boolean);
   if (palabras.length === 0) return [""];
@@ -103,6 +131,10 @@ function dividirTextoPdf(texto, longitudMaxima) {
   return lineas;
 }
 
+/**
+ * Nombre: obtenerTotalesMensuales.
+ * Explicacion: agrupa los movimientos filtrados por mes y suma ingresos y gastos.
+ */
 function obtenerTotalesMensuales(movimientosFiltrados) {
   const totalesPorMes = new Map();
   for (const movimiento of movimientosFiltrados) {
@@ -120,6 +152,10 @@ function obtenerTotalesMensuales(movimientosFiltrados) {
   return [...totalesPorMes.entries()].sort(([mesA], [mesB]) => mesA.localeCompare(mesB));
 }
 
+/**
+ * Nombre: agregarGraficaPdf.
+ * Explicacion: agrega los comandos que dibujan la grafica de ingresos y gastos en el PDF.
+ */
 function agregarGraficaPdf(comandos, movimientosFiltrados) {
   const datos = obtenerTotalesMensuales(movimientosFiltrados);
   comandos.push(
@@ -162,6 +198,10 @@ function agregarGraficaPdf(comandos, movimientosFiltrados) {
   });
 }
 
+/**
+ * Nombre: crearPdf.
+ * Explicacion: construye el extracto bancario PDF con tabla, paginacion y grafica.
+ */
 function crearPdf(movimientosFiltrados) {
   const columnas = [
     { titulo: "Fecha", x: 21, ancho: 70 },
@@ -303,10 +343,18 @@ function crearPdf(movimientosFiltrados) {
   return new Blob([pdf], { type: "application/pdf" });
 }
 
+/**
+ * Nombre: descargarPdf.
+ * Explicacion: crea el PDF filtrado y inicia su descarga con el nombre correspondiente.
+ */
 function descargarPdf(movimientosFiltrados) {
   descargarArchivo(crearPdf(movimientosFiltrados), "application/pdf", obtenerNombreArchivo("pdf"));
 }
 
+/**
+ * Nombre: obtenerEtiquetaTipo.
+ * Explicacion: devuelve el nombre legible de un tipo tecnico de movimiento.
+ */
 function obtenerEtiquetaTipo(tipo) {
   const etiquetas = {
     deposit: "Deposito",
@@ -317,6 +365,10 @@ function obtenerEtiquetaTipo(tipo) {
   return etiquetas[tipo] || tipo || "Movimiento";
 }
 
+/**
+ * Nombre: obtenerFechaISO.
+ * Explicacion: normaliza una fecha para compararla y mostrarla con formato AAAA-MM-DD.
+ */
 function obtenerFechaISO(fecha) {
   const fechaParseada = new Date(String(fecha || ""));
   if (Number.isNaN(fechaParseada.getTime())) {
@@ -328,6 +380,10 @@ function obtenerFechaISO(fecha) {
   return `${anio}-${mes}-${dia}`;
 }
 
+/**
+ * Nombre: obtenerMovimientosFiltrados.
+ * Explicacion: aplica los filtros de cuenta, tipo y fechas a la lista completa de movimientos.
+ */
 function obtenerMovimientosFiltrados() {
   const cuentaSeleccionada = filtroCuenta.value;
   const tipoSeleccionado = filtroTipo.value;
@@ -347,12 +403,20 @@ function obtenerMovimientosFiltrados() {
   });
 }
 
+/**
+ * Nombre: agregarCelda.
+ * Explicacion: crea una celda de tabla, asigna su texto y la agrega a una fila.
+ */
 function agregarCelda(fila, texto) {
   const celda = document.createElement("td");
   celda.textContent = texto;
   fila.appendChild(celda);
 }
 
+/**
+ * Nombre: renderizar.
+ * Explicacion: filtra y pagina los movimientos, los muestra en la tabla y actualiza controles.
+ */
 function renderizar() {
   const movimientosFiltrados = obtenerMovimientosFiltrados();
   document.dispatchEvent(new CustomEvent("historial:movimientos-actualizados", {
@@ -392,6 +456,10 @@ function renderizar() {
   btnSiguiente.disabled = paginaActual >= totalPaginas;
 }
 
+/**
+ * Nombre: agregarCuentasAlFiltro.
+ * Explicacion: completa el selector de cuentas con la opcion Todas y las cuentas del usuario.
+ */
 function agregarCuentasAlFiltro(cuentas, nombreTitular) {
   filtroCuenta.replaceChildren();
   const todas = document.createElement("option");
@@ -407,6 +475,10 @@ function agregarCuentasAlFiltro(cuentas, nombreTitular) {
   }
 }
 
+/**
+ * Nombre: cargarMovimientos.
+ * Explicacion: consulta al usuario autenticado, normaliza sus movimientos y activa el renderizado.
+ */
 async function cargarMovimientos() {
   try {
     const respuesta = await fetch(`${API_CUENTAS_URL}/${encodeURIComponent(usuarioActualId)}`);
@@ -437,6 +509,10 @@ async function cargarMovimientos() {
   renderizar();
 }
 
+/**
+ * Nombre: reiniciarPagina.
+ * Explicacion: devuelve la paginacion a la primera pagina y vuelve a renderizar el historial.
+ */
 function reiniciarPagina() {
   paginaActual = 1;
   renderizar();
