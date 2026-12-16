@@ -163,7 +163,7 @@ async function abrirPagoServiciosDemo() {
 
   await Swal.fire({
     icon: "info",
-    title: "PAGO TAN EXITOSO COMO TÚ",
+    title: "Pago Exitoso",
     text: `El pago de ${SERVICIOS_PUBLICOS[resultado.value.proveedor]} fue realizado con exito.`,
     confirmButtonText: "Entendido",
     confirmButtonColor: "#820ad1"

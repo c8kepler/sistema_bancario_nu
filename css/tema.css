@@ -40,6 +40,15 @@ html[data-tema="oscuro"] td {
   color: #e6deeb !important;
 }
 
+html[data-tema="oscuro"] .movement-table th,
+html[data-tema="oscuro"] .movement-table td {
+  color: #39333f !important;
+}
+
+html[data-tema="oscuro"] .table-scroll {
+  background-color: #ffffff;
+}
+
 html[data-tema="oscuro"] .border-gray-100,
 html[data-tema="oscuro"] .border-gray-200,
 html[data-tema="oscuro"] input,
