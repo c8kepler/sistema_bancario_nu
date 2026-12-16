@@ -55,7 +55,7 @@ El CSS generado se escribe en `src/output.css`. La hoja de entrada es `src/input
 
 La aplicación utiliza actualmente estas colecciones de JSON Server:
 
-- **`cuentas`**: registros de usuarios; cada usuario puede tener `cuentasBancarias`.
+- **`cuentas`**: registros de usuarios; cada usuario puede tener `cuentasBancarias`, `intentosFallidos` y `bloqueada`.
 - **`cuentasBancarias`**: cuentas anidadas en cada usuario, con número, tipo, saldo, estado y movimientos.
 - **`movimientos`**: registros de transferencias con emisor, receptor, monto, concepto y fecha.
 
@@ -67,7 +67,7 @@ La URL de Railway aún está escrita directamente en varios archivos JavaScript.
 
 ## Funcionalidades implementadas
 
-- Registro con validación de mayoría de edad y duplicados; login, recuperación de contraseña simulada, sesión, cierre y protección de páginas privadas.
+- Registro con validación de mayoría de edad y duplicados; login con bloqueo tras tres contraseñas incorrectas consecutivas, recuperación de contraseña simulada, sesión, cierre y protección de páginas privadas.
 - Navegación con menú lateral en escritorio y menú desplegable en dispositivos móviles.
 - Dashboard con saldo consolidado, cuentas y últimos movimientos.
 - Apertura, detalle, bloqueo y desbloqueo de cuentas.
@@ -82,13 +82,18 @@ No hay una suite de pruebas automatizadas configurada. Probar manualmente, con d
 
 1. Registro de una persona adulta y rechazo de una persona menor de 18 años.
 2. Intento de registro con correo o documento ya existente.
-3. Apertura y bloqueo de una cuenta; confirmar que una cuenta bloqueada no pueda operar.
-4. Depósito, retiro válido, retiro con saldo insuficiente y transferencias válidas e inválidas.
-5. Filtros combinados y paginación del historial.
-6. Edición del perfil y cambio de contraseña con contraseña actual correcta e incorrecta.
-7. Recuperación académica de contraseña con el código ficticio `4444`, correo existente, código incorrecto y contraseñas coincidentes.
+3. Inicio de sesión con dos contraseñas incorrectas y comprobación del contador e intentos restantes guardados en JSON Server.
+4. Tercer error de contraseña, rechazo de intentos mientras la cuenta está bloqueada y acceso a la recuperación.
+5. Inicio de sesión válido antes del tercer error; confirmar que el contador se reinicia.
+6. Recuperación académica de contraseña con el código ficticio `4444`; confirmar que se actualiza la contraseña, el contador vuelve a cero y la cuenta se desbloquea.
+7. Apertura y bloqueo de una cuenta bancaria; confirmar que una cuenta bloqueada no pueda operar.
+8. Depósito, retiro válido, retiro con saldo insuficiente y transferencias válidas e inválidas.
+9. Filtros combinados y paginación del historial.
+10. Edición del perfil y cambio de contraseña con contraseña actual correcta e incorrecta.
 
 La recuperación de contraseña es únicamente una demostración: el código `4444` está definido en el frontend y no se envía por correo. No debe usarse con cuentas ni contraseñas reales.
+
+El bloqueo y el contador se guardan en la API de JSON Server, pero la aplicación no cuenta con un backend de autenticación seguro. Esta simulación no protege contra cambios directos en la API, concurrencia ni manipulación del cliente; la validación de credenciales, el registro de intentos y el desbloqueo deben implementarse en un backend real.
 
 ## Identidad visual
 

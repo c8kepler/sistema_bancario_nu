@@ -27,6 +27,8 @@
       "email": "pipesote@gmail.com",
       "telefono": "3028016928",
       "password": "sixsevensixseven",
+      "intentosFallidos": 0,
+      "bloqueada": false,
       "cuentasBancarias": [
         {
           "numeroCuenta": "3766564210",
@@ -74,6 +76,8 @@
       "email": "carlosmiguelmartinez257@gmail.com",
       "telefono": "3028016928",
       "password": "Contraseña",
+      "intentosFallidos": 0,
+      "bloqueada": false,
       "cuentasBancarias": [
         {
           "numeroCuenta": "5776936489",

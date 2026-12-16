@@ -132,6 +132,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     email: correo,
                     telefono: telefono.value.trim(),
                     password: password.value,
+                    intentosFallidos: 0,
+                    bloqueada: false,
                     cuentasBancarias: [crearCuentaAhorros(numeroCuenta)]
                 })
             });
